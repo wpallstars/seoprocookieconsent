@@ -3,6 +3,7 @@
 Every change to SEO Pro Cookie Consent. readme.txt lists the latest version in short.
 
 = Unreleased =
+* Developers: core files synced with WP Plugin Starter commit 1fdf99f (#254). .github/workflows/scorecard.yml takes github/codeql-action upload-sarif 4.39.5 and .github/workflows/sonarcloud.yml SonarSource/sonarqube-scan-action 8.5.1. No change to the plugin's behaviour.
 * Developers: every core file matches WP Plugin Starter commit 7d210b8 again (#252). .github/workflows/sonarcloud.yml goes back to the starter's SonarSource/sonarqube-scan-action 8.5.0 pin: its 8.5.1 bump (Dependabot, #247) is a core-file change this plugin made alone, and a core file changes in the starter first (STANDARDS.md, Structure), so no core file keeps a change only this plugin has. The starter's own Dependabot update brings 8.5.1 there, and the daily Starter sync then brings it back here. No change to the plugin's behaviour.
 * Developers: core files synced with WP Plugin Starter commit 7d210b8 (#248). CONTRIBUTING.md and DEVELOPMENT.md follow the starter (reasons for n/a checklist items and dependency PR checks; the pull request template is filled in). No change to the plugin's behaviour.
 * Developers: core files synced with WP Plugin Starter commit 7363e11 (#240). scripts/deploy-sites.sh clears CDPATH before cd, so a CDPATH set in the shell can no longer change where the script runs. No change to the plugin's behaviour.
