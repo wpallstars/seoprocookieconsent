@@ -14,9 +14,23 @@ trap 'rm -rf "$WORK"' EXIT
 WP=(wp)
 SOURCE_PATH="$SOURCE"
 OUTPUT_PATH="$WORK"
-if ! command -v wp >/dev/null 2>&1; then
+# WP-CLI 3 changes make-pot/make-json output (header order, file:line
+# references, generator), so the byte-for-byte --check fails once a floating
+# 2.12 is replaced. Use 2.12.0 and refresh the catalogs with the same version.
+WP_CLI_VERSION="WP-CLI 2.12.0"
+WP_IMAGE="wordpress:cli-2.12.0-php8.3"
+wp_version=""
+if command -v wp >/dev/null 2>&1; then
+	wp_version="$(wp cli version 2>/dev/null | grep -Eo 'WP-CLI [0-9.]+' | head -n1 || true)"
+fi
+if [[ "$wp_version" != "$WP_CLI_VERSION" ]]; then
+	if ! command -v docker >/dev/null 2>&1; then
+		printf 'Error: catalogs need %s (found %s); install it or Docker.\n' \
+			"$WP_CLI_VERSION" "${wp_version:-no wp}" >&2
+		exit 1
+	fi
 	# Release CI already has Docker; do not require extra host packages there.
-	WP=(docker run --rm --user "$(id -u):$(id -g)" -v "$SOURCE:/source:ro" -v "$WORK:/output" --entrypoint wp wordpress:cli)
+	WP=(docker run --rm --user "$(id -u):$(id -g)" -v "$SOURCE:/source:ro" -v "$WORK:/output" --entrypoint wp "$WP_IMAGE")
 	SOURCE_PATH=/source
 	OUTPUT_PATH=/output
 fi
