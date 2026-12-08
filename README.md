@@ -13,7 +13,7 @@
 [![Latest release](https://img.shields.io/badge/release-v1.0.25-blue.svg)](https://github.com/wpallstars/seoprocookieconsent/releases)
 
 [![Requires WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759B.svg?logo=wordpress)](readme.txt)
-[![Tested up to](https://img.shields.io/badge/tested%20up%20to-7.1-21759B.svg?logo=wordpress)](readme.txt)
+[![Tested up to](https://img.shields.io/badge/tested%20up%20to-7.2-21759B.svg?logo=wordpress)](readme.txt)
 [![Requires PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4.svg?logo=php)](readme.txt)
 [![Lines of code](docs/metrics/badges/loc.svg)](docs/metrics/repo-metrics.md)
 [![Dependencies](docs/metrics/badges/dependencies.svg)](docs/metrics/repo-metrics.md)
@@ -426,7 +426,7 @@ Deleting the plugin removes its settings (on multisite, every site's and the net
 
 ### Unreleased
 
-- Developers: core files synced with WP Plugin Starter commit f8f5393 (#258). `.github/workflows/ci.yml` and `.github/workflows/release.yml` take `actions/setup-node` 7.2.0. No change to the plugin's behaviour.
+- Developers: core files synced with WP Plugin Starter commit f8f5393 (#258). `.github/workflows/ci.yml` and `.github/workflows/release.yml` take `actions/setup-node` 7.2.0. `scripts/update-translations.sh` pins WP-CLI 2.12.0, because WP-CLI 3 writes different POT, PO and JSON catalogs, and `readme.txt` raises Tested up to 7.2, which the latest-WordPress smoke tests pass. No change to the plugin's behaviour.
 - Developers: core files synced with WP Plugin Starter commit 1fdf99f (#254). `.github/workflows/scorecard.yml` takes `github/codeql-action` upload-sarif 4.39.5 and `.github/workflows/sonarcloud.yml` `SonarSource/sonarqube-scan-action` 8.5.1. No change to the plugin's behaviour.
 - Developers: every core file matches WP Plugin Starter commit 7d210b8 again (#252). `.github/workflows/sonarcloud.yml` goes back to the starter's `SonarSource/sonarqube-scan-action` 8.5.0 pin: its 8.5.1 bump (Dependabot, #247) is a core-file change this plugin made alone, and a core file changes in the starter first (`STANDARDS.md` → Structure), so no core file keeps a change only this plugin has. The starter's own Dependabot update brings 8.5.1 there, and the daily Starter sync then brings it back here. No change to the plugin's behaviour.
 - Developers: core files synced with WP Plugin Starter commit 7d210b8 (#248). `CONTRIBUTING.md` and `DEVELOPMENT.md` follow the starter (reasons for n/a checklist items and dependency PR checks; the pull request template is filled in). No change to the plugin's behaviour.
