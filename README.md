@@ -13,7 +13,7 @@
 [![Latest release](https://img.shields.io/badge/release-v1.0.25-blue.svg)](https://github.com/wpallstars/seoprocookieconsent/releases)
 
 [![Requires WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759B.svg?logo=wordpress)](readme.txt)
-[![Tested up to](https://img.shields.io/badge/tested%20up%20to-7.1-21759B.svg?logo=wordpress)](readme.txt)
+[![Tested up to](https://img.shields.io/badge/tested%20up%20to-7.2-21759B.svg?logo=wordpress)](readme.txt)
 [![Requires PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4.svg?logo=php)](readme.txt)
 [![Lines of code](docs/metrics/badges/loc.svg)](docs/metrics/repo-metrics.md)
 [![Dependencies](docs/metrics/badges/dependencies.svg)](docs/metrics/repo-metrics.md)
@@ -116,7 +116,7 @@ The banner, dialog and placeholders use the page's WordPress translations. With 
 
 Policy links use the current language's published policy-page translation when available, including the default privacy policy page; otherwise they keep the original link. TranslatePress translates ordinary page output and uses its string translation API for a custom banner message. Supply your own text and other languages in your multilingual plugin; this plugin does not translate text automatically. Clear each language's page cache after changing text or translations. Language follows the page, not browser preferences, cookies or IP. Without a multilingual plugin, the saved message and policy link work as before.
 
-Developers: `languages/seoprocookieconsent.pot` is the source template. Run `bash scripts/update-translations.sh` before each release to refresh it, merge its new strings into every PO, and compile the PO sources into MO and script JSON catalogs; commit all generated files. It uses WP-CLI (`wp i18n make-pot`, `update-po`, `make-mo`, `make-json`), or the repository's WordPress CLI Docker image when WP-CLI is unavailable. With GNU gettext installed, it also runs `msgfmt --check --check-format`. Release preflight runs the same script with `--check` against the actual packaged source: it fails on stale or missing catalogs, including a PO that lacks a string in the POT, and prints each locale's untranslated count as a warning, so translation gaps show without blocking a release. New machine translations carry a `# machine translation` comment. Editor and front-end scripts receive translated labels from PHP; only the admin colour-mode script needs a JavaScript catalog.
+Developers: `languages/seoprocookieconsent.pot` is the source template. Run `bash scripts/update-translations.sh` before each release to refresh it, merge its new strings into every PO, and compile the PO sources into MO and script JSON catalogs; commit all generated files. It uses WP-CLI 2.12.0 (`wp i18n make-pot`, `update-po`, `make-mo`, `make-json`), or the pinned WordPress CLI Docker image when that version is unavailable (WP-CLI 3 writes different catalogs). With GNU gettext installed, it also runs `msgfmt --check --check-format`. Release preflight runs the same script with `--check` against the actual packaged source: it fails on stale or missing catalogs, including a PO that lacks a string in the POT, and prints each locale's untranslated count as a warning, so translation gaps show without blocking a release. New machine translations carry a `# machine translation` comment. Editor and front-end scripts receive translated labels from PHP; only the admin colour-mode script needs a JavaScript catalog.
 
 ## Consent records
 
@@ -426,6 +426,7 @@ Deleting the plugin removes its settings (on multisite, every site's and the net
 
 ### Unreleased
 
+- Developers: core files synced with WP Plugin Starter commit f8f5393 (#258). `.github/workflows/ci.yml` and `.github/workflows/release.yml` take `actions/setup-node` 7.2.0. `scripts/update-translations.sh` pins WP-CLI 2.12.0, because WP-CLI 3 writes different POT, PO and JSON catalogs, and `readme.txt` raises Tested up to 7.2, which the latest-WordPress smoke tests pass. No change to the plugin's behaviour.
 - Developers: core files synced with WP Plugin Starter commit 1fdf99f (#254). `.github/workflows/scorecard.yml` takes `github/codeql-action` upload-sarif 4.39.5 and `.github/workflows/sonarcloud.yml` `SonarSource/sonarqube-scan-action` 8.5.1. No change to the plugin's behaviour.
 - Developers: every core file matches WP Plugin Starter commit 7d210b8 again (#252). `.github/workflows/sonarcloud.yml` goes back to the starter's `SonarSource/sonarqube-scan-action` 8.5.0 pin: its 8.5.1 bump (Dependabot, #247) is a core-file change this plugin made alone, and a core file changes in the starter first (`STANDARDS.md` → Structure), so no core file keeps a change only this plugin has. The starter's own Dependabot update brings 8.5.1 there, and the daily Starter sync then brings it back here. No change to the plugin's behaviour.
 - Developers: core files synced with WP Plugin Starter commit 7d210b8 (#248). `CONTRIBUTING.md` and `DEVELOPMENT.md` follow the starter (reasons for n/a checklist items and dependency PR checks; the pull request template is filled in). No change to the plugin's behaviour.
