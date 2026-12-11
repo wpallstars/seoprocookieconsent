@@ -234,7 +234,7 @@ final class SEOProCookieConsent_Records {
      */
     public static function record($request) {
         global $wpdb;
-        if (strlen($request->get_body()) > 8192) {
+        if (strlen((string) $request->get_body()) > 8192) {
             return new WP_Error('spcc_record_size', __('Choice is too large.', 'seoprocookieconsent'), array('status' => 413));
         }
         $data = $request->get_json_params();
