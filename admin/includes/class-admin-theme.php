@@ -188,10 +188,7 @@ final class SEOProCookieConsent_Admin_Theme {
      * @return bool
      */
     private static function store($mode) {
-        $user_id = get_current_user_id();
-        if ($user_id < 1) {
-            return false;
-        }
+        $user_id  = get_current_user_id();
         $previous = array();
         foreach (array(self::SHARED_META, self::META) as $key) {
             $previous[$key] = get_user_meta($user_id, $key, false);
@@ -209,8 +206,8 @@ final class SEOProCookieConsent_Admin_Theme {
     /**
      * Undo only this mode's writes, not a newer choice in another tab.
      *
-     * @param int<1,max> $user_id Current user.
-     * @param array<string,array<mixed>|false> $previous Previous rows, empty for absent keys.
+     * @param int $user_id Current user.
+     * @param array<string,array> $previous Previous rows, empty for absent keys.
      * @param string $mode Mode this save attempted.
      */
     private static function restore($user_id, array $previous, $mode) {
