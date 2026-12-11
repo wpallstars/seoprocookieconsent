@@ -1,7 +1,7 @@
 {
   "schema": "aidevops.repo-metrics.v1",
   "schema_version": 1,
-  "generated_at": "2026-12-08T19:51:34Z",
+  "generated_at": "2026-12-11T08:20:05Z",
   "tool": {
     "name": "aidevops repo-metrics",
     "version": "1.0.0"
@@ -12,7 +12,7 @@
   },
   "summary": {
     "source_files": 171,
-    "code": 34006,
+    "code": 34009,
     "comments": 9978,
     "blanks": 3217,
     "languages": 10,
@@ -22,10 +22,10 @@
     {
       "name": "PHP",
       "files": 57,
-      "code": 13127,
+      "code": 13130,
       "comments": 6905,
       "blanks": 1285,
-      "percentage": 38.6,
+      "percentage": 38.61,
       "color": "#4F5D95"
     },
     {
@@ -34,7 +34,7 @@
       "code": 9452,
       "comments": 2239,
       "blanks": 696,
-      "percentage": 27.8,
+      "percentage": 27.79,
       "color": "#89e051"
     },
     {
