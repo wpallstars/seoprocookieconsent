@@ -426,6 +426,7 @@ Deleting the plugin removes its settings (on multisite, every site's and the net
 
 ### Unreleased
 
+- Developers: core files synced with WP Plugin Starter commit 8ffc06b (#265). scripts/deploy-sites.sh reads the --zip file's Version: header with the starter's stricter parser (the same one the remote plugin_version uses), and RELEASING.md no longer suggests reusing the zip shop-release.sh built. No change to the plugin's behaviour.
 - Developers: core files synced with WP Plugin Starter commit f8f5393 (#263). admin/includes/class-admin-theme.php goes back to the starter's copy; the two PHPStan findings its earlier plugin-only change fixed are ignored in phpstan-plugin.neon until the starter takes that fix. No change to the plugin's behaviour.
 - Developers: core files synced with WP Plugin Starter commit f8f5393 (#258). `.github/workflows/ci.yml` and `.github/workflows/release.yml` take `actions/setup-node` 7.2.0. `scripts/update-translations.sh` pins WP-CLI 2.12.0, because WP-CLI 3 writes different POT, PO and JSON catalogs, and `readme.txt` raises Tested up to 7.2, which the latest-WordPress smoke tests pass. No change to the plugin's behaviour.
 - Developers: core files synced with WP Plugin Starter commit 1fdf99f (#254). `.github/workflows/scorecard.yml` takes `github/codeql-action` upload-sarif 4.39.5 and `.github/workflows/sonarcloud.yml` `SonarSource/sonarqube-scan-action` 8.5.1. No change to the plugin's behaviour.
