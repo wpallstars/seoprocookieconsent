@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-final class SEOProCookieConsent_Data_Request {
+final class SEOProCookieConsent_Data_Request extends SEOProCookieConsent_Feature {
 
     const KEY = 'data_request';
 
@@ -129,15 +129,6 @@ final class SEOProCookieConsent_Data_Request {
         add_action('init', array(__CLASS__, 'register'));
         add_action('rest_api_init', array(__CLASS__, 'routes'));
         add_action('template_redirect', array('SEOProCookieConsent_Data_Request_Mail', 'handle_verification'), 1);
-    }
-
-    /**
-     * Whether Personal Data Requests is switched on.
-     *
-     * @return bool
-     */
-    public static function enabled() {
-        return (bool) SEOProCookieConsent_Settings::get(self::KEY);
     }
 
     /** Register the shortcode and block. */
