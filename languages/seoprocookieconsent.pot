@@ -462,6 +462,22 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:23
+msgid "You cannot manage personal data requests."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:80
+msgid "Sent additional proof of identity request email; 4-week clock paused."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:81
+msgid "Marked awaiting proof of identity (email failed to send); 4-week clock paused."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:101
+msgid "Identity and authority verified; statutory clock resumed."
+msgstr ""
+
 #: includes/admin/class-seoprocookieconsent-data-requests-list-view.php:28
 msgid "Open"
 msgstr ""
@@ -629,62 +645,46 @@ msgid "Scrubbed (anonymised log)"
 msgstr ""
 
 #: includes/admin/class-seoprocookieconsent-data-requests-page.php:105
-msgid "You cannot manage personal data requests."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:125
 msgid "You cannot view personal data requests."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:185
-msgid "Sent additional proof of identity request email; 4-week clock paused."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:186
-msgid "Marked awaiting proof of identity (email failed to send); 4-week clock paused."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:206
-msgid "Identity and authority verified; statutory clock resumed."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:301
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:133
 msgid "Request updated."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:302
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:134
 msgid "Proof-of-identity email sent and 4-week deadline paused."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:303
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:135
 msgid "Identity marked verified and 4-week deadline resumed."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:304
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:136
 msgid "WordPress Export Personal Data request created. Run the export under Tools → Export Personal Data."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:305
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:137
 msgid "WordPress Erase Personal Data request created. Complete erasure under Tools → Erase Personal Data."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:306
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:138
 msgid "Tick the verification safeguard checkbox before creating a WordPress erasure request."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:307
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:139
 msgid "Could not create the WordPress privacy request (a matching open request may already exist under Tools → Export/Erase Personal Data)."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:308
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:140
 msgid "Status updated, but the email could not be sent. Check your site mail settings."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:309
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:141
 msgid "Could not update this request."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:310
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:142
 #: includes/admin/class-seoprocookieconsent-data-requests-view.php:29
 #: includes/class-seoprocookieconsent-data-request-store.php:261
 msgid "Request not found."
@@ -1460,8 +1460,8 @@ msgid "Other"
 msgstr ""
 
 #: includes/class-seoprocookieconsent-data-request-ui.php:99
-#: includes/features/class-seoprocookieconsent-data-request.php:148
-#: includes/features/class-seoprocookieconsent-data-request.php:156
+#: includes/features/class-seoprocookieconsent-data-request.php:149
+#: includes/features/class-seoprocookieconsent-data-request.php:157
 msgid "Personal data request"
 msgstr ""
 
@@ -2333,55 +2333,55 @@ msgstr ""
 msgid "When Simple Cloudflare Turnstile is active and configured, renders its widget on the form and checks the token before accepting a request."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:149
+#: includes/features/class-seoprocookieconsent-data-request.php:150
 msgid "Page-cache-safe form for data subject access, correction, restriction and erasure requests with email verification."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:155
+#: includes/features/class-seoprocookieconsent-data-request.php:156
 msgid "Heading"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:161
+#: includes/features/class-seoprocookieconsent-data-request.php:162
 msgid "Show introduction text"
 msgstr ""
 
 #. translators: 1: days personal details are kept, 2: total days anonymised log is kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:180
+#: includes/features/class-seoprocookieconsent-data-request.php:181
 #, php-format
 msgid "When you submit a personal data request, we keep its details for %1$s days after completion to handle any follow-up, then remove personal details and keep only an anonymised compliance record (reference, dates, request type and outcome) for up to %2$s days in total. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
 #. translators: %s: days request records are kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:187
+#: includes/features/class-seoprocookieconsent-data-request.php:188
 #, php-format
 msgid "When you submit a personal data request, we keep a record of it for %s days after completion to show we dealt with it, then delete it automatically. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:237
+#: includes/features/class-seoprocookieconsent-data-request.php:238
 msgid "Request payload is too large."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:241
+#: includes/features/class-seoprocookieconsent-data-request.php:242
 msgid "Invalid request format."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:246
+#: includes/features/class-seoprocookieconsent-data-request.php:247
 msgid "Thank you. If your email address is valid, we have sent you a verification link. Open the link in your email to confirm your request."
 msgstr ""
 
 #. translators: %d: active personal data request count.
-#: includes/features/class-seoprocookieconsent-data-request.php:295
+#: includes/features/class-seoprocookieconsent-data-request.php:296
 #, php-format
 msgid "Active requests needing attention: %d."
 msgid_plural "Active requests needing attention: %d."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:297
+#: includes/features/class-seoprocookieconsent-data-request.php:298
 msgid "Open Personal Data Requests"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:300
+#: includes/features/class-seoprocookieconsent-data-request.php:301
 msgid "Export requests (CSV)"
 msgstr ""
 

@@ -116,6 +116,7 @@ final class SEOProCookieConsent_Data_Request {
         if (is_admin() && (self::enabled() || SEOProCookieConsent_Data_Request_Store::ready())) {
             require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-list-view.php';
             require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-view.php';
+            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-actions.php';
             require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-page.php';
             SEOProCookieConsent_Data_Requests_Page::boot();
         }
