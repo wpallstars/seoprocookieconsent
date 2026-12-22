@@ -2,6 +2,9 @@
 
 Every change to SEO Pro Cookie Consent. readme.txt lists the latest version in short.
 
+= Unreleased =
+* Fixed: Personal data requests (DSAR) feature class (SEOProCookieConsent_Data_Request) now extends SEOProCookieConsent_Feature so the feature registers its settings, REST route, block, shortcode and Tools → Personal Data Requests screen, with a release preflight check guarding feature inheritance.
+
 = 1.1.0 =
 * New: Personal data requests (DSAR) on the Policies tab (seoprocookieconsent/data-request block and [spcc_data_request] shortcode, off by default; #275). Page-cache-safe, data-minimised request form (access, erasure, rectification, portability, restriction/objection, withdraw consent) with optional browser Consent ID prefill, HMAC rate limiting, Simple Cloudflare Turnstile support, signed POST-confirmed email verification, Tools → Personal Data Requests admin workflow with 4-week SLA deadlines, identity-proof clock pauses, site-records checks, third-party authority and fabricated-takedown safeguards, structured decline reasons, audit trail, CSV export, admin-confirmed WordPress Export/Erase creation (never automatic erasure), daily WP-Cron retention scrubbing (default 365 days details, 1,095 days anonymised log), WP-CLI (wp seoprocookieconsent requests) and Complianz data-request shortcode migration.
 * Improved: Privacy policy and Terms expand two-letter ISO country codes (such as JE -> Jersey, GB -> United Kingdom) on Complianz import, DB version 4 upgrade and render; link email and web addresses safely in contact and registration text; add optional registration verification URL, registration certificate link, complaints page link and Section on privacy-first technology choices (off by default); clarify written permission for spouses and relatives; and dynamically link the Personal data request form and retention summary when enabled (#275).

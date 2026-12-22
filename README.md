@@ -437,6 +437,10 @@ Deleting the plugin removes its settings (on multisite, every site's and the net
 
 ## Changelog
 
+### Unreleased
+
+- Fixed: **Personal data requests (DSAR)** feature class (`SEOProCookieConsent_Data_Request`) now extends `SEOProCookieConsent_Feature` so the feature registers its settings card, REST intake route, `seoprocookieconsent/data-request` block, `[spcc_data_request]` shortcode, and **Tools → Personal Data Requests** admin screen as intended, with a release preflight guard to catch missing feature inheritance.
+
 ### 1.1.0
 
 - New: **Personal data requests (DSAR)** feature on the Policies tab (`seoprocookieconsent/data-request` block and `[spcc_data_request]` shortcode, off by default; #275). Provides a page-cache-safe, data-minimised personal data rights request form (access, erasure, rectification, portability, restriction/objection, withdraw consent) with optional client-side Consent ID prefill, HMAC rate limiting, Simple Cloudflare Turnstile support, signed one-time email verification (POST-confirmed against email scanners), a **Tools → Personal Data Requests** admin queue with 4-week SLA tracking, identity-proof request emails that pause the statutory clock, read-only site-records match checks, third-party authority and fabricated-takedown safeguards, structured decline reasons, audit trail, CSV export, explicit admin-confirmed WordPress Core Export/Erase integration, automatic retention scrubbing (default 365 days detail, 1,095 days anonymised log), `seoprocookieconsent_data_request_submitted` / `seoprocookieconsent_data_request_verified` hooks, WP-CLI (`wp seoprocookieconsent requests`), and Complianz `[cmplz-data-request]` / `[cmplz-dnsmpd]` migration.
