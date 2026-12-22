@@ -2,7 +2,7 @@
 
 Every change to SEO Pro Cookie Consent. readme.txt lists the latest version in short.
 
-= Unreleased =
+= 1.1.1 =
 * Fixed: Personal data requests (DSAR) feature class (SEOProCookieConsent_Data_Request) now extends SEOProCookieConsent_Feature so the feature registers its settings, REST route, block, shortcode and Tools → Personal Data Requests screen, with a release preflight check guarding feature inheritance.
 
 = 1.1.0 =

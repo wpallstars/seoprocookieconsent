@@ -5,7 +5,7 @@ Tags: cookie consent, gdpr, cookie banner, consent mode, privacy
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -104,6 +104,9 @@ With Cookie consent on, WP-Cron fetches thumbnails for embedded videos: YouTube 
 5. On a phone: stacked buttons and held-back embeds that fit.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: Personal data requests (DSAR) feature now extends SEOProCookieConsent_Feature so its settings, block, shortcode, REST intake and Tools → Personal Data Requests screen register properly (#278).
 
 = 1.1.0 =
 * New: Personal data requests (DSAR) form block and shortcode with signed email verification, Tools → Personal Data Requests queue, 4-week SLA pauses, anti-spoofing checks, WordPress Export/Erase links and retention scrubbing (#275).
