@@ -1460,8 +1460,8 @@ msgid "Other"
 msgstr ""
 
 #: includes/class-seoprocookieconsent-data-request-ui.php:99
-#: includes/features/class-seoprocookieconsent-data-request.php:149
-#: includes/features/class-seoprocookieconsent-data-request.php:157
+#: includes/features/class-seoprocookieconsent-data-request.php:140
+#: includes/features/class-seoprocookieconsent-data-request.php:148
 msgid "Personal data request"
 msgstr ""
 
@@ -2333,55 +2333,55 @@ msgstr ""
 msgid "When Simple Cloudflare Turnstile is active and configured, renders its widget on the form and checks the token before accepting a request."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:150
+#: includes/features/class-seoprocookieconsent-data-request.php:141
 msgid "Page-cache-safe form for data subject access, correction, restriction and erasure requests with email verification."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:156
+#: includes/features/class-seoprocookieconsent-data-request.php:147
 msgid "Heading"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:162
+#: includes/features/class-seoprocookieconsent-data-request.php:153
 msgid "Show introduction text"
 msgstr ""
 
 #. translators: 1: days personal details are kept, 2: total days anonymised log is kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:181
+#: includes/features/class-seoprocookieconsent-data-request.php:172
 #, php-format
 msgid "When you submit a personal data request, we keep its details for %1$s days after completion to handle any follow-up, then remove personal details and keep only an anonymised compliance record (reference, dates, request type and outcome) for up to %2$s days in total. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
 #. translators: %s: days request records are kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:188
+#: includes/features/class-seoprocookieconsent-data-request.php:179
 #, php-format
 msgid "When you submit a personal data request, we keep a record of it for %s days after completion to show we dealt with it, then delete it automatically. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:238
+#: includes/features/class-seoprocookieconsent-data-request.php:229
 msgid "Request payload is too large."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:242
+#: includes/features/class-seoprocookieconsent-data-request.php:233
 msgid "Invalid request format."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:247
+#: includes/features/class-seoprocookieconsent-data-request.php:238
 msgid "Thank you. If your email address is valid, we have sent you a verification link. Open the link in your email to confirm your request."
 msgstr ""
 
 #. translators: %d: active personal data request count.
-#: includes/features/class-seoprocookieconsent-data-request.php:296
+#: includes/features/class-seoprocookieconsent-data-request.php:287
 #, php-format
 msgid "Active requests needing attention: %d."
 msgid_plural "Active requests needing attention: %d."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:298
+#: includes/features/class-seoprocookieconsent-data-request.php:289
 msgid "Open Personal Data Requests"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:301
+#: includes/features/class-seoprocookieconsent-data-request.php:292
 msgid "Export requests (CSV)"
 msgstr ""
 
