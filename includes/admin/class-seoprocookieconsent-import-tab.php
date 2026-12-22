@@ -56,79 +56,122 @@ final class SEOProCookieConsent_Import_Tab {
                 continue;
             }
             $found = true;
-            // The Move here notices link to each source by this ID.
-            printf('<h3 id="spcc-import-%3$s">%1$s — %2$s</h3>', esc_html($source::NAME), esc_html($plan['detection']['state']), esc_attr($key));
-            // Adapter notes: modes kept outside the site, and steps only the owner can take.
-            foreach ((array) ($plan['detection']['notes'] ?? array()) as $note) {
-                echo '<p class="description">' . esc_html((string) $note) . '</p>';
-            }
-            echo '<details open><summary>' . esc_html__('Dry run: settings and script rules to add', 'seoprocookieconsent') . '</summary>';
-            self::listing(array_merge($plan['settings'], $plan['scripts']));
-            echo '</details><details><summary>' . esc_html__('Consent cookie mapping', 'seoprocookieconsent') . '</summary>';
-            if ($plan['consent']) {
-                self::listing($plan['consent']);
-            } else {
-                echo '<p>' . esc_html__('No choices carry over: visitors are asked again.', 'seoprocookieconsent') . '</p>';
-            }
-            echo '<p>' . esc_html__('Only complete explicit choices carry over; dismissing the banner does not allow anything. Embeds without an equivalent category remain off. Carry-over starts only after the old banner is inactive.', 'seoprocookieconsent') . '</p></details>';
-            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
-            self::fields('import', $key);
-            echo '<fieldset><legend>' . esc_html__('Policy pages (select each page to confirm conversion)', 'seoprocookieconsent') . '</legend>';
-            foreach ($plan['pages'] as $page) {
-                printf('<p><label><input type="checkbox" name="pages[]" value="%1$d"> %2$s</label></p><ul>', (int) $page['id'], esc_html($page['title']));
-                foreach ($page['tokens'] as $token) {
-                    $descriptions = array(
-                        'cookie'   => __('Replace with Cookie policy block, and turn on Cookie policy (Policies tab) so it shows.', 'seoprocookieconsent'),
-                        'settings' => __('Replace with Cookie settings button block.', 'seoprocookieconsent'),
-                        'static'   => __('Keep your edited document as editable HTML, with a revision.', 'seoprocookieconsent'),
-                        'empty'    => __('No document is selected, so it shows nothing. Remove it yourself.', 'seoprocookieconsent'),
-                        'manual'   => __('Form or live list with no direct equivalent. Not changed: replace or remove it yourself.', 'seoprocookieconsent'),
-                        'gate'     => __('Content shown only after acceptance. Not changed: take its scripts out of the shortcode yourself; services this plugin recognises, and your script rules, are then held back.', 'seoprocookieconsent'),
-                        'other'    => __('Banner button, link or status with no equivalent here. Not changed: replace or remove it yourself.', 'seoprocookieconsent'),
-                        'link'     => __('Make this link or button open Cookie settings, keeping its text.', 'seoprocookieconsent'),
-                        'held'     => __('Keep the content and remove the tags around it. Its scripts are added to Also hold back, unless this plugin already recognises them.', 'seoprocookieconsent'),
-                        'unwrap'   => __('Keep the content and remove the tags around it.', 'seoprocookieconsent'),
-                        'hosted'   => __('Hosted document, button or widget that stops working when the old plugin or account goes. Not changed: replace it with your own page or link, or remove it yourself.', 'seoprocookieconsent'),
-                        'marked'   => __('Marked to wait for the old banner, so it never loads without it. Not changed: make it a normal script or embed again yourself.', 'seoprocookieconsent'),
-                    );
-                    $kind = (string) ($token['kind'] ?? ($token['cookie'] ? 'cookie' : 'render'));
-                    $description = $descriptions[$kind] ?? ($token['renderable'] ? __('Freeze the rendered document as editable HTML, with a revision.', 'seoprocookieconsent') : __('Cannot render while the source is inactive: rewrite this document or reactivate the source before importing.', 'seoprocookieconsent'));
-                    printf('<li><code>%1$s</code> — %2$s</li>', esc_html(mb_strlen($token['token']) > 160 ? mb_substr($token['token'], 0, 160) . '…' : $token['token']), esc_html($description));
-                }
-                echo '</ul>';
-            }
-            echo '</fieldset>';
-            submit_button(__('Import', 'seoprocookieconsent'), 'primary', 'submit', false);
-            echo '</form><p>' . esc_html($plan['uninstall']) . '</p>';
-            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
-            self::fields('off', $key);
-            submit_button(__('Stop carrying over old consent', 'seoprocookieconsent'), 'secondary', 'submit', false);
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only opens a section; the notices' "Remove leftover data" link.
-            $open = isset($_GET['cleanup']) && sanitize_key(wp_unslash($_GET['cleanup'])) === $key ? ' open' : '';
-            printf('</form><details id="spcc-cleanup-%1$s"%2$s><summary>%3$s</summary>', esc_attr($key), esc_attr($open), esc_html__('Remove leftover data', 'seoprocookieconsent'));
-            self::listing($plan['leftovers']);
-            if (!empty($plan['leftovers']['kept'])) {
-                echo '<p>' . esc_html__('Kept: old consent records, data requests and anything not known to be generated. Export records from the old plugin before deleting it if you must keep them, then remove these tables or folders yourself after your retention period.', 'seoprocookieconsent') . '</p>';
-            }
-            $cleanup = SEOProCookieConsent_Migrate::cleanup($key, true);
-            $removable = array_filter(array_intersect_key($plan['leftovers'], array_flip(SEOProCookieConsent_Migrate::REMOVABLE)));
-            if (!$removable) {
-                echo '<p>' . esc_html__('Nothing to remove.', 'seoprocookieconsent') . '</p>';
-            } elseif (is_wp_error($cleanup)) {
-                echo '<p>' . esc_html($cleanup->get_error_message()) . '</p>';
-            } else {
-                echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" data-spcc-cleanup>';
-                self::fields('cleanup', $key);
-                printf('<input type="hidden" name="confirm" value="%s">', esc_attr($cleanup['confirm']));
-                echo '<p><label><input type="checkbox" required name="ack" value="1"> ' . esc_html__('Remove exactly the listed data from this site. This cannot be undone. Make a backup first. Network-wide data is not removed.', 'seoprocookieconsent') . '</label></p>';
-                submit_button(__('Remove leftover data', 'seoprocookieconsent'), 'delete', 'submit', false);
-                echo '</form>';
-            }
-            echo '</details><hr>';
+            self::render_source($key, $source, $plan);
         }
         if (!$found) {
             echo '<p>' . esc_html__('No supported source data found.', 'seoprocookieconsent') . '</p>';
         }
+        self::render_history();
+        echo '</section>';
+    }
+
+    /**
+     * Render one migration source section and its cleanup controls.
+     *
+     * @param string                             $key    Source key.
+     * @param SEOProCookieConsent_Migrate_Source $source Source adapter.
+     * @param array                              $plan   Dry-run migration plan.
+     */
+    private static function render_source($key, $source, array $plan) {
+        // The Move here notices link to each source by this ID.
+        printf('<h3 id="spcc-import-%3$s">%1$s — %2$s</h3>', esc_html($source::NAME), esc_html($plan['detection']['state']), esc_attr($key));
+        // Adapter notes: modes kept outside the site, and steps only the owner can take.
+        foreach ((array) ($plan['detection']['notes'] ?? array()) as $note) {
+            echo '<p class="description">' . esc_html((string) $note) . '</p>';
+        }
+        echo '<details open><summary>' . esc_html__('Dry run: settings and script rules to add', 'seoprocookieconsent') . '</summary>';
+        self::listing(array_merge($plan['settings'], $plan['scripts']));
+        echo '</details><details><summary>' . esc_html__('Consent cookie mapping', 'seoprocookieconsent') . '</summary>';
+        if ($plan['consent']) {
+            self::listing($plan['consent']);
+        } else {
+            echo '<p>' . esc_html__('No choices carry over: visitors are asked again.', 'seoprocookieconsent') . '</p>';
+        }
+        echo '<p>' . esc_html__('Only complete explicit choices carry over; dismissing the banner does not allow anything. Embeds without an equivalent category remain off. Carry-over starts only after the old banner is inactive.', 'seoprocookieconsent') . '</p></details>';
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+        self::fields('import', $key);
+        self::render_pages($plan['pages']);
+        submit_button(__('Import', 'seoprocookieconsent'), 'primary', 'submit', false);
+        echo '</form><p>' . esc_html($plan['uninstall']) . '</p>';
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '">';
+        self::fields('off', $key);
+        submit_button(__('Stop carrying over old consent', 'seoprocookieconsent'), 'secondary', 'submit', false);
+        echo '</form>';
+        self::render_cleanup($key, $plan);
+        echo '<hr>';
+    }
+
+    /**
+     * Render selectable policy page conversions for one source.
+     *
+     * @param array $pages Detected source pages.
+     */
+    private static function render_pages(array $pages) {
+        $descriptions = array(
+            'cookie'       => __('Replace with Cookie policy block, and turn on Cookie policy (Policies tab) so it shows.', 'seoprocookieconsent'),
+            'settings'     => __('Replace with Cookie settings button block.', 'seoprocookieconsent'),
+            'data_request' => __('Replace with Personal data request block, and turn on Personal data requests (Policies tab) so it shows.', 'seoprocookieconsent'),
+            'static'       => __('Keep your edited document as editable HTML, with a revision.', 'seoprocookieconsent'),
+            'empty'        => __('No document is selected, so it shows nothing. Remove it yourself.', 'seoprocookieconsent'),
+            'manual'       => __('Form or live list with no direct equivalent. Not changed: replace or remove it yourself.', 'seoprocookieconsent'),
+            'gate'         => __('Content shown only after acceptance. Not changed: take its scripts out of the shortcode yourself; services this plugin recognises, and your script rules, are then held back.', 'seoprocookieconsent'),
+            'other'        => __('Banner button, link or status with no equivalent here. Not changed: replace or remove it yourself.', 'seoprocookieconsent'),
+            'link'         => __('Make this link or button open Cookie settings, keeping its text.', 'seoprocookieconsent'),
+            'held'         => __('Keep the content and remove the tags around it. Its scripts are added to Also hold back, unless this plugin already recognises them.', 'seoprocookieconsent'),
+            'unwrap'       => __('Keep the content and remove the tags around it.', 'seoprocookieconsent'),
+            'hosted'       => __('Hosted document, button or widget that stops working when the old plugin or account goes. Not changed: replace it with your own page or link, or remove it yourself.', 'seoprocookieconsent'),
+            'marked'       => __('Marked to wait for the old banner, so it never loads without it. Not changed: make it a normal script or embed again yourself.', 'seoprocookieconsent'),
+        );
+        echo '<fieldset><legend>' . esc_html__('Policy pages (select each page to confirm conversion)', 'seoprocookieconsent') . '</legend>';
+        foreach ($pages as $page) {
+            printf('<p><label><input type="checkbox" name="pages[]" value="%1$d"> %2$s</label></p><ul>', (int) $page['id'], esc_html($page['title']));
+            foreach ($page['tokens'] as $token) {
+                $kind        = (string) ($token['kind'] ?? ($token['cookie'] ? 'cookie' : 'render'));
+                $fallback    = $token['renderable']
+                    ? __('Freeze the rendered document as editable HTML, with a revision.', 'seoprocookieconsent')
+                    : __('Cannot render while the source is inactive: rewrite this document or reactivate the source before importing.', 'seoprocookieconsent');
+                $description = $descriptions[$kind] ?? $fallback;
+                $label       = mb_strlen($token['token']) > 160 ? mb_substr($token['token'], 0, 160) . '…' : $token['token'];
+                printf('<li><code>%1$s</code> — %2$s</li>', esc_html($label), esc_html($description));
+            }
+            echo '</ul>';
+        }
+        echo '</fieldset>';
+    }
+
+    /**
+     * Render leftover data inspection and optional removal controls.
+     *
+     * @param string $key  Source key.
+     * @param array  $plan Dry-run migration plan.
+     */
+    private static function render_cleanup($key, array $plan) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only opens a section; the notices' "Remove leftover data" link.
+        $open = isset($_GET['cleanup']) && sanitize_key(wp_unslash($_GET['cleanup'])) === $key ? ' open' : '';
+        printf('<details id="spcc-cleanup-%1$s"%2$s><summary>%3$s</summary>', esc_attr($key), esc_attr($open), esc_html__('Remove leftover data', 'seoprocookieconsent'));
+        self::listing($plan['leftovers']);
+        if (!empty($plan['leftovers']['kept'])) {
+            echo '<p>' . esc_html__('Kept: old consent records, data requests and anything not known to be generated. Export records from the old plugin before deleting it if you must keep them, then remove these tables or folders yourself after your retention period.', 'seoprocookieconsent') . '</p>';
+        }
+        $cleanup   = SEOProCookieConsent_Migrate::cleanup($key, true);
+        $removable = array_filter(array_intersect_key($plan['leftovers'], array_flip(SEOProCookieConsent_Migrate::REMOVABLE)));
+        if (!$removable) {
+            echo '<p>' . esc_html__('Nothing to remove.', 'seoprocookieconsent') . '</p>';
+        } elseif (is_wp_error($cleanup)) {
+            echo '<p>' . esc_html($cleanup->get_error_message()) . '</p>';
+        } else {
+            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" data-spcc-cleanup>';
+            self::fields('cleanup', $key);
+            printf('<input type="hidden" name="confirm" value="%s">', esc_attr($cleanup['confirm']));
+            echo '<p><label><input type="checkbox" required name="ack" value="1"> ' . esc_html__('Remove exactly the listed data from this site. This cannot be undone. Make a backup first. Network-wide data is not removed.', 'seoprocookieconsent') . '</label></p>';
+            submit_button(__('Remove leftover data', 'seoprocookieconsent'), 'delete', 'submit', false);
+            echo '</form>';
+        }
+        echo '</details>';
+    }
+
+    /** Render recorded import history with undo actions. */
+    private static function render_history() {
         echo '<h3 id="spcc-import-history">' . esc_html__('Import history', 'seoprocookieconsent') . '</h3>';
         foreach (array_reverse((array) get_option(SEOProCookieConsent_Migrate::IMPORTS, array()), true) as $id => $record) {
             printf('<p>%1$s — %2$s — %3$s</p>', esc_html($record['source']), esc_html(wp_date('Y-m-d H:i', $record['time']) ?: ''), esc_html(!empty($record['undone']) ? __('Undone', 'seoprocookieconsent') : $record['state']));
@@ -139,7 +182,6 @@ final class SEOProCookieConsent_Import_Tab {
                 echo '</form>';
             }
         }
-        echo '</section>';
     }
 
     /** @param array $items Safe text inventory. */

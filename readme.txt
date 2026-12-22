@@ -28,7 +28,7 @@ For business sites, blogs, shops and multisite networks that want consent done p
 * **Optional consent records**: pseudonymous choice history, visitor consent ID and copy button, administrator ID lookup and CSV export, automatic expiry. Off by default; no IP addresses stored.
 * **Cookie policy block** that lists your site's cookies and keeps itself up to date, with settings for what it shows, plus suggested privacy policy text.
 * **Replaces Complianz, CookieYes, Cookie Notice, CookieAdmin, GDPR Cookie Compliance, WPConsent, Real Cookie Banner, Cookiebot, iubenda, Termly, Borlabs Cookie and Ultimate GDPR & CCPA**: the Import tab previews, then imports their settings, script rules, policy pages and, where their format is verified, visitors' explicit choices, with undo and leftover cleanup.
-* **Privacy policy** and **Terms and conditions** blocks and shortcodes from a few answers, with AI sections, or your own wording; off by default. Imports matching Complianz Terms & Conditions identity/contact answers once.
+* **Privacy policy**, **Terms and conditions** and **Personal data requests (DSAR)** blocks and shortcodes on Policies, off by default: plain-English starting text, AI and privacy-first sections, verification-first DSAR workflow with 4-week deadlines and WordPress Export/Erase links. Imports Complianz Terms identity/contact answers once.
 
 It is a tool, not legal advice: check the defaults and your policy text with whoever advises you.
 
@@ -63,15 +63,13 @@ WPML/Polylang: translate consent_message and consent_policy_url in the SEO Pro C
 
 From the time zone their browser reports. Nothing is looked up or sent anywhere, and cached pages work. When the time zone is unclear (UTC, or none), visitors are asked first.
 
-= How do I add a privacy policy or terms? =
+= How do I add a privacy policy, terms or data request form? =
 
-Under Policies, fill in Privacy policy or Terms and conditions, switch it on and add its block, [spcc_privacy_policy] or [spcc_terms] to a page. Suggested wording needs your business name and contact details; turn off the AI sections if you do not use AI. Your own wording replaces the suggestions with plain text. Review before publishing: it is a starting point, not legal advice or country-specific compliance. No checkout acceptance or withdrawal form is provided. Old Complianz pages change only when you select them on the Import tab; otherwise replace their block or shortcode after review and deactivation. Clear page caches after changing answers.
+Under Policies, fill in Privacy policy or Terms and conditions, switch on what you need and add its block or shortcode (`[spcc_privacy_policy]`, `[spcc_terms]`, `[spcc_data_request]`) to a page. Review before publishing: starting text is not legal advice. Personal data requests verify requester email first, track 4-week deadlines under Tools → Personal Data Requests and never erase data automatically. Clear page caches after changing answers.
 
 = How do I move from another cookie plugin? =
 
-Imports turn on Keep consent records when local consent rows exist for Complianz Premium, Borlabs Cookie, Ultimate GDPR & CCPA, Real Cookie Banner, CookieAdmin or WPConsent. Dry run and undo include the setting; old records are not read or copied. Empty tables and hosted providers leave it unchanged.
-
-Open Import and review the dry run. Only default settings, missing script rules and selected pages change, with revisions and undo. Hosted modes, Borlabs Cookie and Ultimate GDPR & CCPA ask visitors again. Copy scripts the old plugin ran to your theme before removing it. Then deactivate, delete, remove leftovers and purge caches. Records are kept. WP-CLI: wp seoprocookieconsent migrate. Supported sources, carry-over rules and Pro limits: README.md.
+Open Import and review the dry run: only default settings, missing script rules and selected pages change, with revisions and undo. Local consent rows from Complianz Premium, Borlabs, Ultimate GDPR, Real Cookie Banner, CookieAdmin or WPConsent turn on Keep consent records (old rows are not copied). Then deactivate, delete, remove leftovers and purge caches. WP-CLI: wp seoprocookieconsent migrate. Details: README.md.
 
 = A script that sets cookies still loads =
 
@@ -87,11 +85,7 @@ With Cookie consent on, the server fetches YouTube and Vimeo thumbnails in WP-Cr
 
 = Can I keep consent records? =
 
-With recording on, visitors can copy their consent ID in Cookie settings. Administrators can look up its unexpired history beside the exports, newest first in pages of 100. Records are pseudonymous, not linked to email or accounts: WordPress personal data export/erase tools do not cover these IDs. Use the supplied ID for privacy requests; see README.md for limits.
-
-Keep records for (days) accepts 0–3650: 0 (the default) follows the choice lifetime; a positive value keeps records for the longer of the two periods, without remembering browser choices for longer. Choose how long you need evidence and disclose the period in your privacy policy.
-
-Enable Keep consent records under Consent, then reload settings for CSV exports. Choices link by hash to archived wording, services and local policy source/revision: evidence, not a compliance guarantee. No IP or browser details; ordinary page views send no record. Cached pages without a known hash still record choices. Clear page caches after changes and disclose records in your privacy policy. WP-Cron expires records even with recording off; snapshots stay until uninstall, which removes both. External policies and dynamic content need separate copies.
+Enable Keep consent records under Consent, then reload settings for CSV exports and Consent ID lookup. Visitors can copy their pseudonymous ID in Cookie settings; keep records for 0–3650 days (0 follows choice lifetime) and disclose it in your privacy policy. No IP or browser details are stored; WP-Cron expires records and uninstall removes both tables. Details: README.md.
 
 = When do versions reach WordPress.org? =
 
@@ -110,6 +104,10 @@ With Cookie consent on, WP-Cron fetches thumbnails for embedded videos: YouTube 
 5. On a phone: stacked buttons and held-back embeds that fit.
 
 == Changelog ==
+
+= Unreleased =
+* New: Personal data requests (DSAR) form block and shortcode with signed email verification, Tools → Personal Data Requests queue, 4-week SLA pauses, anti-spoofing checks, WordPress Export/Erase links and retention scrubbing (#275).
+* Improved: Privacy policy and Terms expand ISO country codes, link contact/registration URLs, add optional registration/certificate/complaints links and privacy-first technology section, and link dynamically to the DSAR form (#275).
 
 = 1.0.25 =
 * Developers: core files synced with the starter; no plugin changes.

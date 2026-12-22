@@ -62,14 +62,44 @@ final class SEOProCookieConsent_Terms extends SEOProCookieConsent_Document {
      * @return array
      */
     public static function migrate(array $options, $from_version) {
-        if ($from_version >= 3) {
-            return $options;
+        if ($from_version < 3) {
+            $options = self::migrate_complianz_tc($options);
         }
+        if ($from_version < 4) {
+            $options = self::expand_country_codes($options);
+        }
+        return $options;
+    }
+
+    /**
+     * Import matching Complianz Terms & Conditions identity/contact settings.
+     *
+     * @param array $options Stored settings, without defaults.
+     * @return array
+     */
+    private static function migrate_complianz_tc(array $options) {
         $source = get_option('complianz_tc_options_terms-conditions', array());
         if (!is_array($source)) {
             return $options;
         }
-        $map = array(
+        foreach (self::complianz_tc_map($source) as $old => $new) {
+            if (!isset($source[$old]) || !is_string($source[$old]) || '' === trim($source[$old])) {
+                continue;
+            }
+            $value   = 'terms_country' === $new ? SEOProCookieConsent_Countries::name($source[$old]) : $source[$old];
+            $options = self::import_setting($options, $new, $value);
+        }
+        return $options;
+    }
+
+    /**
+     * Field map for Complianz Terms & Conditions identity/contact answers.
+     *
+     * @param array $source Stored Complianz T&C option array.
+     * @return array<string,string>
+     */
+    private static function complianz_tc_map(array $source) {
+        $map     = array(
             'organisation_name' => 'terms_business',
             'country_company'   => 'terms_country',
         );
@@ -79,9 +109,19 @@ final class SEOProCookieConsent_Terms extends SEOProCookieConsent_Document {
         } elseif ('webpage' === $contact) {
             $map['page_company'] = 'terms_contact';
         }
-        foreach ($map as $old => $new) {
-            if (isset($source[$old]) && is_string($source[$old]) && '' !== trim($source[$old])) {
-                $options = self::import_setting($options, $new, $source[$old]);
+        return $map;
+    }
+
+    /**
+     * Expand stored two-letter country codes to full country names.
+     *
+     * @param array $options Stored settings, without defaults.
+     * @return array
+     */
+    private static function expand_country_codes(array $options) {
+        foreach (array('terms_country', 'privacy_country') as $key) {
+            if (isset($options[$key]) && is_string($options[$key]) && '' !== trim($options[$key])) {
+                $options[$key] = SEOProCookieConsent_Countries::name($options[$key]);
             }
         }
         return $options;
@@ -123,10 +163,9 @@ final class SEOProCookieConsent_Terms extends SEOProCookieConsent_Document {
             . self::liability()
             . self::relations()
             . self::closing()
-            . self::part(__('Contact', 'seoprocookieconsent'), array(
-                __('If you have any questions about these terms, please contact us:', 'seoprocookieconsent'),
-                $contact,
-            ));
+            . self::heading(__('Contact', 'seoprocookieconsent'))
+            . self::paragraphs(__('If you have any questions about these terms, please contact us:', 'seoprocookieconsent'))
+            . self::paragraphs_with_links($contact);
     }
 
     /**
@@ -142,7 +181,7 @@ final class SEOProCookieConsent_Terms extends SEOProCookieConsent_Document {
             __('This website is operated by %s ("we", "us" or "our"). These terms apply to anyone using it ("you") and to the offerings described below. Please read them before using the site or placing an order.', 'seoprocookieconsent'),
             $business
         ));
-        $country = trim((string) SEOProCookieConsent_Settings::get('terms_country'));
+        $country = SEOProCookieConsent_Countries::name((string) SEOProCookieConsent_Settings::get('terms_country'));
         if ('' !== $country) {
             $html .= self::paragraphs(sprintf(
                 /* translators: %s: country where the business is based. */
@@ -339,7 +378,7 @@ final class SEOProCookieConsent_Terms extends SEOProCookieConsent_Document {
             __('You may not transfer your rights or obligations under these terms to anyone else without our written agreement. We may transfer ours to another organisation, such as a buyer of our business; we will tell you if this happens and make sure it does not reduce your rights.', 'seoprocookieconsent'),
             __('Only you and we have rights under these terms, unless they say otherwise.', 'seoprocookieconsent'),
         ));
-        $country = trim((string) SEOProCookieConsent_Settings::get('terms_country'));
+        $country = SEOProCookieConsent_Countries::name((string) SEOProCookieConsent_Settings::get('terms_country'));
         if ('' === $country) {
             return $html;
         }

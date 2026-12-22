@@ -271,7 +271,11 @@ final class SEOProCookieConsent_Migrate extends SEOProCookieConsent_Feature {
                 $wrapped = '<!-- wp:shortcode -->' . "\n" . $token['token'] . "\n" . '<!-- /wp:shortcode -->';
                 $content = str_replace($wrapped, $replacement, $content);
                 // Anywhere else, such as inside a paragraph, a shortcode or HTML element becomes our shortcode; a block comment there is invalid.
-                $inline = array('<!-- wp:seoprocookieconsent/cookie-policy /-->' => '[spcc_cookie_policy]', '<!-- wp:seoprocookieconsent/cookie-settings /-->' => '[spcc_cookie_settings]');
+                $inline = array(
+                    '<!-- wp:seoprocookieconsent/cookie-policy /-->'   => '[spcc_cookie_policy]',
+                    '<!-- wp:seoprocookieconsent/cookie-settings /-->' => '[spcc_cookie_settings]',
+                    '<!-- wp:seoprocookieconsent/data-request /-->'    => '[spcc_data_request]',
+                );
                 $content = str_replace($token['token'], 0 !== strpos($token['token'], '<!--') && isset($inline[$replacement]) ? $inline[$replacement] : $replacement, $content);
             }
             if ($content !== $post->post_content) {
@@ -282,15 +286,7 @@ final class SEOProCookieConsent_Migrate extends SEOProCookieConsent_Feature {
                 $pages[$post->ID] = array('revision' => $revision, 'before' => $post->post_content, 'after' => $content);
             }
         }
-        // The Cookie policy block renders nothing while Cookie policy is off: turn it on with the pages that use it, journaled for undo.
-        if (empty($before['policy']) && !isset($after['policy'])) {
-            foreach ($pages as $page) {
-                if (false !== strpos($page['after'], '<!-- wp:seoprocookieconsent/cookie-policy') || false !== strpos($page['after'], '[spcc_cookie_policy')) {
-                    $after['policy'] = true;
-                    break;
-                }
-            }
-        }
+        $after   = self::enable_converted_features($before, $after, $pages);
         $records = (array) get_option(self::IMPORTS, array());
         if (!$after && !$pages) {
             // Nothing left to bring across still counts as imported, so the notices move on to switching.
@@ -321,6 +317,34 @@ final class SEOProCookieConsent_Migrate extends SEOProCookieConsent_Feature {
         update_option(self::IMPORTS, $records, false);
         self::refresh();
         return array('changed' => true, 'id' => $id);
+    }
+
+    /**
+     * Turn on Cookie policy or Personal data requests when converted pages use
+     * their blocks/shortcodes, journaled for undo.
+     *
+     * @param array<string,mixed> $before Existing settings.
+     * @param array<string,mixed> $after  Settings to save.
+     * @param array<int,array>    $pages  Converted page map.
+     * @return array<string,mixed>
+     */
+    private static function enable_converted_features(array $before, array $after, array $pages) {
+        $features = array(
+            'policy'       => array('<!-- wp:seoprocookieconsent/cookie-policy', '[spcc_cookie_policy'),
+            'data_request' => array('<!-- wp:seoprocookieconsent/data-request', '[spcc_data_request'),
+        );
+        foreach ($features as $key => $needles) {
+            if (!empty($before[$key]) || isset($after[$key])) {
+                continue;
+            }
+            foreach ($pages as $page) {
+                if (false !== strpos($page['after'], $needles[0]) || false !== strpos($page['after'], $needles[1])) {
+                    $after[$key] = true;
+                    break;
+                }
+            }
+        }
+        return $after;
     }
 
     /**

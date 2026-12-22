@@ -31,6 +31,14 @@ acknowledgement. Forms remain usable without JavaScript. Content and actions
 flow vertically on phones, with the existing wrapping navigation; no motion
 or new breakpoints. Long artifact names must wrap rather than widen the page.
 
+Tools → Personal Data Requests uses the shared header (`enqueue_header()`,
+`render_header()`) and Light / Dark / System mode, with plugin-scoped
+`.spcc-dsar-admin__*` layout and status tag classes (`assets/css/data-requests-admin.css`).
+The front-end Personal data request form (`assets/css/spcc.css` `.spcc-dsar*`)
+inherits the existing `--spcc-*` theme tokens for Kadence light/dark and block
+themes, with 44px controls, single-column phone stacking and polite live status
+announcements.
+
 - The header has an icon button after Buy me a coffee, with Light, Dark
   and System radio menu items. Each item has an icon, label and current
   choice tick. Screen readers get the mode name and save-failure message.

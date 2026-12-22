@@ -715,6 +715,169 @@
     opacity: 0.85;
 }
 
+/* Personal data request (DSAR) form -------------------------------------- */
+
+.spcc-dsar {
+    margin: 2em 0;
+    padding: 24px;
+    border: 1px solid var(--spcc-border);
+    border-radius: 12px;
+    background: rgb(127 127 127 / 5%);
+    color: inherit;
+}
+
+.spcc-dsar__title {
+    margin: 0 0 12px;
+}
+
+.spcc-dsar__intro,
+.spcc-dsar__noscript,
+.spcc-dsar__retention {
+    margin: 0 0 16px;
+    font-size: 0.9375em;
+}
+
+.spcc-dsar__retention {
+    opacity: 0.85;
+    font-size: 0.875em;
+}
+
+.spcc-dsar__form {
+    display: grid;
+    gap: 16px;
+}
+
+.spcc-dsar__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.spcc-dsar__fieldset {
+    margin: 0;
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid var(--spcc-border);
+    display: grid;
+    gap: 8px;
+}
+
+.spcc-dsar__legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 4px;
+    font-weight: 600;
+    color: var(--spcc-strong);
+}
+
+.spcc-dsar__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.spcc-dsar__field {
+    display: grid;
+    gap: 4px;
+}
+
+.spcc-dsar__field > label {
+    font-weight: 600;
+    color: var(--spcc-strong);
+}
+
+.spcc-dsar__field input[type="text"],
+.spcc-dsar__field input[type="email"],
+.spcc-dsar__field input[type="tel"],
+.spcc-dsar__field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--spcc-border);
+    border-radius: var(--spcc-radius);
+    background: var(--spcc-bg);
+    color: var(--spcc-text);
+    font: inherit;
+}
+
+.spcc-dsar__field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.spcc-dsar__choices {
+    display: grid;
+    gap: 8px;
+}
+
+.spcc-dsar__choices--inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+.spcc-dsar__choices--cols {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.spcc-dsar__choice {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.spcc-dsar__choice input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+}
+
+.spcc-dsar__help {
+    margin: 0;
+    font-size: 0.875em;
+    opacity: 0.85;
+}
+
+.spcc-dsar__req {
+    opacity: 0.85;
+}
+
+.spcc-dsar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.spcc-dsar__status {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--spcc-border);
+    border-radius: var(--spcc-radius);
+    background: rgb(127 127 127 / 8%);
+    font-size: 0.9375em;
+}
+
+.spcc-dsar__status--error {
+    border-color: currentColor;
+}
+
+@media (width <= 600px) {
+    .spcc-dsar {
+        padding: 16px;
+    }
+
+    .spcc-dsar__actions .spcc-btn {
+        width: 100%;
+    }
+}
+
 @media print {
     .spcc-banner,
     .spcc-reopen {
