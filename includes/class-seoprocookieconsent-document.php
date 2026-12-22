@@ -186,4 +186,59 @@ abstract class SEOProCookieConsent_Document extends SEOProCookieConsent_Feature 
         }
         return $html;
     }
+
+    /**
+     * Escape each nonempty line as a paragraph, turning bare http(s) URLs and
+     * email addresses into safe clickable links without executing HTML or shortcodes.
+     *
+     * @param string $text Plain text.
+     * @return string
+     */
+    protected static function paragraphs_with_links($text) {
+        $html = '';
+        foreach (preg_split('/\r\n|\r|\n/', $text) ?: array() as $line) {
+            if ('' === trim($line)) {
+                continue;
+            }
+            $html .= '<p>' . self::linkify_plain($line) . '</p>';
+        }
+        return $html;
+    }
+
+    /**
+     * Escape plain text while linking bare http(s) URLs and email addresses.
+     *
+     * @param string $line Plain-text line.
+     * @return string Safe HTML.
+     */
+    private static function linkify_plain($line) {
+        $pattern = '~(https?://[^\s<>"]+|(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})~i';
+        $parts   = preg_split($pattern, $line, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if (!is_array($parts)) {
+            return esc_html($line);
+        }
+        $out = '';
+        foreach ($parts as $index => $part) {
+            if (0 === $index % 2) {
+                $out .= esc_html($part);
+                continue;
+            }
+            $trailing = '';
+            while ('' !== $part && preg_match('/[.,;:!?)\]]$/', $part)) {
+                $trailing = substr($part, -1) . $trailing;
+                $part     = substr($part, 0, -1);
+            }
+            if (0 === stripos($part, 'http://') || 0 === stripos($part, 'https://')) {
+                $url = esc_url($part, array('http', 'https'));
+                $out .= '' !== $url
+                    ? '<a href="' . $url . '" rel="noopener">' . esc_html($part) . '</a>' . esc_html($trailing)
+                    : esc_html($part . $trailing);
+            } elseif (is_email($part)) {
+                $out .= '<a href="' . esc_url('mailto:' . $part) . '">' . esc_html($part) . '</a>' . esc_html($trailing);
+            } else {
+                $out .= esc_html($part . $trailing);
+            }
+        }
+        return $out;
+    }
 }

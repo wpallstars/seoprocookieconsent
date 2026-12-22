@@ -42,9 +42,13 @@ final class SEOProCookieConsent_Privacy extends SEOProCookieConsent_Document {
             array(
                 'privacy_business'     => array('type' => 'text', 'label' => __('Business or owner name', 'seoprocookieconsent'), 'description' => __('The legal name responsible for personal information collected through this site. Leave empty to use the Terms and conditions answer. Required for the suggested wording.', 'seoprocookieconsent')),
                 'privacy_country'      => array('type' => 'text', 'label' => __('Country', 'seoprocookieconsent'), 'description' => __('Where the business is based, named in the introduction and under Complaints. Leave empty to use the Terms and conditions answer.', 'seoprocookieconsent')),
-                'privacy_registration' => array('type' => 'lines', 'label' => __('Data protection registration', 'seoprocookieconsent'), 'description' => __('Optional: your registration with a data protection authority, where the law asks for one, such as the authority\'s name and your registration number.', 'seoprocookieconsent')),
-                'privacy_contact'      => array('type' => 'lines', 'label' => __('Contact details', 'seoprocookieconsent'), 'description' => __('Public email, contact page or postal address for privacy questions and requests. Leave empty to use the Terms and conditions answer. Required for the suggested wording; this is shown as plain text.', 'seoprocookieconsent')),
-                'privacy_providers'    => array('type' => 'lines', 'label' => __('Main service providers', 'seoprocookieconsent'), 'description' => __('Optional: services that handle personal information for you, one per line with their country and what they do, such as "Web host, Germany: hosting and backups". Listed where the policy explains sharing.', 'seoprocookieconsent')),
+                'privacy_registration'          => array('type' => 'lines', 'label' => __('Data protection registration', 'seoprocookieconsent'), 'description' => __('Optional: your registration with a data protection authority, where the law asks for one, such as the authority\'s name and your registration number.', 'seoprocookieconsent')),
+                'privacy_registration_url'      => array('type' => 'url', 'network' => false, 'label' => __('Registration verification link', 'seoprocookieconsent'), 'description' => __('Optional: web address where visitors can verify your registration on the authority\'s public register.', 'seoprocookieconsent')),
+                'privacy_registration_cert_url' => array('type' => 'url', 'network' => false, 'label' => __('Registration certificate link', 'seoprocookieconsent'), 'description' => __('Optional: link to a copy of your data protection certificate (such as a PDF in your Media Library).', 'seoprocookieconsent')),
+                'privacy_contact'               => array('type' => 'lines', 'label' => __('Contact details', 'seoprocookieconsent'), 'description' => __('Public email, contact page or postal address for privacy questions and requests. Leave empty to use the Terms and conditions answer. Required for the suggested wording; valid email addresses and web addresses are linked automatically.', 'seoprocookieconsent')),
+                'privacy_complaints_url'        => array('type' => 'url', 'network' => false, 'label' => __('Complaints page', 'seoprocookieconsent'), 'description' => __('Optional: link to your complaints page or form, shown under Complaints and noted under Your rights without limiting data protection rights.', 'seoprocookieconsent')),
+                'privacy_providers'             => array('type' => 'lines', 'label' => __('Main service providers', 'seoprocookieconsent'), 'description' => __('Optional: services that handle personal information for you, one per line with their country and what they do, such as "Web host, Germany: hosting and backups". Listed where the policy explains sharing.', 'seoprocookieconsent')),
+                'privacy_minimal_tech'          => array('type' => 'bool', 'default' => false, 'label' => __('Section on privacy-first technology choices', 'seoprocookieconsent'), 'description' => __('Adds a short section stating that you prefer self-hosted, identifiably managed tools, avoid unnecessary third-party tracking and aim for minimal cookie use. Turn on only if that is true for this site.', 'seoprocookieconsent')),
                 'privacy_ai'           => array('type' => 'bool', 'default' => true, 'label' => __('Section on the use of AI', 'seoprocookieconsent'), 'description' => __('Says that you use AI services from several providers to develop the site and your services, and may also use them to help answer questions and support requests, and that you endeavour to remove personal information from what you send to AI (unless "AI answers messages and delivers orders" is on, which says the AI service may receive names, contact and order details instead). Turn it off if that is not true for this site.', 'seoprocookieconsent')),
                 'privacy_ai_operations' => array('type' => 'bool', 'default' => false, 'label' => __('AI answers messages and delivers orders', 'seoprocookieconsent'), 'description' => __('Turn on if AI answers messages or tickets and delivers orders on this site. Replaces the sentence that personal information is removed before it reaches the AI service with one saying the service may receive what was sent, including name, contact and order details. Also adds delivering orders to the Terms section on AI.', 'seoprocookieconsent')),
                 'privacy_ai_features'  => array('type' => 'bool', 'default' => false, 'label' => __('AI features on this website', 'seoprocookieconsent'), 'description' => __('Turn on if visitors can use AI through this site, such as a chat assistant, AI search, or forms and tools that use AI. Adds to the section on AI that what they type, upload or submit is sent in full to the AI provider, without personal information removed, and asks them not to include personal or confidential information. Say so where they use the feature too.', 'seoprocookieconsent')),
@@ -83,15 +87,15 @@ final class SEOProCookieConsent_Privacy extends SEOProCookieConsent_Document {
             . self::purposes()
             . self::ai_use()
             . self::cookies()
+            . self::minimal_tech()
             . self::sharing()
             . self::keeping()
             . self::added_sections(false)
             . self::rights()
             . self::closing()
-            . self::part(__('Contact', 'seoprocookieconsent'), array(
-                __('If you have any questions about this policy or how we handle your personal information, or want to use your rights, please contact us:', 'seoprocookieconsent'),
-                $contact,
-            ));
+            . self::heading(__('Contact', 'seoprocookieconsent'))
+            . self::paragraphs(__('If you have any questions about this policy or how we handle your personal information, or want to use your rights, please contact us:', 'seoprocookieconsent'))
+            . self::paragraphs_with_links($contact);
     }
 
     /**
@@ -115,7 +119,19 @@ final class SEOProCookieConsent_Privacy extends SEOProCookieConsent_Document {
                 $country
             ));
         }
-        $html .= self::paragraphs((string) SEOProCookieConsent_Settings::get('privacy_registration'));
+        $html .= self::paragraphs_with_links((string) SEOProCookieConsent_Settings::get('privacy_registration'));
+        $reg_links = array();
+        $reg_url   = trim((string) SEOProCookieConsent_Settings::get('privacy_registration_url'));
+        if ('' !== $reg_url) {
+            $reg_links[] = '<a href="' . esc_url($reg_url) . '" rel="noopener">' . esc_html__('Verify our data protection registration', 'seoprocookieconsent') . '</a>';
+        }
+        $cert_url = trim((string) SEOProCookieConsent_Settings::get('privacy_registration_cert_url'));
+        if ('' !== $cert_url) {
+            $reg_links[] = '<a href="' . esc_url($cert_url) . '" rel="noopener">' . esc_html__('View our registration certificate', 'seoprocookieconsent') . '</a>';
+        }
+        if ($reg_links) {
+            $html .= '<p>' . implode(' · ', $reg_links) . '</p>';
+        }
         $html .= self::paragraphs(__('This policy applies wherever you visit from. Please read it with any more specific notice we give you when we collect information, such as on a form; those notices add to this policy.', 'seoprocookieconsent'));
         return $html . self::paragraphs(__('If we handle personal information for a customer as part of a service we provide to them, we do so on their instructions, and their privacy notice explains how it is used.', 'seoprocookieconsent'));
     }
@@ -222,6 +238,21 @@ final class SEOProCookieConsent_Privacy extends SEOProCookieConsent_Document {
     }
 
     /**
+     * Optional section on privacy-first technology choices.
+     *
+     * @return string
+     */
+    private static function minimal_tech() {
+        if (!(bool) SEOProCookieConsent_Settings::get('privacy_minimal_tech')) {
+            return '';
+        }
+        return self::part(__('Privacy-first technology choices', 'seoprocookieconsent'), array(
+            __('We favour self-hosted and identifiably managed services over unnecessary third-party tracking tools, to keep our data footprint minimal and reduce the risk of unauthorised exposure.', 'seoprocookieconsent'),
+            __('Where practical, we build and configure this website to avoid or minimise optional cookies, and we respect all personal data rights requests without prejudice.', 'seoprocookieconsent'),
+        ));
+    }
+
+    /**
      * Who we share information with, and international transfers.
      *
      * @return string
@@ -287,14 +318,32 @@ final class SEOProCookieConsent_Privacy extends SEOProCookieConsent_Document {
             __('not be subject to decisions based solely on automated processing that have legal or similarly significant effects on you;', 'seoprocookieconsent'),
             __('withdraw your consent at any time, without affecting what we did before.', 'seoprocookieconsent'),
         );
-        return self::part(__('Your rights', 'seoprocookieconsent'), array(
+        $html = self::part(__('Your rights', 'seoprocookieconsent'), array(
             __('Depending on where you live, you may have the right to:', 'seoprocookieconsent'),
             $rights,
             __('Some rights apply only in certain circumstances or may be limited by law, for example where we must keep records. If so, we will tell you.', 'seoprocookieconsent'),
-            __('To use these rights, contact us using the details below and tell us what you would like. We may need to confirm your identity first, so that we do not give out, change or delete someone else\'s information, and may ask for details that help us find what you need. If someone asks on your behalf, we need your written permission.', 'seoprocookieconsent'),
+            __('To use these rights, contact us using the details below and tell us what you would like. We may need to confirm your identity first, so that we do not give out, change or delete someone else\'s information, and may ask for details that help us find what you need. If someone asks on your behalf (including a spouse or relative), we need your signed written permission.', 'seoprocookieconsent'),
             __('We reply without undue delay and within four weeks. If a request is complex or you send several, we may take longer where the law allows, and will tell you why. We do not charge, unless a request is clearly unfounded, repetitive or excessive, when we may charge a reasonable fee or decline it.', 'seoprocookieconsent'),
             __('Please tell us if your personal information changes, so we can keep it accurate.', 'seoprocookieconsent'),
         ));
+        if (SEOProCookieConsent_Data_Request::enabled()) {
+            $request_url = SEOProCookieConsent_Data_Request::form_url();
+            $html       .= '<p>' . sprintf(
+                /* translators: %s: link to the personal data request form. */
+                esc_html__('You can submit a request online using our %s.', 'seoprocookieconsent'),
+                '<a href="' . esc_url($request_url) . '">' . esc_html__('personal data request form', 'seoprocookieconsent') . '</a>'
+            ) . '</p>';
+            $html .= self::paragraphs(SEOProCookieConsent_Data_Request::retention_summary());
+        }
+        $complaints_url = trim((string) SEOProCookieConsent_Settings::get('privacy_complaints_url'));
+        if ('' !== $complaints_url) {
+            $html .= '<p>' . sprintf(
+                /* translators: %s: link to the complaints page. */
+                esc_html__('If your concern is about a service issue or general complaint, please let us know through our %s first so we can try to put it right. Raising a complaint never affects your data protection rights, which you can exercise at any time.', 'seoprocookieconsent'),
+                '<a href="' . esc_url($complaints_url) . '">' . esc_html__('complaints page', 'seoprocookieconsent') . '</a>'
+            ) . '</p>';
+        }
+        return $html;
     }
 
     /**
@@ -312,10 +361,19 @@ final class SEOProCookieConsent_Privacy extends SEOProCookieConsent_Document {
                 __('You also have the right to complain at any time to the data protection authority where you live or work, or in %s, where we are based.', 'seoprocookieconsent'),
                 $country
             );
-        return self::part(__('Complaints', 'seoprocookieconsent'), array(
+        $complaints_html = self::part(__('Complaints', 'seoprocookieconsent'), array(
             __('If you are unhappy with how we handle your personal information, including our use of automated tools such as AI, please contact us first so we can try to put it right. Tell us what happened and what you would like us to do. We will acknowledge your complaint, look into it promptly and fairly, and tell you the outcome and what we will do about it.', 'seoprocookieconsent'),
             $authority,
-        )) . self::part(__('Children', 'seoprocookieconsent'), array(
+        ));
+        $complaints_url = trim((string) SEOProCookieConsent_Settings::get('privacy_complaints_url'));
+        if ('' !== $complaints_url) {
+            $complaints_html .= '<p>' . sprintf(
+                /* translators: %s: link to the complaints page. */
+                esc_html__('You can also raise a complaint through our %s.', 'seoprocookieconsent'),
+                '<a href="' . esc_url($complaints_url) . '">' . esc_html__('complaints page', 'seoprocookieconsent') . '</a>'
+            ) . '</p>';
+        }
+        return $complaints_html . self::part(__('Children', 'seoprocookieconsent'), array(
             __('This website is not intended for children. We do not knowingly collect personal information from children under the age at which they can consent to it where they live, and ask them not to send it without a parent\'s or guardian\'s permission. If you think a child has given us personal information, please contact us and we will delete it.', 'seoprocookieconsent'),
         )) . self::part(__('Other websites', 'seoprocookieconsent'), array(
             __('This website may link to other websites, or include content, plug-ins or applications from them, such as videos, maps and social media posts. Following those links or allowing those connections may let the other websites collect information about you. We do not control them and are not responsible for their privacy practices, and this policy does not cover them; please read their own privacy policies.', 'seoprocookieconsent'),
@@ -343,7 +401,7 @@ final class SEOProCookieConsent_Privacy extends SEOProCookieConsent_Document {
      * @return string
      */
     private static function country() {
-        return trim(self::answer('privacy_country', 'terms_country'));
+        return SEOProCookieConsent_Countries::name(self::answer('privacy_country', 'terms_country'));
     }
 
     /**

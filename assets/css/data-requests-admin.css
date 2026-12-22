@@ -1,0 +1,204 @@
+/**
+ * Admin styles for Tools → Personal Data Requests.
+ * Uses only plugin-scoped .spcc-dsar-admin__* classes (STYLING.md → Classes a
+ * plugin may use); never restyles shared core classes.
+ * Light keeps WordPress's colours; dark reads --spcc-ui-* tokens from the
+ * shared admin theme stylesheet.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-FileCopyrightText: 2026 Marcus Quinn
+ * Additional terms (GPL-3.0 section 7(b)): ATTRIBUTION.txt
+ * Provenance: wpas-647035161c3dc0ef. Copies, even of part, keep these lines.
+ */
+
+.spcc-dsar-admin__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin: 0 0 16px;
+}
+
+.spcc-dsar-admin__head h2 {
+    margin: 0 0 4px;
+}
+
+.spcc-dsar-admin__head-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.spcc-dsar-admin__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+.spcc-dsar-admin__filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border: 1px solid var(--spcc-ui-border, #dcdcde);
+    border-radius: 999px;
+    background: var(--spcc-ui-surface, #fff);
+    color: var(--spcc-ui-accent, #2271b1);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.spcc-dsar-admin__filter:hover,
+.spcc-dsar-admin__filter:focus {
+    border-color: var(--spcc-ui-accent, #2271b1);
+}
+
+.spcc-dsar-admin__filter--current {
+    border-color: var(--spcc-ui-accent, #2271b1);
+    background: var(--spcc-ui-raised, #f0f6fc);
+    color: var(--spcc-ui-text, #1d2327);
+    font-weight: 600;
+}
+
+.spcc-dsar-admin__count {
+    color: var(--spcc-ui-muted, #50575e);
+    font-weight: 400;
+}
+
+.spcc-dsar-admin__table-wrap {
+    clear: both;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.spcc-dsar-admin__table {
+    min-width: 720px;
+}
+
+.spcc-dsar-admin__callout {
+    margin: 12px 0;
+    padding: 12px 16px;
+    border: 1px solid var(--spcc-ui-border, #dcdcde);
+    border-inline-start: 4px solid var(--spcc-ui-accent, #2271b1);
+    border-radius: 4px;
+    background: var(--spcc-ui-surface, #fff);
+    color: var(--spcc-ui-text, #1d2327);
+}
+
+.spcc-dsar-admin__callout p {
+    margin: 0;
+}
+
+.spcc-dsar-admin__callout--warning {
+    border-inline-start-color: var(--spcc-ui-warning, #dba617);
+}
+
+.spcc-dsar-admin__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+    align-items: start;
+}
+
+.spcc-dsar-admin__card {
+    padding: 16px 20px;
+    border: 1px solid var(--spcc-ui-border, #dcdcde);
+    border-radius: 6px;
+    background: var(--spcc-ui-surface, #fff);
+    color: var(--spcc-ui-text, #1d2327);
+}
+
+.spcc-dsar-admin__card h3 {
+    margin: 0 0 12px;
+}
+
+.spcc-dsar-admin__dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+
+.spcc-dsar-admin__dl dt {
+    font-weight: 600;
+    margin: 8px 0 0;
+}
+
+.spcc-dsar-admin__dl dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.spcc-dsar-admin__notes {
+    padding: 10px 12px;
+    border: 1px solid var(--spcc-ui-border, #dcdcde);
+    border-radius: 4px;
+    background: var(--spcc-ui-raised, #f6f7f7);
+}
+
+.spcc-dsar-admin__matches {
+    margin: 12px 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+}
+
+.spcc-dsar-admin__inline-form {
+    display: inline-block;
+    margin-inline-start: 6px;
+}
+
+.spcc-dsar-admin__core-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.spcc-dsar-admin__action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.spcc-dsar-admin__erase-form {
+    padding-top: 12px;
+    border-top: 1px solid var(--spcc-ui-divider, #dcdcde);
+}
+
+.spcc-dsar-admin__tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--spcc-ui-border, #c3c4c7);
+    border-radius: 999px;
+    background: var(--spcc-ui-raised, #f6f7f7);
+    color: var(--spcc-ui-text, #1d2327);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.spcc-dsar-admin__tag--warn {
+    border-color: #996800;
+    background: rgba(219, 166, 23, 0.14);
+}
+
+.spcc-dsar-admin__tag--danger {
+    border-color: #b32d2e;
+    background: rgba(214, 54, 56, 0.14);
+}
+
+html.spcc-dark .spcc-dsar-admin__tag--warn {
+    border-color: var(--spcc-ui-warning, #f0c33c);
+    color: var(--spcc-ui-warning, #f0c33c);
+}
+
+html.spcc-dark .spcc-dsar-admin__tag--danger {
+    border-color: var(--spcc-ui-bad, #ff8085);
+    color: var(--spcc-ui-bad, #ff8085);
+}

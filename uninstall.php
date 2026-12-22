@@ -44,6 +44,11 @@ function seoprocookieconsent_uninstall_site() {
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- remove only this site's private presentation archive.
     $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS %i', $wpdb->prefix . 'seoprocookieconsent_snapshots'));
 
+    delete_option('seoprocookieconsent_data_requests_schema');
+    wp_clear_scheduled_hook('seoprocookieconsent_data_requests_cleanup');
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- remove only this site's personal data request table on uninstall.
+    $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS %i', $wpdb->prefix . 'seoprocookieconsent_data_requests'));
+
     wp_unschedule_hook('seoprocookieconsent_thumbnail');
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one-off removal of indexed, non-autoloaded thumbnail cache options.
     $wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like('seoprocookieconsent_thumbnail_') . '%'));

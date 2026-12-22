@@ -271,7 +271,11 @@ final class SEOProCookieConsent_Migrate extends SEOProCookieConsent_Feature {
                 $wrapped = '<!-- wp:shortcode -->' . "\n" . $token['token'] . "\n" . '<!-- /wp:shortcode -->';
                 $content = str_replace($wrapped, $replacement, $content);
                 // Anywhere else, such as inside a paragraph, a shortcode or HTML element becomes our shortcode; a block comment there is invalid.
-                $inline = array('<!-- wp:seoprocookieconsent/cookie-policy /-->' => '[spcc_cookie_policy]', '<!-- wp:seoprocookieconsent/cookie-settings /-->' => '[spcc_cookie_settings]');
+                $inline = array(
+                    '<!-- wp:seoprocookieconsent/cookie-policy /-->'   => '[spcc_cookie_policy]',
+                    '<!-- wp:seoprocookieconsent/cookie-settings /-->' => '[spcc_cookie_settings]',
+                    '<!-- wp:seoprocookieconsent/data-request /-->'    => '[spcc_data_request]',
+                );
                 $content = str_replace($token['token'], 0 !== strpos($token['token'], '<!--') && isset($inline[$replacement]) ? $inline[$replacement] : $replacement, $content);
             }
             if ($content !== $post->post_content) {
@@ -287,6 +291,15 @@ final class SEOProCookieConsent_Migrate extends SEOProCookieConsent_Feature {
             foreach ($pages as $page) {
                 if (false !== strpos($page['after'], '<!-- wp:seoprocookieconsent/cookie-policy') || false !== strpos($page['after'], '[spcc_cookie_policy')) {
                     $after['policy'] = true;
+                    break;
+                }
+            }
+        }
+        // The Personal data request block renders nothing while Personal data requests is off: turn it on with converted pages, journaled for undo.
+        if (empty($before['data_request']) && !isset($after['data_request'])) {
+            foreach ($pages as $page) {
+                if (false !== strpos($page['after'], '<!-- wp:seoprocookieconsent/data-request') || false !== strpos($page['after'], '[spcc_data_request')) {
+                    $after['data_request'] = true;
                     break;
                 }
             }

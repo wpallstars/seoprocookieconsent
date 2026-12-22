@@ -28,8 +28,10 @@ list, regions or the cookie policy. Users' docs are in `README.md`.
 | Meta | `includes/class-seoprocookieconsent-meta.php` | While Consent is on: Meta Pixel for WordPress sends no server events and sets no `_fbp`/`_fbc` until Meta Pixel is allowed. |
 | Policy | `includes/features/class-seoprocookieconsent-policy.php` | Cookie policy shortcode and block (auto-updating), privacy policy guide text. |
 | Documents | `includes/class-seoprocookieconsent-document.php` | Shared base of Terms and Privacy: questions under the switch, shortcode and block, Your own wording, add-on sections, plain-text escaping. |
-| Privacy | `includes/features/class-seoprocookieconsent-privacy.php` | Privacy policy shortcode and block from the owner's answers, with the AI section. |
+| Privacy | `includes/features/class-seoprocookieconsent-privacy.php` | Privacy policy shortcode and block from the owner's answers, with the AI section, optional registration/certificate links, optional privacy-first technology choices, complaints page link and dynamic Data Request integration. |
 | Terms | `includes/features/class-seoprocookieconsent-terms.php` | Terms and conditions shortcode and block from the owner's answers, with the AI section. |
+| Countries | `includes/class-seoprocookieconsent-countries.php` | ISO 3166-1 alpha-2 country code expansion for imported and entered country names. |
+| Data requests | `includes/features/class-seoprocookieconsent-data-request.php`, `includes/class-seoprocookieconsent-data-request-store.php`, `includes/admin/class-seoprocookieconsent-data-requests-page.php`, `assets/js/data-request.js` | Page-cache-safe DSAR block and shortcode, signed email ownership verification, anti-spoofing Tools → Personal Data Requests queue, SLA clock with identity-check pauses, retention scrubbing and WordPress Core Export/Erase bridge. |
 | Front end | `assets/js/spcc.js`, `assets/css/spcc.css` | Region decision, consent cookie, banner and dialog, releasing held-back tags, Google Consent Mode and WP Consent API signals. |
 
 ## Banner at the first paint
@@ -306,6 +308,55 @@ settings and scripts.
 `seoprocookieconsent_privacy_sections` adds plain-text sections before
 "Your rights". Nothing is imported: Complianz privacy statements are kept
 as HTML by the Import tab, and no page is changed.
+
+ISO-2 country codes (`terms_country` and `privacy_country`, including values
+imported from Complianz Terms & Conditions) expand through
+`SEOProCookieConsent_Countries::name()` on upgrade (DB version 4) and render.
+`SEOProCookieConsent_Document::paragraphs_with_links()` safely links bare
+`http(s)` URLs and email addresses in contact and registration lines without
+executing HTML or shortcodes. Optional `privacy_registration_url`,
+`privacy_registration_cert_url`, `privacy_minimal_tech` and
+`privacy_complaints_url` extend the suggested policy; when
+**Personal data requests** is enabled, "Your rights" links to the request form
+and prints the live retention summary.
+
+## Personal data requests (DSAR)
+
+`SEOProCookieConsent_Data_Request` (`includes/features/class-seoprocookieconsent-data-request.php`)
+is an off-by-default feature on Policies registering `seoprocookieconsent/data-request`
+and `[spcc_data_request]`.
+
+- **Page-cache safe:** rendered HTML never varies by visitor, embeds no nonce
+  or IP address, and reads `spcc_consent` client-side in `assets/js/data-request.js`
+  only to pre-fill the optional Consent ID field when Consent records are on.
+- **Anti-spoofing & verification-first:** `POST /seoprocookieconsent/v1/data-requests`
+  enforces same-origin JSON, honeypot, minimum fill time, HMAC-keyed transient
+  rate limits (no raw IPs stored) and optional Simple Cloudflare Turnstile check.
+  Requests start `unverified` and store only a SHA-256 hash of a 256-bit
+  verification token. Opening `?spcc_dsar_verify=<token>` with `GET` prints a
+  confirmation button (so email link scanners cannot consume the token); `POST`
+  transitions the row to `open`, starts the 28-day SLA clock and notifies
+  administrators.
+- **Admin workflow (`Tools → Personal Data Requests`):** read-only lookup of
+  matching WordPress user, comments, Consent ID records, WooCommerce orders,
+  FluentCRM contacts and Fluent Forms entries; prominent third-party authority
+  and fabricated-takedown warnings; one-click proof-of-identity email that
+  pauses the 28-day clock (`awaiting_id`) until resumed; structured decline
+  reasons; immutable JSON audit log; CSV export; and explicit admin-confirmed
+  creation of WordPress core `export_personal_data` and `remove_personal_data`
+  requests (never automatic erasure).
+- **Storage and retention:** `{db_prefix}seoprocookieconsent_data_requests` is
+  lazily created with `dbDelta` only after enabling. Daily
+  `seoprocookieconsent_data_requests_cleanup` deletes unverified submissions
+  after 7 days, scrubs personal details after `data_request_days` (default 365)
+  into a minimal anonymised compliance log, and deletes logs after
+  `max(data_request_days, data_request_log_days)` (default 1,095; 0 deletes the
+  row immediately). Uninstall drops the table, schema option and cron event.
+- **Hooks:** `seoprocookieconsent_data_request_submitted` and
+  `seoprocookieconsent_data_request_verified`. WP-CLI: `wp seoprocookieconsent requests`.
+- **Complianz migration:** `[cmplz-data-request]` and `[cmplz-dnsmpd]` replace
+  with `<!-- wp:seoprocookieconsent/data-request /-->` and enable `data_request`
+  (journaled for undo).
 
 Terms (`includes/features/class-seoprocookieconsent-terms.php`) is a separate,
 off-by-default feature on Policies. `seoprocookieconsent/terms` and

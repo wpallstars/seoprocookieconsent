@@ -78,9 +78,10 @@ final class SEOProCookieConsent_Import_Tab {
                 printf('<p><label><input type="checkbox" name="pages[]" value="%1$d"> %2$s</label></p><ul>', (int) $page['id'], esc_html($page['title']));
                 foreach ($page['tokens'] as $token) {
                     $descriptions = array(
-                        'cookie'   => __('Replace with Cookie policy block, and turn on Cookie policy (Policies tab) so it shows.', 'seoprocookieconsent'),
-                        'settings' => __('Replace with Cookie settings button block.', 'seoprocookieconsent'),
-                        'static'   => __('Keep your edited document as editable HTML, with a revision.', 'seoprocookieconsent'),
+                        'cookie'       => __('Replace with Cookie policy block, and turn on Cookie policy (Policies tab) so it shows.', 'seoprocookieconsent'),
+                        'settings'     => __('Replace with Cookie settings button block.', 'seoprocookieconsent'),
+                        'data_request' => __('Replace with Personal data request block, and turn on Personal data requests (Policies tab) so it shows.', 'seoprocookieconsent'),
+                        'static'       => __('Keep your edited document as editable HTML, with a revision.', 'seoprocookieconsent'),
                         'empty'    => __('No document is selected, so it shows nothing. Remove it yourself.', 'seoprocookieconsent'),
                         'manual'   => __('Form or live list with no direct equivalent. Not changed: replace or remove it yourself.', 'seoprocookieconsent'),
                         'gate'     => __('Content shown only after acceptance. Not changed: take its scripts out of the shortcode yourself; services this plugin recognises, and your script rules, are then held back.', 'seoprocookieconsent'),

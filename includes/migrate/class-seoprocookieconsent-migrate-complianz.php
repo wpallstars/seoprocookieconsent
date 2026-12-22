@@ -193,6 +193,9 @@ final class SEOProCookieConsent_Migrate_Complianz extends SEOProCookieConsent_Mi
         if (0 === stripos($token, '[cmplz-manage-consent') || 0 === stripos($token, '[cmplz-revoke-link')) {
             return array_merge($entry, array('renderable' => true, 'kind' => 'settings', 'replace' => '<!-- wp:seoprocookieconsent/cookie-settings /-->'));
         }
+        if (0 === stripos($token, '[cmplz-data-request') || 0 === stripos($token, '[cmplz-dnsmpd')) {
+            return array_merge($entry, array('renderable' => true, 'kind' => 'data_request', 'replace' => '<!-- wp:seoprocookieconsent/data-request /-->'));
+        }
         if (0 === strpos($token, '[') && !preg_match('/^\[cmplz-(?:document|terms-conditions)\b/i', $token)) {
             return array_merge($entry, array('kind' => 'manual')); // Forms and live lists have no static equivalent.
         }

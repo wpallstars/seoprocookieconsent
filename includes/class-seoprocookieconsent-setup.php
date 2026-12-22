@@ -38,6 +38,7 @@ final class SEOProCookieConsent_Setup {
         'SEOProCookieConsent_Policy',
         'SEOProCookieConsent_Privacy',
         'SEOProCookieConsent_Terms',
+        'SEOProCookieConsent_Data_Request',
     );
 
     /** Handle of the editor script for the plugin's blocks. */
@@ -57,8 +58,9 @@ final class SEOProCookieConsent_Setup {
      * v1: first version.
      * v2: imports Complianz's region and consent expiry settings.
      * v3: imports Complianz Terms & Conditions identity and contact answers.
+     * v4: expands imported two-letter ISO country codes to full country names.
      */
-    const DB_VERSION = 3;
+    const DB_VERSION = 4;
 
     /**
      * Renamed tab slugs, old => new. Settings that still use an old slug
@@ -97,7 +99,9 @@ final class SEOProCookieConsent_Setup {
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-services.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-blocker.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-records.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-countries.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-document.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-store.php';
         SEOProCookieConsent_Records::boot();
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/migrate/class-seoprocookieconsent-migrate.php';
         SEOProCookieConsent_Migrate::cli();
@@ -280,7 +284,7 @@ final class SEOProCookieConsent_Setup {
             ),
             'policies' => array(
                 'label'       => __('Policies', 'seoprocookieconsent'),
-                'description' => __('Cookie policy, privacy policy and terms and conditions, inside pages you write. Review before publishing; not legal advice.', 'seoprocookieconsent'),
+                'description' => __('Cookie policy, privacy policy, terms and conditions and personal data requests, inside pages you write. Review before publishing; not legal advice.', 'seoprocookieconsent'),
             ),
         );
     }
