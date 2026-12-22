@@ -327,7 +327,7 @@ final class SEOProCookieConsent_Privacy extends SEOProCookieConsent_Document {
             __('Please tell us if your personal information changes, so we can keep it accurate.', 'seoprocookieconsent'),
         ));
         if (SEOProCookieConsent_Data_Request::enabled()) {
-            $request_url = SEOProCookieConsent_Data_Request::form_url();
+            $request_url = SEOProCookieConsent_Data_Request_UI::form_url();
             $html       .= '<p>' . sprintf(
                 /* translators: %s: link to the personal data request form. */
                 esc_html__('You can submit a request online using our %s.', 'seoprocookieconsent'),

@@ -47,7 +47,7 @@ msgstr "Čti mě"
 #: admin/includes/class-admin-page.php:238
 #: admin/includes/class-network-manager.php:102
 #: includes/class-seoprocookieconsent-records.php:156
-#: includes/class-seoprocookieconsent-setup.php:186
+#: includes/class-seoprocookieconsent-setup.php:188
 #: includes/views/consent-banner.php:43
 #: includes/views/consent-banner.php:48
 msgid "Settings"
@@ -464,7 +464,7 @@ msgid "Remove"
 msgstr "Odebrat"
 
 #: includes/admin/class-seoprocookieconsent-import-tab.php:28
-#: includes/admin/class-seoprocookieconsent-import-tab.php:102
+#: includes/admin/class-seoprocookieconsent-import-tab.php:94
 msgid "Import"
 msgstr "Importovat"
 
@@ -476,125 +476,125 @@ msgstr "Přesunout sem"
 msgid "Review the dry run below. Import fills only default settings and adds missing script rules. Pages change only when selected. Check the banner and pages, then deactivate and delete the old plugin. Purge page caches after switching."
 msgstr "Zkontrolujte zkušební běh níže. Import vyplní jen výchozí nastavení a doplní chybějící pravidla pro skripty. Stránky se změní, jen pokud je vyberete. Zkontrolujte lištu a stránky, pak starý plugin deaktivujte a smažte. Po přepnutí vyprázdněte mezipaměti stránek."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:65
+#: includes/admin/class-seoprocookieconsent-import-tab.php:82
 msgid "Dry run: settings and script rules to add"
 msgstr "Zkušební běh: nastavení a pravidla pro skripty k přidání"
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:67
+#: includes/admin/class-seoprocookieconsent-import-tab.php:84
 msgid "Consent cookie mapping"
 msgstr "Mapování cookie se souhlasem"
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:71
+#: includes/admin/class-seoprocookieconsent-import-tab.php:88
 msgid "No choices carry over: visitors are asked again."
 msgstr "Žádné volby se nepřevezmou: návštěvníci budou dotázáni znovu."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:73
+#: includes/admin/class-seoprocookieconsent-import-tab.php:90
 msgid "Only complete explicit choices carry over; dismissing the banner does not allow anything. Embeds without an equivalent category remain off. Carry-over starts only after the old banner is inactive."
 msgstr "Přebírají se jen úplné výslovné volby; zavření lišty nic nepovoluje. Vložený obsah bez ekvivalentní kategorie zůstává vypnutý. Přebírání začne až po deaktivaci staré lišty."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:76
+#: includes/admin/class-seoprocookieconsent-import-tab.php:125
 msgid "Policy pages (select each page to confirm conversion)"
 msgstr "Stránky se zásadami (potvrďte převod výběrem každé stránky)"
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:81
+#: includes/admin/class-seoprocookieconsent-import-tab.php:111
 msgid "Replace with Cookie policy block, and turn on Cookie policy (Policies tab) so it shows."
 msgstr "Nahradit blokem Zásady používání souborů cookie a zapnout Zásady používání souborů cookie (karta Zásady), aby se zobrazil."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:82
+#: includes/admin/class-seoprocookieconsent-import-tab.php:112
 msgid "Replace with Cookie settings button block."
 msgstr "Nahradit blokem tlačítka Nastavení souborů cookie."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:84
+#: includes/admin/class-seoprocookieconsent-import-tab.php:114
 msgid "Keep your edited document as editable HTML, with a revision."
 msgstr "Zachovat váš upravený dokument jako upravitelné HTML, s revizí."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:85
+#: includes/admin/class-seoprocookieconsent-import-tab.php:115
 msgid "No document is selected, so it shows nothing. Remove it yourself."
 msgstr "Není vybrán žádný dokument, takže se nic nezobrazí. Odeberte jej sami."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:86
+#: includes/admin/class-seoprocookieconsent-import-tab.php:116
 msgid "Form or live list with no direct equivalent. Not changed: replace or remove it yourself."
 msgstr "Formulář nebo živý seznam bez přímého ekvivalentu. Beze změny: nahraďte jej nebo odeberte sami."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:87
+#: includes/admin/class-seoprocookieconsent-import-tab.php:117
 msgid "Content shown only after acceptance. Not changed: take its scripts out of the shortcode yourself; services this plugin recognises, and your script rules, are then held back."
 msgstr "Obsah zobrazený až po přijetí. Beze změny: skripty z shortcodu vyjměte sami; služby, které tento plugin rozpozná, a vaše pravidla pro skripty se pak zablokují do udělení souhlasu."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:88
+#: includes/admin/class-seoprocookieconsent-import-tab.php:118
 msgid "Banner button, link or status with no equivalent here. Not changed: replace or remove it yourself."
 msgstr "Tlačítko, odkaz nebo stav lišty bez ekvivalentu zde. Beze změny: nahraďte jej nebo odeberte sami."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:89
+#: includes/admin/class-seoprocookieconsent-import-tab.php:119
 msgid "Make this link or button open Cookie settings, keeping its text."
 msgstr "Odkaz nebo tlačítko otevře Nastavení souborů cookie a ponechá si svůj text."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:90
+#: includes/admin/class-seoprocookieconsent-import-tab.php:120
 msgid "Keep the content and remove the tags around it. Its scripts are added to Also hold back, unless this plugin already recognises them."
 msgstr "Ponechat obsah a odstranit okolní značky. Jeho skripty se přidají do Také blokovat, pokud je tento plugin již nerozpoznává."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:91
+#: includes/admin/class-seoprocookieconsent-import-tab.php:121
 msgid "Keep the content and remove the tags around it."
 msgstr "Ponechat obsah a odstranit okolní značky."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:92
+#: includes/admin/class-seoprocookieconsent-import-tab.php:122
 msgid "Hosted document, button or widget that stops working when the old plugin or account goes. Not changed: replace it with your own page or link, or remove it yourself."
 msgstr "Hostovaný dokument, tlačítko nebo widget, který přestane fungovat, když zmizí starý plugin nebo účet. Beze změny: nahraďte jej vlastní stránkou či odkazem, nebo jej odeberte sami."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:93
+#: includes/admin/class-seoprocookieconsent-import-tab.php:123
 msgid "Marked to wait for the old banner, so it never loads without it. Not changed: make it a normal script or embed again yourself."
 msgstr "Označeno, že čeká na starou lištu, takže se bez ní nikdy nenačte. Beze změny: změňte jej sami zpět na běžný skript nebo vložený obsah."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:96
+#: includes/admin/class-seoprocookieconsent-import-tab.php:131
 msgid "Freeze the rendered document as editable HTML, with a revision."
 msgstr "Zafixovat vykreslený dokument jako upravitelné HTML, s revizí."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:96
+#: includes/admin/class-seoprocookieconsent-import-tab.php:132
 msgid "Cannot render while the source is inactive: rewrite this document or reactivate the source before importing."
 msgstr "Nelze vykreslit, dokud je zdroj neaktivní: před importem tento dokument přepište nebo zdroj znovu aktivujte."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:106
+#: includes/admin/class-seoprocookieconsent-import-tab.php:98
 msgid "Stop carrying over old consent"
 msgstr "Přestat přebírat starý souhlas"
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:109
-#: includes/admin/class-seoprocookieconsent-import-tab.php:125
+#: includes/admin/class-seoprocookieconsent-import-tab.php:151
+#: includes/admin/class-seoprocookieconsent-import-tab.php:167
 #: includes/admin/class-seoprocookieconsent-migrate-notices.php:253
 msgid "Remove leftover data"
 msgstr "Odstranit zbylá data"
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:112
+#: includes/admin/class-seoprocookieconsent-import-tab.php:154
 msgid "Kept: old consent records, data requests and anything not known to be generated. Export records from the old plugin before deleting it if you must keep them, then remove these tables or folders yourself after your retention period."
 msgstr "Ponecháno: staré záznamy souhlasů, žádosti o data a vše, o čem není známo, že bylo vygenerováno. Pokud je musíte uchovat, exportujte záznamy ze starého pluginu před jeho smazáním a tyto tabulky či složky odstraňte sami po uplynutí lhůty uchovávání."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:117
+#: includes/admin/class-seoprocookieconsent-import-tab.php:159
 msgid "Nothing to remove."
 msgstr "Není co odstranit."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:124
+#: includes/admin/class-seoprocookieconsent-import-tab.php:166
 msgid "Remove exactly the listed data from this site. This cannot be undone. Make a backup first. Network-wide data is not removed."
 msgstr "Odstraní přesně uvedená data z tohoto webu. Nelze vrátit zpět. Nejprve vytvořte zálohu. Data platná pro celou síť se neodstraňují."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:131
+#: includes/admin/class-seoprocookieconsent-import-tab.php:62
 msgid "No supported source data found."
 msgstr "Nenalezena žádná podporovaná zdrojová data."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:133
+#: includes/admin/class-seoprocookieconsent-import-tab.php:175
 msgid "Import history"
 msgstr "Historie importů"
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:135
+#: includes/admin/class-seoprocookieconsent-import-tab.php:177
 msgid "Undone"
 msgstr "Vráceno zpět"
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:139
+#: includes/admin/class-seoprocookieconsent-import-tab.php:181
 msgid "Undo"
 msgstr "Vrátit zpět"
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:158
+#: includes/admin/class-seoprocookieconsent-import-tab.php:199
 msgid "You cannot import on this screen."
 msgstr "Na této obrazovce nemůžete importovat."
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:164
+#: includes/admin/class-seoprocookieconsent-import-tab.php:205
 msgid "Confirm the irreversible cleanup first."
 msgstr "Nejprve potvrďte nevratné vyčištění."
 
@@ -823,7 +823,7 @@ msgstr "Záznamy o souhlasech se nepodařilo načíst."
 msgid "Consent records"
 msgstr "Záznamy o souhlasech"
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:472
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:423
 #: includes/class-seoprocookieconsent-records.php:363
 msgid "Consent ID:"
 msgstr "ID souhlasu:"
@@ -1093,15 +1093,15 @@ msgstr "Nemáte oprávnění měnit tato nastavení."
 msgid "Saved. Reload the page to see the change."
 msgstr "Uloženo. Pro zobrazení změny stránku znovu načtěte."
 
-#: includes/class-seoprocookieconsent-setup.php:282
+#: includes/class-seoprocookieconsent-setup.php:284
 msgid "Consent"
 msgstr "Souhlas"
 
-#: includes/class-seoprocookieconsent-setup.php:283
+#: includes/class-seoprocookieconsent-setup.php:285
 msgid "Hold back cookies until visitors allow them, with a short banner only where it is needed."
 msgstr "Blokuje soubory cookie, dokud je návštěvníci nepovolí, a krátkou lištu zobrazuje jen tam, kde je potřeba."
 
-#: includes/class-seoprocookieconsent-setup.php:286
+#: includes/class-seoprocookieconsent-setup.php:288
 msgid "Policies"
 msgstr "Zásady"
 
@@ -1380,7 +1380,7 @@ msgstr "Obrazovka"
 msgid "Desktop"
 msgstr "Počítač"
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:399
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:348
 #: includes/features/class-seoprocookieconsent-consent.php:1099
 msgid "Phone"
 msgstr "Telefon"
@@ -1423,7 +1423,6 @@ msgstr "Přidá blok Zásady používání souborů cookie (a shortcode [spcc_co
 msgid "Lists the cookies this site uses, kept up to date."
 msgstr "Vypisuje soubory cookie, které tento web používá, a je vždy aktuální."
 
-#: includes/features/class-seoprocookieconsent-data-request.php:157
 #: includes/features/class-seoprocookieconsent-policy.php:72
 msgid "Short introduction"
 msgstr "Krátký úvod"
@@ -1597,7 +1596,7 @@ msgid "Privacy policy from your answers. Review before publishing; not legal adv
 msgstr "Zásady ochrany osobních údajů z vašich odpovědí. Před zveřejněním zkontrolujte; nejde o právní poradenství."
 
 #: includes/features/class-seoprocookieconsent-privacy.php:96
-#: includes/features/class-seoprocookieconsent-terms.php:132
+#: includes/features/class-seoprocookieconsent-terms.php:156
 msgid "Contact"
 msgstr "Kontakt"
 
@@ -1981,7 +1980,7 @@ msgid "withdraw your consent at any time, without affecting what we did before."
 msgstr "kdykoli odvolat svůj souhlas, aniž by tím byla dotčena zákonnost zpracování před jeho odvoláním."
 
 #: includes/features/class-seoprocookieconsent-privacy.php:321
-#: includes/features/class-seoprocookieconsent-terms.php:337
+#: includes/features/class-seoprocookieconsent-terms.php:361
 msgid "Your rights"
 msgstr "Vaše práva"
 
@@ -2107,7 +2106,7 @@ msgstr[1] "Abychom mohli doložit, co bylo odsouhlaseno, vedeme také záznam o 
 msgstr[2] "Abychom mohli doložit, co bylo odsouhlaseno, vedeme také záznam o každé volbě na tomto webu: o samotné volbě, o době, kdy byla učiněna, o zobrazeném znění a o náhodném ID, které se uchovává spolu s vaší volbou a zobrazuje se v Nastavení souborů cookie; neukládáme však vaši IP adresu ani údaje o prohlížeči. Tyto záznamy uchováváme po dobu %s dnů na základě naší zákonné povinnosti doložit souhlas a našich oprávněných zájmů."
 
 #: includes/features/class-seoprocookieconsent-terms.php:39
-#: includes/features/class-seoprocookieconsent-terms.php:103
+#: includes/features/class-seoprocookieconsent-terms.php:127
 msgid "Terms and conditions"
 msgstr "Obchodní podmínky"
 
@@ -2135,7 +2134,7 @@ msgid "Describe your goods, services, digital content or information, including 
 msgstr "Popište své zboží, služby, digitální obsah nebo informace, případně včetně platebních a dodacích podmínek. Pokud toto pole vyplníte, naváže na něj obecné znění o objednávkách a platbě."
 
 #: includes/features/class-seoprocookieconsent-terms.php:48
-#: includes/features/class-seoprocookieconsent-terms.php:243
+#: includes/features/class-seoprocookieconsent-terms.php:267
 msgid "Returns, refunds and cancellations"
 msgstr "Vrácení zboží, vrácení peněz a storno"
 
@@ -2161,429 +2160,429 @@ msgstr "Veřejný e-mail, kontaktní stránka, poštovní adresa nebo telefonní
 msgid "Optional: replaces all suggested wording. Plain text only, one paragraph per line. Leave empty to use the answers above. You can also write normal blocks around the Terms and conditions block; those are never changed."
 msgstr "Volitelné: nahradí veškeré navržené znění. Pouze prostý text, jeden odstavec na řádek. Chcete-li použít odpovědi výše, nechte prázdné. Kolem bloku Obchodní podmínky můžete psát i běžné bloky; ty se nikdy nemění."
 
-#: includes/features/class-seoprocookieconsent-terms.php:104
+#: includes/features/class-seoprocookieconsent-terms.php:128
 msgid "Terms from your answers. Review before publishing; not legal advice."
 msgstr "Podmínky vytvořené z vašich odpovědí. Před zveřejněním je zkontrolujte; nejde o právní poradenství."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:133
+#: includes/features/class-seoprocookieconsent-terms.php:157
 msgid "If you have any questions about these terms, please contact us:"
 msgstr "Máte-li k těmto podmínkám jakékoli dotazy, kontaktujte nás:"
 
 # machine translation
 #. translators: %s: legal business or owner name.
-#: includes/features/class-seoprocookieconsent-terms.php:147
+#: includes/features/class-seoprocookieconsent-terms.php:171
 #, php-format
 msgid "This website is operated by %s (\"we\", \"us\" or \"our\"). These terms apply to anyone using it (\"you\") and to the offerings described below. Please read them before using the site or placing an order."
 msgstr "Tento web provozuje %s („my“, „nás“ nebo „náš“). Tyto podmínky se vztahují na každého, kdo jej používá („vy“), a na nabídku popsanou níže. Přečtěte si je prosím před použitím webu nebo odesláním objednávky."
 
 #. translators: %s: country where the business is based.
-#: includes/features/class-seoprocookieconsent-terms.php:154
+#: includes/features/class-seoprocookieconsent-terms.php:178
 #, php-format
 msgid "The business is based in %s."
 msgstr "Sídlo podniku: %s."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:158
+#: includes/features/class-seoprocookieconsent-terms.php:182
 msgid "Accepting these terms"
 msgstr "Přijetí těchto podmínek"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:159
+#: includes/features/class-seoprocookieconsent-terms.php:183
 msgid "By using this website, you agree to these terms. If you do not agree, please do not use it. Where we ask you to accept these or other terms, such as when you create an account or place an order, those apply too."
 msgstr "Používáním tohoto webu souhlasíte s těmito podmínkami. Pokud nesouhlasíte, web prosím nepoužívejte. Pokud vás požádáme o přijetí těchto nebo jiných podmínek, například při vytvoření účtu nebo odeslání objednávky, platí i ty."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:160
+#: includes/features/class-seoprocookieconsent-terms.php:184
 msgid "These terms work together with our privacy policy and any other agreement we make with you, such as an order confirmation or a contract for services. If another agreement with you conflicts with these terms, that agreement applies."
 msgstr "Tyto podmínky platí společně s našimi zásadami ochrany osobních údajů a s jakoukoli jinou dohodou, kterou s vámi uzavřeme, například potvrzením objednávky nebo smlouvou o poskytování služeb. Pokud je jiná dohoda s vámi v rozporu s těmito podmínkami, přednost má tato dohoda."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:161
+#: includes/features/class-seoprocookieconsent-terms.php:185
 msgid "Changes to these terms"
 msgstr "Změny těchto podmínek"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:162
+#: includes/features/class-seoprocookieconsent-terms.php:186
 msgid "We may update these terms from time to time, for example when our services or the law change. The current version is always on this page, and changes apply from when they are posted, so please check it from time to time. If you pay us for an ongoing service, we will give you reasonable notice of significant changes to it or its price, and you can end it before they apply."
 msgstr "Tyto podmínky můžeme čas od času aktualizovat, například když se změní naše služby nebo právní předpisy. Aktuální znění je vždy na této stránce a změny se uplatní od okamžiku jejich zveřejnění, proto ji prosím čas od času zkontrolujte. Pokud nám platíte za průběžně poskytovanou službu, přiměřeně předem vás upozorníme na významné změny služby nebo její ceny a můžete ji ukončit dříve, než se začnou uplatňovat."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:163
+#: includes/features/class-seoprocookieconsent-terms.php:187
 msgid "Who can use this website"
 msgstr "Kdo může tento web používat"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:164
+#: includes/features/class-seoprocookieconsent-terms.php:188
 msgid "This website is not aimed at children. If you are under the age at which you can make a contract where you live, please ask a parent or guardian to use it with you and to agree to these terms and place any order for you."
 msgstr "Tento web není zaměřen na děti. Pokud jste mladší věku, od kterého můžete v místě svého bydliště uzavírat smlouvy, požádejte rodiče nebo zákonného zástupce, aby web používal spolu s vámi, souhlasil s těmito podmínkami a odeslal případnou objednávku za vás."
 
-#: includes/features/class-seoprocookieconsent-terms.php:174
+#: includes/features/class-seoprocookieconsent-terms.php:198
 msgid "Using this website"
 msgstr "Používání tohoto webu"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:175
+#: includes/features/class-seoprocookieconsent-terms.php:199
 msgid "Please use this website only for its intended purposes, lawfully, in line with these terms and generally accepted online practice, and with respect for the rights of others. You must not:"
 msgstr "Používejte tento web prosím pouze k jeho určenému účelu, v souladu s právem, s těmito podmínkami a obecně přijímanou praxí na internetu a s ohledem na práva ostatních. Nesmíte:"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:177
+#: includes/features/class-seoprocookieconsent-terms.php:201
 msgid "post or send anything unlawful, harmful, threatening, abusive, harassing, defamatory, obscene or hateful, or that invades someone's privacy or breaks a confidence;"
 msgstr "zveřejňovat ani odesílat nic, co je protiprávní, škodlivé, výhružné, urážlivé, obtěžující, pomlouvačné, obscénní nebo nenávistné nebo co narušuje soukromí někoho jiného či porušuje důvěrnost;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:178
+#: includes/features/class-seoprocookieconsent-terms.php:202
 msgid "infringe anyone's intellectual property or other rights, or post anything without the permission it needs;"
 msgstr "porušovat duševní vlastnictví či jiná práva kohokoli ani zveřejňovat cokoli bez potřebného svolení;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:179
+#: includes/features/class-seoprocookieconsent-terms.php:203
 msgid "upload or spread viruses, malware or other harmful code;"
 msgstr "nahrávat ani šířit viry, malware nebo jiný škodlivý kód;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:180
+#: includes/features/class-seoprocookieconsent-terms.php:204
 msgid "try to gain unauthorised access to the website, its servers or other people's accounts, or get around any restriction on access;"
 msgstr "pokoušet se získat neoprávněný přístup k webu, jeho serverům nebo účtům jiných osob ani obcházet jakákoli omezení přístupu;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:181
+#: includes/features/class-seoprocookieconsent-terms.php:205
 msgid "interfere with or disrupt the website, its security or other people's use of it, for example by overloading it;"
 msgstr "zasahovat do webu, jeho zabezpečení nebo používání jinými osobami či je narušovat, například jeho přetěžováním;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:182
+#: includes/features/class-seoprocookieconsent-terms.php:206
 msgid "collect information from the website by automated means, such as scraping or harvesting email addresses, without our written permission, or use information from it for unsolicited marketing;"
 msgstr "shromažďovat informace z webu automatizovanými prostředky, například scrapingem nebo sběrem e-mailových adres, bez našeho písemného souhlasu ani využívat informace z něj k nevyžádanému marketingu;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:183
+#: includes/features/class-seoprocookieconsent-terms.php:207
 msgid "pretend to be someone else, or misrepresent your connection with anyone;"
 msgstr "vydávat se za někoho jiného ani zkreslovat svůj vztah k jakékoli osobě;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:184
+#: includes/features/class-seoprocookieconsent-terms.php:208
 msgid "send spam, chain letters or unsolicited advertising through the website;"
 msgstr "prostřednictvím webu rozesílat spam, řetězové zprávy ani nevyžádanou reklamu;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:185
+#: includes/features/class-seoprocookieconsent-terms.php:209
 msgid "show the website in a frame on another website, or present it as part of another website;"
 msgstr "zobrazovat web v rámu na jiném webu ani jej vydávat za součást jiného webu;"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:186
+#: includes/features/class-seoprocookieconsent-terms.php:210
 msgid "use the website where its content or our offerings are illegal, or in breach of export or sanctions laws."
 msgstr "používat web tam, kde je jeho obsah či naše nabídka nezákonná, nebo v rozporu s exportními či sankčními předpisy."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:188
+#: includes/features/class-seoprocookieconsent-terms.php:212
 msgid "To protect this website and its content, we may use measures that detect and block automated access. We may also mark our content and data in ways unique to us (data fingerprinting) and include decoy details that appear nowhere else (canary tokens), so that we can recognise copies and trace who made them. We may keep what these measures record and use it as evidence, including in legal action against unauthorised copying, and to recover our costs where the law allows."
 msgstr "Na ochranu tohoto webu a jeho obsahu můžeme používat opatření, která rozpoznávají a blokují automatizovaný přístup. Můžeme také označovat svůj obsah a data jedinečným způsobem (data fingerprinting) a vkládat návnadové údaje, které se nikde jinde nevyskytují (canary tokens), abychom mohli rozpoznat kopie a dohledat, kdo je vytvořil. To, co tato opatření zaznamenají, můžeme uchovávat a použít jako důkaz, a to i v právních řízeních proti neoprávněnému kopírování, a také k vymáhání našich nákladů, pokud to právo umožňuje."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:189
+#: includes/features/class-seoprocookieconsent-terms.php:213
 msgid "Accounts and passwords"
 msgstr "Účty a hesla"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:190
+#: includes/features/class-seoprocookieconsent-terms.php:214
 msgid "If you create an account, please give accurate information and keep it up to date. Keep your password secure and do not share your account; you are responsible for what happens under it, unless that is our fault. Tell us straight away if you think someone else has used it."
 msgstr "Pokud si vytvoříte účet, uvádějte přesné údaje a udržujte je aktuální. Své heslo chraňte a svůj účet nesdílejte; odpovídáte za vše, co se pod ním děje, pokud to nezpůsobíme my. Pokud se domníváte, že účet použil někdo jiný, ihned nás informujte."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:191
+#: includes/features/class-seoprocookieconsent-terms.php:215
 msgid "If we close your account because you broke these terms, please do not open another one without our permission."
 msgstr "Pokud váš účet zrušíme proto, že jste porušili tyto podmínky, nezakládejte si prosím bez našeho souhlasu další."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:201
+#: includes/features/class-seoprocookieconsent-terms.php:225
 msgid "Content you send or post"
 msgstr "Obsah, který odešlete nebo zveřejníte"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:202
+#: includes/features/class-seoprocookieconsent-terms.php:226
 msgid "Where this website lets you post comments, reviews or other content, you keep ownership of it, and you give us a non-exclusive, royalty-free permission to publish, display, store and adapt it for format or length in connection with this website and our services. You are responsible for what you post and confirm that you have the right to post it."
 msgstr "Pokud vám tento web umožňuje zveřejňovat komentáře, recenze nebo jiný obsah, zůstáváte jeho vlastníkem a udělujete nám nevýhradní bezúplatné oprávnění jej v souvislosti s tímto webem a našimi službami zveřejňovat, zobrazovat, ukládat a upravovat co do formátu nebo délky. Za to, co zveřejníte, odpovídáte, a potvrzujete, že k jeho zveřejnění máte právo."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:203
+#: includes/features/class-seoprocookieconsent-terms.php:227
 msgid "What you post may be public. We will consider reasonable requests to remove it, but copies may remain with search engines or archives that we do not control."
 msgstr "To, co zveřejníte, může být veřejné. Přiměřené žádosti o odstranění zvážíme, ale kopie mohou zůstat ve vyhledávačích nebo archivech, které nemáme pod kontrolou."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:204
+#: includes/features/class-seoprocookieconsent-terms.php:228
 msgid "We cannot check everything posted, but we may review, edit, refuse or remove any content at our discretion, for example if it breaks these terms. Where the law requires it, such as under a court order, we will cooperate with the authorities, including by disclosing who posted unlawful content."
 msgstr "Nemůžeme kontrolovat vše, co je zveřejněno, ale jakýkoli obsah můžeme podle vlastního uvážení zkontrolovat, upravit, odmítnout nebo odstranit, například pokud porušuje tyto podmínky. Tam, kde to vyžaduje právo, například na základě soudního příkazu, budeme s úřady spolupracovat, včetně sdělení, kdo protiprávní obsah zveřejnil."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:205
+#: includes/features/class-seoprocookieconsent-terms.php:229
 msgid "If you send us ideas, suggestions or feedback, we may use them freely without paying you. Please do not send us anything you consider confidential or your own invention unless we have agreed in writing how it will be handled. Personal information you send is handled as our privacy policy explains."
 msgstr "Pokud nám pošlete nápady, návrhy nebo zpětnou vazbu, můžeme je volně využít, aniž bychom vám za to platili. Neposílejte nám prosím nic, co považujete za důvěrné nebo za svůj vlastní vynález, pokud jsme se písemně nedohodli, jak s tím bude naloženo. S osobními údaji, které pošlete, nakládáme tak, jak vysvětlují naše zásady ochrany osobních údajů."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:215
+#: includes/features/class-seoprocookieconsent-terms.php:239
 msgid "Intellectual property"
 msgstr "Duševní vlastnictví"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:216
+#: includes/features/class-seoprocookieconsent-terms.php:240
 msgid "This website and its content, such as text, images, graphics, logos and software, and its design and arrangement, belong to us or to those who license them to us, and are protected by copyright and other laws. All rights are reserved except as these terms allow."
 msgstr "Tento web a jeho obsah, například texty, obrázky, grafika, loga a software, a také jeho design a uspořádání patří nám nebo těm, kdo nám je licencují, a jsou chráněny autorským právem a dalšími právními předpisy. Všechna práva jsou vyhrazena, s výjimkou toho, co tyto podmínky umožňují."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:217
+#: includes/features/class-seoprocookieconsent-terms.php:241
 msgid "You may view, download and print pages for your own personal, non-commercial use, and share links to them. Unless we agree in writing or the law allows it, such as quoting a short extract with acknowledgement, you must not copy, republish, sell, adapt or otherwise use our content commercially, or remove copyright or other notices."
 msgstr "Stránky můžete zobrazovat, stahovat a tisknout pro vlastní osobní nekomerční použití a sdílet odkazy na ně. Pokud se písemně nedohodneme nebo to nepovoluje právo, například citace krátkého úryvku s uvedením zdroje, nesmíte náš obsah kopírovat, znovu publikovat, prodávat, upravovat ani jinak komerčně využívat, ani odstraňovat upozornění na autorská práva či jiná upozornění."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:218
+#: includes/features/class-seoprocookieconsent-terms.php:242
 msgid "Names, logos and trade marks on this website belong to us or their owners. Please do not use them without permission."
 msgstr "Názvy, loga a ochranné známky na tomto webu patří nám nebo jejich vlastníkům. Nepoužívejte je prosím bez svolení."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:219
+#: includes/features/class-seoprocookieconsent-terms.php:243
 msgid "Where we provide software, files or other downloads, they are licensed, not sold, and any licence that comes with them applies. Unless that licence or the law allows it, do not share, resell, reverse engineer or decompile them."
 msgstr "Pokud poskytujeme software, soubory nebo jiná stahovaná data, jsou licencovány, nikoli prodávány, a platí licence, která je doprovází. Pokud to tato licence nebo právo nepovoluje, nesdílejte je, dále neprodávejte, nezpětně neanalyzujte (reverse engineering) ani nedekompilujte."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:220
+#: includes/features/class-seoprocookieconsent-terms.php:244
 msgid "If we send you a newsletter, you are welcome to forward it to people who may be interested."
 msgstr "Pokud vám pošleme newsletter, můžete jej klidně přeposlat lidem, které by mohl zajímat."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:221
+#: includes/features/class-seoprocookieconsent-terms.php:245
 msgid "Links and other websites"
 msgstr "Odkazy a jiné weby"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:222
+#: includes/features/class-seoprocookieconsent-terms.php:246
 msgid "Links to other websites, and content from them, are provided for convenience. We do not control or endorse them and are not responsible for their content, products or privacy practices; their own terms and policies apply, and you use them at your own risk. Where we list or link to other businesses, any arrangement you make with them is between you and them."
 msgstr "Odkazy na jiné weby a obsah z nich poskytujeme pro vaše pohodlí. Nemáme je pod kontrolou, nepodporujeme je a neneseme odpovědnost za jejich obsah, produkty ani postupy při ochraně osobních údajů; platí jejich vlastní podmínky a zásady a používáte je na vlastní riziko. Pokud uvádíme jiné podniky nebo na ně odkazujeme, jakákoli dohoda, kterou s nimi uzavřete, je záležitostí mezi vámi a nimi."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:223
+#: includes/features/class-seoprocookieconsent-terms.php:247
 msgid "Some links may be affiliate or sponsored links, which means we may earn a commission or payment if you buy. We say so where the law requires it."
 msgstr "Některé odkazy mohou být affiliate nebo sponzorované, což znamená, že pokud nakoupíte, můžeme získat provizi nebo platbu. Tam, kde to vyžaduje právo, to uvádíme."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:224
+#: includes/features/class-seoprocookieconsent-terms.php:248
 msgid "If you pay on a payment provider's page, its own terms and privacy policy also apply."
 msgstr "Pokud platíte na stránce poskytovatele plateb, platí také jeho vlastní podmínky a zásady ochrany osobních údajů."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:225
+#: includes/features/class-seoprocookieconsent-terms.php:249
 msgid "You may link to this website fairly and lawfully, as long as you do not suggest a connection with us, or approval or endorsement from us, that does not exist, and do not link from a website with unlawful or offensive content. We may ask you to remove a link."
 msgstr "Na tento web můžete odkazovat poctivě a v souladu s právem, pokud nenaznačujete neexistující spojení s námi ani náš souhlas či podporu a neodkazujete z webu s protiprávním nebo urážlivým obsahem. Můžeme vás požádat o odstranění odkazu."
 
-#: includes/features/class-seoprocookieconsent-terms.php:239
+#: includes/features/class-seoprocookieconsent-terms.php:263
 msgid "What we offer"
 msgstr "Co nabízíme"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:254
+#: includes/features/class-seoprocookieconsent-terms.php:278
 msgid "Orders and payment"
 msgstr "Objednávky a platba"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:255
+#: includes/features/class-seoprocookieconsent-terms.php:279
 msgid "If you buy from us, prices are as shown on the website or in our quote, with any taxes and delivery charges shown before you order. Quotes are valid for the period they state."
 msgstr "Pokud u nás nakupujete, ceny jsou takové, jak jsou uvedeny na webu nebo v naší nabídce, přičemž případné daně a poplatky za dodání jsou zobrazeny před odesláním objednávky. Nabídky platí po dobu, kterou uvádějí."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:256
+#: includes/features/class-seoprocookieconsent-terms.php:280
 msgid "Your order is an offer to buy. A contract is made when we confirm that we have accepted it, for example by email or by providing what you ordered. We may decline an order, for example if something is unavailable, and will refund anything you have paid for it."
 msgstr "Vaše objednávka je nabídkou ke koupi. Smlouva vzniká, když potvrdíme, že jsme ji přijali, například e-mailem nebo poskytnutím toho, co jste objednali. Objednávku můžeme odmítnout, například pokud je něco nedostupné, a vrátíme vám vše, co jste za ni zaplatili."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:257
+#: includes/features/class-seoprocookieconsent-terms.php:281
 msgid "If we find a mistake in a price or description before we accept your order, we will tell you, and you can go ahead at the correct price or cancel."
 msgstr "Pokud před přijetím vaší objednávky zjistíme chybu v ceně nebo popisu, informujeme vás a můžete pokračovat za správnou cenu, nebo objednávku zrušit."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:258
+#: includes/features/class-seoprocookieconsent-terms.php:282
 msgid "Delivery and completion dates are estimates unless we agree a fixed date. We will tell you if there is a delay."
 msgstr "Termíny dodání a dokončení jsou orientační, pokud se nedohodneme na pevném datu. V případě zpoždění vás budeme informovat."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:259
+#: includes/features/class-seoprocookieconsent-terms.php:283
 msgid "If you subscribe or pay regularly, you can cancel as explained when you sign up, and keep access until the end of the period you have paid for."
 msgstr "Pokud máte předplatné nebo platíte pravidelně, můžete je zrušit způsobem uvedeným při registraci a přístup vám zůstane do konce období, které jste zaplatili."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:269
+#: includes/features/class-seoprocookieconsent-terms.php:293
 msgid "Information on this website"
 msgstr "Informace na tomto webu"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:270
+#: includes/features/class-seoprocookieconsent-terms.php:294
 msgid "We take reasonable care to keep this website accurate and up to date, but its content is for general information only. It may contain errors or be out of date, and we may change it at any time without notice."
 msgstr "Vynakládáme přiměřenou péči, aby byl tento web přesný a aktuální, jeho obsah má však pouze obecně informativní charakter. Může obsahovat chyby nebo být neaktuální a můžeme jej kdykoli změnit bez upozornění."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:271
+#: includes/features/class-seoprocookieconsent-terms.php:295
 msgid "Nothing on this website is legal, financial, medical or other professional advice. Please get advice from a suitably qualified professional before acting on it. Examples and case studies are illustrations; we cannot promise any particular result."
 msgstr "Nic na tomto webu nepředstavuje právní, finanční, lékařskou ani jinou odbornou radu. Než se podle něj zařídíte, obraťte se na vhodně kvalifikovaného odborníka. Příklady a případové studie jsou pouze ilustrativní; žádný konkrétní výsledek nemůžeme zaručit."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:272
+#: includes/features/class-seoprocookieconsent-terms.php:296
 msgid "Availability and security"
 msgstr "Dostupnost a zabezpečení"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:273
+#: includes/features/class-seoprocookieconsent-terms.php:297
 msgid "We aim to keep this website available, but it may sometimes be unavailable because of maintenance, technical problems or other things outside our control, and we will warn you in advance where we reasonably can. We may change, suspend or withdraw the website or any part of it. If this affects something you have paid for, we will tell you and refund what you paid for anything you do not receive."
 msgstr "Snažíme se, aby byl tento web dostupný, může však být občas nedostupný kvůli údržbě, technickým problémům nebo jiným okolnostem mimo naši kontrolu; kde je to rozumně možné, předem vás upozorníme. Web nebo jeho část můžeme změnit, pozastavit či stáhnout. Pokud se to dotkne něčeho, co jste zaplatili, budeme vás informovat a vrátíme vám platbu za vše, co neobdržíte."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:274
+#: includes/features/class-seoprocookieconsent-terms.php:298
 msgid "We take reasonable steps to keep this website secure, but cannot promise that it, or anything you download from it, is free from viruses or other harmful code. Please use your own virus protection and backups, and make sure your device and connection are suitable; we are not responsible for problems caused by them."
 msgstr "Činíme přiměřená opatření k zabezpečení tohoto webu, nemůžeme však zaručit, že on ani nic, co z něj stáhnete, neobsahuje viry či jiný škodlivý kód. Používejte prosím vlastní antivirovou ochranu a zálohy a zajistěte, aby vaše zařízení a připojení byly vhodné; za problémy jimi způsobené neneseme odpovědnost."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:290
+#: includes/features/class-seoprocookieconsent-terms.php:314
 msgid "AI-assisted services"
 msgstr "Služby využívající umělou inteligenci"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:289
+#: includes/features/class-seoprocookieconsent-terms.php:313
 msgid "We use artificial intelligence (AI) services from several providers to help develop this website and our services, and may also use them to help answer questions and support requests. By using this website and our services, you accept that they are provided with AI support."
 msgstr "Při vývoji tohoto webu a našich služeb využíváme služby umělé inteligence (AI) od několika poskytovatelů a můžeme je využívat i při odpovídání na dotazy a žádosti o podporu. Používáním tohoto webu a našich služeb přijímáte, že jsou poskytovány s podporou AI."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:292
+#: includes/features/class-seoprocookieconsent-terms.php:316
 msgid "AI can make mistakes. Please check information, answers and other content we provide for correctness, yourself or with your own AI tools, before you rely on it, especially for important decisions."
 msgstr "AI může dělat chyby. Informace, odpovědi i další obsah, který poskytujeme, si prosím ověřte, sami nebo pomocí vlastních nástrojů AI, než se na ně spolehnete, zejména při důležitých rozhodnutích."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:303
+#: includes/features/class-seoprocookieconsent-terms.php:327
 msgid "Our responsibility for loss or damage"
 msgstr "Naše odpovědnost za ztrátu nebo škodu"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:304
+#: includes/features/class-seoprocookieconsent-terms.php:328
 msgid "Nothing in these terms limits or excludes our liability for death or personal injury caused by our negligence, for fraud or fraudulent misrepresentation, or for anything else that the law does not allow us to limit or exclude."
 msgstr "Nic v těchto podmínkách neomezuje ani nevylučuje naši odpovědnost za smrt nebo újmu na zdraví způsobenou naší nedbalostí, za podvod či podvodné uvedení v omyl ani za cokoli jiného, co zákon neumožňuje omezit nebo vyloučit."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:305
+#: includes/features/class-seoprocookieconsent-terms.php:329
 msgid "If you are a consumer, we are responsible for loss or damage you suffer that is a foreseeable result of our breaking these terms or failing to use reasonable care and skill, but not for loss or damage that is not foreseeable. We provide this website for domestic and private use, so we are not responsible to consumers for business losses, such as loss of profit, revenue, business or opportunity."
 msgstr "Jste-li spotřebitel, odpovídáme za ztrátu nebo škodu, která vám vznikne a která je předvídatelným důsledkem porušení těchto podmínek z naší strany nebo nedodržení přiměřené péče a odbornosti, nikoli však za ztrátu nebo škodu, která předvídatelná není. Tento web poskytujeme pro domácí a soukromé použití, a proto vůči spotřebitelům neodpovídáme za podnikatelské ztráty, jako je ušlý zisk, ztráta příjmů, obchodu či příležitosti."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:306
+#: includes/features/class-seoprocookieconsent-terms.php:330
 msgid "If you use this website or buy from us for business purposes, then, as far as the law allows: the website and its content are provided \"as is\" and \"as available\", without any promise not set out in these terms; we are not responsible for indirect or consequential loss, or for loss of profit, revenue, data, business or opportunity; and our total liability to you is limited to the price you paid for the product or service concerned."
 msgstr "Pokud tento web používáte nebo u nás nakupujete pro podnikatelské účely, pak v rozsahu, který zákon umožňuje: web a jeho obsah jsou poskytovány „tak, jak jsou“ a „jak jsou dostupné“, bez jakýchkoli příslibů, které nejsou uvedeny v těchto podmínkách; neodpovídáme za nepřímé nebo následné škody ani za ušlý zisk, ztrátu příjmů, dat, obchodu či příležitosti; a naše celková odpovědnost vůči vám je omezena na cenu, kterou jste zaplatili za dotčený produkt nebo službu."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:307
+#: includes/features/class-seoprocookieconsent-terms.php:331
 msgid "If you use this website in breach of these terms or the law, you are responsible for any reasonable, foreseeable loss or claim that results, as far as the law allows."
 msgstr "Pokud tento web používáte v rozporu s těmito podmínkami nebo právními předpisy, odpovídáte v rozsahu, který zákon umožňuje, za jakoukoli přiměřenou, předvídatelnou ztrátu nebo nárok, které z toho vyplynou."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:308
+#: includes/features/class-seoprocookieconsent-terms.php:332
 msgid "Neither of us is responsible for delays or failures caused by events outside our reasonable control, for as long as they last, except for payments due. If such an event affects something you have ordered, we will tell you and do what we reasonably can to limit the effect."
 msgstr "Žádná ze stran neodpovídá za zpoždění či selhání způsobená událostmi mimo její rozumnou kontrolu, a to po dobu jejich trvání, s výjimkou splatných plateb. Pokud taková událost ovlivní něco, co jste si objednali, budeme vás informovat a učiníme vše, co lze rozumně požadovat, abychom její dopad omezili."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:309
+#: includes/features/class-seoprocookieconsent-terms.php:333
 msgid "Suspending or ending access"
 msgstr "Pozastavení nebo ukončení přístupu"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:310
+#: includes/features/class-seoprocookieconsent-terms.php:334
 msgid "If you break these terms, we may take the action we think appropriate, such as removing content, suspending or closing your account, blocking your access, or taking legal action. We may also restrict or end access to the website or any part of it for other good reasons, such as security. If this affects a service you have paid for, we will give you reasonable notice where we can."
 msgstr "Pokud tyto podmínky porušíte, můžeme přijmout opatření, která považujeme za vhodná, například odstranit obsah, pozastavit nebo zrušit váš účet, zablokovat váš přístup či podniknout právní kroky. Přístup k webu nebo jeho části můžeme omezit či ukončit i z jiných závažných důvodů, například z bezpečnostních. Pokud se to dotkne služby, kterou jste zaplatili, upozorníme vás s přiměřeným předstihem, pokud to bude možné."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:320
+#: includes/features/class-seoprocookieconsent-terms.php:344
 msgid "Privacy and communications"
 msgstr "Ochrana osobních údajů a komunikace"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:321
+#: includes/features/class-seoprocookieconsent-terms.php:345
 msgid "Our privacy policy explains how we handle personal information and use cookies."
 msgstr "Naše zásady ochrany osobních údajů vysvětlují, jak nakládáme s osobními údaji a jak používáme soubory cookie."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:322
+#: includes/features/class-seoprocookieconsent-terms.php:346
 msgid "When you use this website or contact us electronically, you agree that we may reply and send you notices electronically, such as by email or on the website, and that these meet any legal requirement for them to be in writing, except where the law requires another form."
 msgstr "Používáním tohoto webu nebo elektronickým kontaktováním nás souhlasíte s tím, že vám můžeme odpovídat a zasílat oznámení elektronicky, například e-mailem nebo na webu, a že tím je splněn jakýkoli zákonný požadavek na písemnou formu, s výjimkou případů, kdy zákon vyžaduje jinou formu."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:323
+#: includes/features/class-seoprocookieconsent-terms.php:347
 msgid "Accessibility and complaints"
 msgstr "Přístupnost a stížnosti"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:324
+#: includes/features/class-seoprocookieconsent-terms.php:348
 msgid "We want everyone to be able to use this website. If something stops you using part of it, such as an accessibility problem, please tell us what happened, and we will try to fix it or provide the information another way."
 msgstr "Chceme, aby tento web mohl používat každý. Pokud vám něco brání používat některou jeho část, například problém s přístupností, napište nám, co se stalo, a pokusíme se to opravit nebo vám informace poskytnout jiným způsobem."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:325
+#: includes/features/class-seoprocookieconsent-terms.php:349
 msgid "If you have a complaint or concern, please contact us first so we can try to put things right. Tell us what happened and what you would like us to do, and we will reply as soon as we can."
 msgstr "Pokud máte stížnost nebo obavu, obraťte se nejprve na nás, abychom se pokusili napravit situaci. Napište nám, co se stalo a co byste chtěli, abychom udělali, a odpovíme vám co nejdříve."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:326
+#: includes/features/class-seoprocookieconsent-terms.php:350
 msgid "If we cannot resolve it between us and you choose to try mediation, we will endeavour to take part in good faith where the concern is legitimate. Mediation is voluntary and does not affect your legal rights, including your right to go to a regulator or the courts."
 msgstr "Pokud se nám věc nepodaří vyřešit mezi sebou a rozhodnete se zkusit mediaci, vynasnažíme se zúčastnit se jí v dobré víře, pokud je vaše obava oprávněná. Mediace je dobrovolná a nemá vliv na vaše zákonná práva, včetně práva obrátit se na dozorový orgán nebo soudy."
 
-#: includes/features/class-seoprocookieconsent-terms.php:338
+#: includes/features/class-seoprocookieconsent-terms.php:362
 msgid "Nothing in these terms takes away rights that applicable law gives you and that cannot be excluded, including mandatory consumer rights."
 msgstr "Nic v těchto podmínkách vám nebere práva, která vám přiznávají platné právní předpisy a která nelze vyloučit, včetně závazných práv spotřebitele."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:339
+#: includes/features/class-seoprocookieconsent-terms.php:363
 msgid "These include rights about faulty goods, services and digital content, and any right to cancel an online purchase. Some places do not allow certain promises to be excluded or liability to be limited, so some of these terms may not apply to you."
 msgstr "Patří mezi ně práva týkající se vadného zboží, služeb a digitálního obsahu a jakékoli právo odstoupit od online nákupu. Některé jurisdikce nepřipouštějí vyloučení určitých záruk nebo omezení odpovědnosti, takže se na vás některá z těchto ustanovení nemusí vztahovat."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:340
+#: includes/features/class-seoprocookieconsent-terms.php:364
 msgid "General"
 msgstr "Obecná ustanovení"
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:341
+#: includes/features/class-seoprocookieconsent-terms.php:365
 msgid "These terms, with the policies and any other agreement they refer to, are the whole agreement between you and us about their subject, and replace any earlier understanding about it."
 msgstr "Tyto podmínky spolu se zásadami a jakoukoli další smlouvou, na kterou odkazují, tvoří úplnou dohodu mezi vámi a námi ohledně jejich předmětu a nahrazují veškerá dřívější ujednání v této věci."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:342
+#: includes/features/class-seoprocookieconsent-terms.php:366
 msgid "If a court or authority decides that part of these terms is invalid or unenforceable, that part is changed or removed only as far as needed, and the rest stays in force."
 msgstr "Pokud soud nebo orgán rozhodne, že část těchto podmínek je neplatná nebo nevymahatelná, tato část se změní nebo odstraní pouze v nezbytném rozsahu a zbytek zůstává v platnosti."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:343
+#: includes/features/class-seoprocookieconsent-terms.php:367
 msgid "If we do not enforce a term straight away, we can still enforce it later."
 msgstr "Pokud některé ustanovení neuplatníme okamžitě, můžeme je uplatnit i později."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:344
+#: includes/features/class-seoprocookieconsent-terms.php:368
 msgid "You may not transfer your rights or obligations under these terms to anyone else without our written agreement. We may transfer ours to another organisation, such as a buyer of our business; we will tell you if this happens and make sure it does not reduce your rights."
 msgstr "Svá práva ani povinnosti vyplývající z těchto podmínek nesmíte bez našeho písemného souhlasu převést na nikoho jiného. My můžeme své převést na jinou organizaci, například na kupujícího našeho podnikání; pokud k tomu dojde, budeme vás informovat a zajistíme, aby se tím vaše práva nezhoršila."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:345
+#: includes/features/class-seoprocookieconsent-terms.php:369
 msgid "Only you and we have rights under these terms, unless they say otherwise."
 msgstr "Práva podle těchto podmínek máme pouze vy a my, pokud není uvedeno jinak."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:351
+#: includes/features/class-seoprocookieconsent-terms.php:375
 msgid "Governing law"
 msgstr "Rozhodné právo"
 
 # machine translation
 #. translators: %s: country where the business is based.
-#: includes/features/class-seoprocookieconsent-terms.php:354
+#: includes/features/class-seoprocookieconsent-terms.php:378
 #, php-format
 msgid "These terms are governed by the law of the place where the business is based (%s), and its courts can hear any dispute about them."
 msgstr "Tyto podmínky se řídí právem místa, kde má podnikatel sídlo (%s), a jakýkoli spor o nich mohou projednat soudy tohoto místa."
 
 # machine translation
-#: includes/features/class-seoprocookieconsent-terms.php:357
+#: includes/features/class-seoprocookieconsent-terms.php:381
 msgid "If you are a consumer, you also keep the protection of the mandatory law of the country where you live, and can bring a dispute to your local courts where that law allows."
 msgstr "Jste-li spotřebitel, zůstává vám také ochrana vyplývající z donucujících právních předpisů země, ve které žijete, a spor můžete předložit místním soudům, pokud to tyto předpisy umožňují."
 
@@ -3230,8 +3229,8 @@ msgstr "Plugin nebo šablona"
 msgid "Type"
 msgstr "Typ"
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:278
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:566
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:181
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:553
 #: includes/wpallstars-reports/class-wpallstars-reports.php:856
 msgid "Status"
 msgstr "Stav"
@@ -3398,7 +3397,7 @@ msgstr ""
 msgid "When we use AI to help answer a message or deliver an order, the AI service may receive what you sent us, including your name, contact details and order details, because it needs them to do the work."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-terms.php:288
+#: includes/features/class-seoprocookieconsent-terms.php:312
 msgid "We use artificial intelligence (AI) services from several providers to help develop this website and our services, and may also use them to help answer questions and support requests, and deliver orders. By using this website and our services, you accept that they are provided with AI support."
 msgstr ""
 
@@ -3599,873 +3598,706 @@ msgstr ""
 
 #: includes/admin/class-seoprocookieconsent-data-requests-page.php:44
 #: includes/admin/class-seoprocookieconsent-data-requests-page.php:49
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:237
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:81
 msgid "Personal Data Requests"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:107
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:105
 msgid "You cannot manage personal data requests."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:132
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:185
 msgid "Sent additional proof of identity request email; 4-week clock paused."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:133
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:186
 msgid "Marked awaiting proof of identity (email failed to send); 4-week clock paused."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:147
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:206
 msgid "Identity and authority verified; statutory clock resumed."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:238
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:82
 msgid "Verify identity and authority before releasing or deleting personal data. Requests never delete data automatically."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:241
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:85
 msgid "Policies settings"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:243
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:87
 msgid "Export CSV"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:252
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:147
 msgid "All"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:275
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:178
 msgid "Reference"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:276
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:396
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:179
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:345
 msgid "Requester"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:277
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:180
 msgid "Requests"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:279
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:182
 msgid "Identity"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:280
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:183
 msgid "4-week deadline"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:281
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:184
 msgid "Received"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:286
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:189
 msgid "No personal data requests found."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:294
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:217
 msgid "3rd party"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:299
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:222
 msgid "Scrubbed (anonymised log)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:343
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:726
-#: includes/class-seoprocookieconsent-data-request-store.php:373
-#: includes/class-seoprocookieconsent-data-request-store.php:452
-#: includes/class-seoprocookieconsent-data-request-store.php:474
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:363
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:106
+#: includes/class-seoprocookieconsent-data-request-store.php:338
 msgid "Request not found."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:344
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:107
 msgid "Back to requests"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:356
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:115
 msgid "All Personal Data Requests"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:367
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:278
 msgid "Personal details for this completed request have been scrubbed under your retention setting. Only the anonymised statutory compliance record remains."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:372
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:283
 msgid "Third-party representative request:"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:372
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:283
 msgid "Do not release, alter or delete another person's data (including for a spouse or relative) until you receive signed written authorisation from the data subject and verify identity."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:377
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:286
 msgid "Anti-spoofing & fabricated takedown safeguard:"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:377
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:286
 msgid "Confirm the requester owns the personal data before deleting or restricting anything. Watch for grievance or competitor takedown attempts targeting public business listings or another person's records. When in doubt, request additional proof of identity first (which pauses the 4-week clock) or decline with a documented reason."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:382
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:289
 msgid "No site records matched:"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:382
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:289
 msgid "No WordPress account, comments, consent records or connected CRM/form/order records matched this email on this site. Check offline systems or confirm whether this request is misdirected or unfounded before acting."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:389
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:306
 msgid "Request details"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:391
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:308
 msgid "On behalf of"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:392
-#: includes/features/class-seoprocookieconsent-data-request.php:337
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:309
+#: includes/class-seoprocookieconsent-data-request-ui.php:243
 msgid "Someone else (authorised representative)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:392
-#: includes/features/class-seoprocookieconsent-data-request.php:333
-#: includes/features/class-seoprocookieconsent-data-request.php:766
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:309
+#: includes/class-seoprocookieconsent-data-request-ui.php:242
+#: includes/class-seoprocookieconsent-data-request-ui.php:427
 msgid "Myself"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:393
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:574
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:310
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:561
 msgid "Identity check"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:403
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:352
 msgid "Data subject"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:407
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:313
 msgid "Requested actions"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:416
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:321
 msgid "Relationships"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:428
-msgid "Details from requester"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:432
-msgid "Outcome / refusal reason"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:440
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:367
 msgid "Site records match (read-only)"
 msgstr ""
 
-#. translators: %s: target email.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:441
-#, php-format
-msgid "Checked against: %s"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:444
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:372
 msgid "WordPress user:"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:457
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:398
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:460
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:373
 msgid "Comments:"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:462
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:375
 msgid "WooCommerce orders:"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:465
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:378
 msgid "FluentCRM contact:"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:468
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:381
 msgid "Fluent Forms matches:"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:479
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:430
 msgid "Look up consent history"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:486
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:445
 msgid "WordPress Core privacy requests for this email"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:498
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:470
 msgid "WordPress Core Export & Erase"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:499
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:471
 msgid "Creates a confirmed WordPress privacy request for the target email. You still run the actual export or erasure on WordPress's Tools screen."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:507
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:479
 msgid "Create WP Export Request"
 msgstr ""
 
 #. translators: %d: request ID.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:509
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:481
 #, php-format
 msgid "Open Export (#%d)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:519
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:490
 msgid "I verified the requester's identity and authority and confirmed this is not a fabricated or third-party takedown."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:521
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:492
 msgid "Create WP Erase Request"
 msgstr ""
 
 #. translators: %d: request ID.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:523
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:494
 #, php-format
 msgid "Open Erasure (#%d)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:536
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:512
 msgid "Identity verification workflow"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:537
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:513
 msgid "Where you have reasonable doubt about identity or third-party authority, request proportionate proof. The 4-week clock pauses while awaiting proof and resumes automatically once verified."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:543
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:519
 msgid "Optional extra instruction in the identity-request email"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:544
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:520
 msgid "For example: reply with an invoice number or signed written authorisation from the data subject."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:545
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:521
 msgid "Email proof-of-identity request & pause clock"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:553
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:529
 msgid "Mark identity verified & resume clock"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:559
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:546
 msgid "Update status, outcome or extension"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:582
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:569
 msgid "Refusal / closure reason (optional)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:590
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:577
 msgid "Extend deadline for complex request (days, 0–60)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:594
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:581
 msgid "Audit note / message to requester"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:598
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:584
 msgid "Email this note to the requester"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:600
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:585
 msgid "Save update"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:607
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:599
 msgid "Audit trail"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:611
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:603
 msgid "Time (UTC)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:612
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:604
 msgid "Actor"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:613
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:605
 msgid "Event"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:614
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:606
 msgid "Note"
 msgstr ""
 
 #. translators: 1: site name, 2: request reference.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:643
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:287
 #, php-format
 msgid "[%1$s] Identity verification needed for request %2$s"
 msgstr ""
 
 #. translators: %s: requester name.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:646
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:684
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:290
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:325
 #, php-format
 msgid "Hello %s,"
 msgstr ""
 
 #. translators: 1: request reference, 2: site name.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:650
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:293
 #, php-format
 msgid "To protect personal data before processing your request (%1$s) on %2$s, we need to confirm your identity."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:656
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:296
 msgid "Because you are acting on behalf of someone else, please also provide signed written authorisation from the data subject confirming you are authorised to make this request (this also applies to spouses and relatives)."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:662
-msgid "Please reply to this email with proportionate details that confirm your identity and help us locate your records."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:665
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:304
 msgid "Our four-week response period is paused while we wait for confirmation and will resume as soon as we receive it."
 msgstr ""
 
-#. translators: 1: site name, 2: request reference.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:681
-#, php-format
-msgid "[%1$s] Update on personal data request %2$s"
-msgstr ""
-
-#. translators: 1: request reference, 2: status label.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:688
-#, php-format
-msgid "Status update for your personal data request (%1$s): %2$s."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:717
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:354
 msgid "Request updated."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:718
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:355
 msgid "Proof-of-identity email sent and 4-week deadline paused."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:719
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:356
 msgid "Identity marked verified and 4-week deadline resumed."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:720
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:357
 msgid "WordPress Export Personal Data request created. Run the export under Tools → Export Personal Data."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:721
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:358
 msgid "WordPress Erase Personal Data request created. Complete erasure under Tools → Erase Personal Data."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:722
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:359
 msgid "Tick the verification safeguard checkbox before creating a WordPress erasure request."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:723
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:360
 msgid "Could not create the WordPress privacy request (a matching open request may already exist under Tools → Export/Erase Personal Data)."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:724
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:361
 msgid "Status updated, but the email could not be sent. Check your site mail settings."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:725
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:362
 msgid "Could not update this request."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:744
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:631
 msgid "Waiting for email verification"
 msgstr ""
 
 #. translators: %s: completion date.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:748
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:636
 #, php-format
 msgid "Closed %s"
 msgstr ""
 
 #. translators: %s: completion date.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:748
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:636
 msgid "Closed"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:751
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:640
 msgid "Clock paused (awaiting proof of ID)"
 msgstr ""
 
 #. translators: 1: due date, 2: days overdue.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:760
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:651
 #, php-format
 msgid "Overdue: %1$s (%2$dd)"
 msgstr ""
 
 #. translators: 1: due date, 2: days remaining.
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:763
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:765
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:653
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:655
 #, php-format
 msgid "%1$s (%2$dd left)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:775
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:27
 msgid "Open"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:776
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:28
 msgid "Awaiting ID"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:777
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:29
 msgid "In progress"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:778
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:802
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:30
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:43
 msgid "Unverified"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:779
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:31
 msgid "Completed"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:780
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:32
 msgid "Declined"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:803
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:44
 msgid "Email confirmed"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:804
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:45
 msgid "Additional proof requested"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:805
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:46
 msgid "Identity & authority verified"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-import-tab.php:83
+#: includes/admin/class-seoprocookieconsent-import-tab.php:113
 msgid "Replace with Personal data request block, and turn on Personal data requests (Policies tab) so it shows."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-store.php:127
+#: includes/class-seoprocookieconsent-data-request-store.php:135
 msgid "Personal data request storage is not ready yet."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-store.php:184
-msgid "Could not save your request. Please try again later."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-store.php:229
-#: includes/features/class-seoprocookieconsent-data-request.php:660
+#: includes/class-seoprocookieconsent-data-request-store.php:217
+#: includes/class-seoprocookieconsent-data-request-ui.php:389
 msgid "This verification link is invalid, has already been used, or has expired."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-store.php:251
+#: includes/class-seoprocookieconsent-data-request-store.php:241
 msgid "This request has already been confirmed."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-store.php:254
-msgid "Could not load the confirmed request."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-store.php:376
+#: includes/class-seoprocookieconsent-data-request-store.php:341
 msgid "This request has been scrubbed to an anonymised compliance log and can no longer be edited."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-store.php:449
+#: includes/class-seoprocookieconsent-data-request-store.php:354
 msgid "Could not update request."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-store.php:467
+#: includes/class-seoprocookieconsent-data-request-matcher.php:46
 msgid "Unsupported WordPress privacy action."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-store.php:470
-msgid "WordPress privacy request API is unavailable."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-store.php:478
-msgid "No valid email address is stored for this request."
-msgstr ""
-
-#. translators: 1: action name, 2: WordPress privacy request ID, 3: email address.
-#: includes/class-seoprocookieconsent-data-request-store.php:497
-#, php-format
-msgid "Created WordPress %1$s request #%2$d for %3$s."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-store.php:750
+#: includes/class-seoprocookieconsent-data-request-matcher.php:119
 msgid "You cannot export personal data requests."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-store.php:754
+#: includes/class-seoprocookieconsent-data-request-matcher.php:123
 msgid "No personal data requests yet."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:287
+#: includes/class-seoprocookieconsent-setup.php:289
 msgid "Cookie policy, privacy policy, terms and conditions and personal data requests, inside pages you write. Review before publishing; not legal advice."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:47
-msgid "Personal data requests"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:48
-msgid "Adds the Personal data request block and [spcc_data_request] shortcode, a page-cache-safe intake form and a Tools → Personal Data Requests queue with email verification, identity-check pauses, four-week deadlines and WordPress Export/Erase links. Requests never erase data automatically. Off by default; not legal advice."
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:57
+#: includes/features/class-seoprocookieconsent-data-request.php:60
 msgid "Notification email"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:58
-msgid "Address notified after a requester confirms their email. Leave empty to use the site administration email."
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:66
+#: includes/features/class-seoprocookieconsent-data-request.php:68
 msgid "Request form page"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:67
-msgid "Optional: page holding the Personal data request block. Leave empty if the form sits on your privacy policy page (links to #data-request)."
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:75
-#: includes/features/class-seoprocookieconsent-data-request.php:85
-msgid "days"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:77
-msgid "Keep request details for"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:78
-msgid "Days to keep a completed or declined request's personal details and notes before scrubbing them. Unverified submissions are deleted after 7 days."
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:87
-msgid "Keep anonymised compliance log for"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:88
-msgid "Total days from completion to keep only the reference, dates, request type and outcome (with all personal details scrubbed) to demonstrate compliance. Set to 0 to delete the whole row after detail retention."
-msgstr ""
-
 #: includes/features/class-seoprocookieconsent-data-request.php:94
-msgid "Offer WordPress Export and Erase actions"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:95
 msgid "Shows administrator-confirmed buttons in Tools → Personal Data Requests to create WordPress Export or Erase requests after verifying identity. Nothing is exported or erased automatically."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:101
+#: includes/features/class-seoprocookieconsent-data-request.php:100
 msgid "Use Cloudflare Turnstile when active"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:102
+#: includes/features/class-seoprocookieconsent-data-request.php:101
 msgid "When Simple Cloudflare Turnstile is active and configured, renders its widget on the form and checks the token before accepting a request."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:144
-#: includes/features/class-seoprocookieconsent-data-request.php:152
-#: includes/features/class-seoprocookieconsent-data-request.php:290
+#: includes/class-seoprocookieconsent-data-request-ui.php:100
+#: includes/features/class-seoprocookieconsent-data-request.php:150
+#: includes/features/class-seoprocookieconsent-data-request.php:158
 msgid "Personal data request"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:145
-msgid "Verification-first data subject access and rights request form."
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:151
+#: includes/features/class-seoprocookieconsent-data-request.php:157
 msgid "Heading"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:172
-msgid "Provide a copy of my personal data (access)"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:173
-msgid "Delete my personal data (erasure)"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:174
-msgid "Correct inaccurate or incomplete personal data"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:175
-msgid "Transfer my data in a machine-readable format (portability)"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:176
-msgid "Restrict processing or object to how my data is used (including marketing)"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:177
-msgid "Withdraw previously given consent"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:188
-msgid "Website visitor or user"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:189
+#: includes/class-seoprocookieconsent-data-request-ui.php:45
 msgid "Customer or client"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:190
-msgid "Supplier"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:191
+#: includes/class-seoprocookieconsent-data-request-ui.php:48
 msgid "Contractor"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:192
+#: includes/class-seoprocookieconsent-data-request-ui.php:49
 msgid "Employee or applicant"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:193
+#: includes/class-seoprocookieconsent-data-request-ui.php:50
 msgid "Other"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:204
-msgid "— Select reason (when declining) —"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:205
-msgid "Unable to verify requester identity"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:206
-msgid "Missing signed third-party authorisation"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:207
-msgid "Manifestly unfounded, repetitive or excessive request"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:208
-msgid "Legal, tax or regulatory obligation to retain data"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:209
-msgid "Not personal data / third-party or public business record"
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:210
-msgid "No personal data held for this person"
-msgstr ""
-
 #. translators: 1: days personal details are kept, 2: total days anonymised log is kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:244
+#: includes/features/class-seoprocookieconsent-data-request.php:182
 #, php-format
 msgid "When you submit a personal data request, we keep its details for %1$s days after completion to handle any follow-up, then remove personal details and keep only an anonymised compliance record (reference, dates, request type and outcome) for up to %2$s days in total. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
 #. translators: %s: days request records are kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:251
+#: includes/features/class-seoprocookieconsent-data-request.php:189
 #, php-format
 msgid "When you submit a personal data request, we keep a record of it for %s days after completion to show we dealt with it, then delete it automatically. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:280
+#: includes/class-seoprocookieconsent-data-request-ui.php:202
 msgid "Sending request…"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:281
+#: includes/class-seoprocookieconsent-data-request-ui.php:203
 msgid "Please select at least one request type."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:282
-#: includes/features/class-seoprocookieconsent-data-request.php:513
+#: includes/class-seoprocookieconsent-data-request-ui.php:204
+#: includes/features/class-seoprocookieconsent-data-request.php:319
 msgid "Please tick the confirmation box before submitting."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:283
+#: includes/class-seoprocookieconsent-data-request-ui.php:205
 msgid "Could not submit your request. Please check your details and try again."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:305
+#: includes/class-seoprocookieconsent-data-request-ui.php:222
 msgid "Use this form to ask for a copy of your personal data, have it corrected, restrict or object to how it is used, or request deletion. We will first email you a one-time link to confirm your email address, and may ask for proportionate proof of identity (or signed written permission for someone else) before releasing or deleting personal data. We reply without undue delay and within four weeks."
 msgstr ""
 
 #. translators: %s: contact email address.
-#: includes/features/class-seoprocookieconsent-data-request.php:313
+#: includes/class-seoprocookieconsent-data-request-ui.php:227
 #, php-format
 msgid "JavaScript is needed to send this form online. You can email your request directly to %s."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:324
+#: includes/class-seoprocookieconsent-data-request-ui.php:236
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:329
+#: includes/class-seoprocookieconsent-data-request-ui.php:240
 msgid "Who is this request for?"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:343
+#: includes/class-seoprocookieconsent-data-request-ui.php:247
 msgid "Person the data is about"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:344
+#: includes/class-seoprocookieconsent-data-request-ui.php:248
 msgid "Before releasing or changing another person's data (including for a spouse or relative), we will ask you for signed written authorisation and proportionate proof of identity."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:347
+#: includes/class-seoprocookieconsent-data-request-ui.php:251
 msgid "Data subject full name"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:351
+#: includes/class-seoprocookieconsent-data-request-ui.php:255
 msgid "Data subject email address"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:358
+#: includes/class-seoprocookieconsent-data-request-ui.php:267
 msgid "What would you like us to do?"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:370
+#: includes/class-seoprocookieconsent-data-request-ui.php:275
 msgid "Your relationship with us (optional)"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:371
+#: includes/class-seoprocookieconsent-data-request-ui.php:276
 msgid "Helps us locate records across our systems."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:384
+#: includes/class-seoprocookieconsent-data-request-ui.php:291
 msgid "Your full name"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:388
+#: includes/class-seoprocookieconsent-data-request-ui.php:295
 msgid "Your email address"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:390
+#: includes/class-seoprocookieconsent-data-request-ui.php:297
 msgid "We send a one-time link to verify this address before acting."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:396
+#: includes/class-seoprocookieconsent-data-request-ui.php:302
 msgid "Phone number (optional)"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:400
+#: includes/class-seoprocookieconsent-data-request-ui.php:306
 msgid "Browser consent ID (optional)"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:402
+#: includes/class-seoprocookieconsent-data-request-ui.php:308
 msgid "Filled in from this browser's cookie choice so we can locate anonymous consent records if needed."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:407
+#: includes/class-seoprocookieconsent-data-request-ui.php:312
 msgid "Details (optional)"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:409
+#: includes/class-seoprocookieconsent-data-request-ui.php:314
 msgid "Anything specific you are looking for, or details that help us find your records (such as an order number or another email address). Do not include passwords, card numbers or copies of identity documents here."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:421
+#: includes/class-seoprocookieconsent-data-request-ui.php:329
 msgid "I confirm these details are accurate and that I am authorised to make this request. I understand a record of this request will be kept to process it and meet legal obligations."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:428
+#: includes/class-seoprocookieconsent-data-request-ui.php:334
 msgid "Send verification email"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:486
+#: includes/features/class-seoprocookieconsent-data-request.php:239
 msgid "Request payload is too large."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:490
+#: includes/features/class-seoprocookieconsent-data-request.php:243
 msgid "Invalid request format."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:496
+#: includes/features/class-seoprocookieconsent-data-request.php:248
 msgid "Thank you. If your email address is valid, we have sent you a verification link. Open the link in your email to confirm your request."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:509
+#: includes/features/class-seoprocookieconsent-data-request.php:316
 msgid "Please review the form details and submit again."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:534
-msgid "Please enter your full name and a valid email address."
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:537
-msgid "Please enter the data subject's full name and valid email address."
-msgstr ""
-
-#: includes/features/class-seoprocookieconsent-data-request.php:540
+#: includes/features/class-seoprocookieconsent-data-request.php:375
 msgid "Please choose at least one request type."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:547
+#: includes/features/class-seoprocookieconsent-data-request.php:327
 msgid "Please complete the security check and try again."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:553
+#: includes/features/class-seoprocookieconsent-data-request.php:330
 msgid "Too many requests were submitted recently. Please wait an hour before trying again, or email us directly."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:606
+#: includes/class-seoprocookieconsent-data-request-ui.php:131
 msgid "This verification link is invalid or has expired."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:607
-#: includes/features/class-seoprocookieconsent-data-request.php:619
-#: includes/features/class-seoprocookieconsent-data-request.php:627
-#: includes/features/class-seoprocookieconsent-data-request.php:661
+#: includes/class-seoprocookieconsent-data-request-ui.php:132
+#: includes/class-seoprocookieconsent-data-request-ui.php:349
+#: includes/class-seoprocookieconsent-data-request-ui.php:353
+#: includes/class-seoprocookieconsent-data-request-ui.php:389
 msgid "Personal data request verification"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:618
+#: includes/class-seoprocookieconsent-data-request-ui.php:349
 msgid "Invalid verification confirmation."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:645
-#: includes/features/class-seoprocookieconsent-data-request.php:654
+#: includes/class-seoprocookieconsent-data-request-ui.php:369
+#: includes/class-seoprocookieconsent-data-request-ui.php:378
 msgid "Request confirmed"
 msgstr ""
 
 #. translators: 1: request reference, 2: target response date.
-#: includes/features/class-seoprocookieconsent-data-request.php:648
+#: includes/class-seoprocookieconsent-data-request-ui.php:372
 #, php-format
 msgid "Thank you. Your personal data request (%1$s) has been confirmed and sent to our team. We will reply without undue delay and within four weeks (by %2$s), or let you know if we need to verify your identity or extend the timeframe."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:652
+#: includes/class-seoprocookieconsent-data-request-ui.php:376
 msgid "Return to website"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:674
-#: includes/features/class-seoprocookieconsent-data-request.php:687
+#: includes/class-seoprocookieconsent-data-request-ui.php:394
+#: includes/class-seoprocookieconsent-data-request-ui.php:407
 msgid "Confirm your personal data request"
 msgstr ""
 
 #. translators: 1: site name, 2: request reference.
-#: includes/features/class-seoprocookieconsent-data-request.php:677
+#: includes/class-seoprocookieconsent-data-request-ui.php:397
 #, php-format
 msgid "Confirm that you submitted personal data request %2$s to %1$s."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:681
+#: includes/class-seoprocookieconsent-data-request-ui.php:401
 msgid "Requested:"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:684
+#: includes/class-seoprocookieconsent-data-request-ui.php:404
 msgid "Confirm my request"
 msgstr ""
 
 #. translators: %d: active personal data request count.
-#: includes/features/class-seoprocookieconsent-data-request.php:708
+#: includes/features/class-seoprocookieconsent-data-request.php:297
 #, php-format
 msgid "Active requests needing attention: %d."
 msgid_plural "Active requests needing attention: %d."
@@ -4473,22 +4305,22 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:711
+#: includes/features/class-seoprocookieconsent-data-request.php:299
 msgid "Open Personal Data Requests"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:714
+#: includes/features/class-seoprocookieconsent-data-request.php:302
 msgid "Export requests (CSV)"
 msgstr ""
 
 #. translators: 1: site name, 2: request reference.
-#: includes/features/class-seoprocookieconsent-data-request.php:728
+#: includes/class-seoprocookieconsent-data-request-ui.php:153
 #, php-format
 msgid "[%1$s] Confirm your personal data request (%2$s)"
 msgstr ""
 
 #. translators: 1: requester name, 2: site name, 3: request reference, 4: verification URL.
-#: includes/features/class-seoprocookieconsent-data-request.php:731
+#: includes/class-seoprocookieconsent-data-request-ui.php:156
 #, php-format
 msgid ""
 "Hello %1$s,\n"
@@ -4503,57 +4335,57 @@ msgid ""
 msgstr ""
 
 #. translators: 1: site name, 2: request reference.
-#: includes/features/class-seoprocookieconsent-data-request.php:751
+#: includes/class-seoprocookieconsent-data-request-ui.php:438
 #, php-format
 msgid "[%1$s] Verified personal data request: %2$s"
 msgstr ""
 
 #. translators: %s: request reference.
-#: includes/features/class-seoprocookieconsent-data-request.php:755
+#: includes/class-seoprocookieconsent-data-request-ui.php:421
 #, php-format
 msgid "Reference: %s"
 msgstr ""
 
 #. translators: %s: due date.
-#: includes/features/class-seoprocookieconsent-data-request.php:760
+#: includes/class-seoprocookieconsent-data-request-ui.php:423
 #, php-format
 msgid "Response due by: %s (4 weeks)"
 msgstr ""
 
-#. translators: %s: "Self" or "Authorised representative".
-#: includes/features/class-seoprocookieconsent-data-request.php:765
+#. translators: %s: "Myself" or "Someone else".
+#: includes/class-seoprocookieconsent-data-request-ui.php:426
 #, php-format
 msgid "On behalf of: %s"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:766
+#: includes/class-seoprocookieconsent-data-request-ui.php:427
 msgid "Someone else (requires signed written authorisation)"
 msgstr ""
 
 #. translators: %s: comma-separated request types.
-#: includes/features/class-seoprocookieconsent-data-request.php:770
+#: includes/class-seoprocookieconsent-data-request-ui.php:430
 #, php-format
 msgid "Requested actions: %s"
 msgstr ""
 
 #. translators: 1: requester name, 2: requester email.
-#: includes/features/class-seoprocookieconsent-data-request.php:775
+#: includes/class-seoprocookieconsent-data-request-ui.php:432
 #, php-format
 msgid "Requester: %1$s <%2$s>"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:780
+#: includes/class-seoprocookieconsent-data-request-ui.php:434
 msgid "Review, verify identity and handle this request in WordPress (no data has been exported or erased automatically):"
 msgstr ""
 
 #. translators: 1: site name, 2: request reference.
-#: includes/features/class-seoprocookieconsent-data-request.php:795
+#: includes/class-seoprocookieconsent-data-request-ui.php:451
 #, php-format
 msgid "[%1$s] Personal data request confirmed (%2$s)"
 msgstr ""
 
 #. translators: 1: requester name, 2: request reference, 3: site name, 4: due date.
-#: includes/features/class-seoprocookieconsent-data-request.php:798
+#: includes/class-seoprocookieconsent-data-request-ui.php:454
 #, php-format
 msgid ""
 "Hello %1$s,\n"
@@ -4651,10 +4483,168 @@ msgstr ""
 msgid "You can also raise a complaint through our %s."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:317
+#: includes/class-seoprocookieconsent-data-request-ui.php:228
 msgid "JavaScript is needed to send this form online. Please contact us using the details in our privacy policy."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-page.php:248
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:148
 msgid "Filter requests by status"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:125
+msgid "You cannot view personal data requests."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:303
+msgid "Please reply to this email with proportionate confirmation of your identity. Do not send passwords or payment card details."
+msgstr ""
+
+#. translators: 1: site name, 2: request reference.
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:322
+#, php-format
+msgid "[%1$s] Progress on personal data request %2$s"
+msgstr ""
+
+#. translators: 1: request reference, 2: status label.
+#: includes/admin/class-seoprocookieconsent-data-requests-page.php:328
+#, php-format
+msgid "Current status of your personal data request (%1$s): %2$s."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:57
+msgid "— None / standard completion —"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:58
+msgid "Identity not verified"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:59
+msgid "Third-party authority not provided"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:60
+msgid "No personal data held / business data only"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:61
+msgid "Legal / statutory retention obligation applies"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:62
+msgid "Manifestly unfounded, excessive or fabricated notice"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:63
+msgid "Withdrawn by requester"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:325
+msgid "Requester notes"
+msgstr ""
+
+#. translators: %s: target email address.
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:369
+#, php-format
+msgid "Signals checked for %s:"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-matcher.php:50
+msgid "Request not found or already scrubbed."
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-matcher.php:54
+msgid "No valid target email address is recorded for this request."
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-store.php:174
+msgid "Could not store your request. Please try again later."
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:28
+msgid "Provide a copy of personal data (Subject Access Request)"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:29
+msgid "Correct inaccurate personal data"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:30
+msgid "Delete personal data (right to erasure)"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:31
+msgid "Restrict or object to how personal data is used"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:32
+msgid "Transfer a copy of personal data to another organisation"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:33
+msgid "Withdraw consent"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:44
+msgid "Website visitor or account holder"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:46
+msgid "Newsletter or mailing list subscriber"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-ui.php:47
+msgid "Supplier or partner contact"
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:51
+msgid "Personal data requests (DSAR)"
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:52
+msgid "Adds the Personal data request block and [spcc_data_request] shortcode, a page-cache-safe intake form with mandatory email ownership verification, anti-spoofing safeguards, 4-week SLA tracking, and an admin screen under Tools → Personal Data Requests. Off by default; never deletes data automatically."
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:61
+msgid "Email address notified when a personal data request is verified (and used as Reply-To on follow-up emails). Leave empty to use the site administrator email."
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:69
+msgid "Optional: link to the page hosting the Personal data request block if it is separate from your Privacy Policy page. When empty, the Privacy Policy links to #data-request on the same page."
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:77
+msgid "Keep personal request details (days)"
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:78
+msgid "Days after completion or refusal before requester names, emails, notes and consent IDs are scrubbed automatically. Default: 365 (1 year). Unverified submissions are deleted automatically after 7 days."
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:86
+msgid "Keep anonymised compliance log (days total)"
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:87
+msgid "Total days to keep the scrubbed, non-personal compliance record (reference, dates, request type and outcome — no names, emails or notes) to evidence statutory handling. Set to 0 to delete the row completely after the detail retention period above. Default: 1095 (3 years)."
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:93
+msgid "Offer WordPress Export & Erase handoff"
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:151
+msgid "Page-cache-safe form for data subject access, correction, restriction and erasure requests with email verification."
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:163
+msgid "Show introduction text"
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:369
+msgid "Please enter your name and a valid email address."
+msgstr ""
+
+#: includes/features/class-seoprocookieconsent-data-request.php:372
+msgid "Please enter the full name and email address of the person this request is about."
 msgstr ""

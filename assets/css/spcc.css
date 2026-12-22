@@ -722,7 +722,7 @@
     padding: 24px;
     border: 1px solid var(--spcc-border);
     border-radius: 12px;
-    background: rgba(127, 127, 127, 0.05);
+    background: rgb(127 127 127 / 5%);
     color: inherit;
 }
 
@@ -856,10 +856,11 @@
 }
 
 .spcc-dsar__status {
+    display: block;
     padding: 12px 14px;
     border: 1px solid var(--spcc-border);
     border-radius: var(--spcc-radius);
-    background: rgba(127, 127, 127, 0.08);
+    background: rgb(127 127 127 / 8%);
     font-size: 0.9375em;
 }
 
@@ -867,7 +868,7 @@
     border-color: currentColor;
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
     .spcc-dsar {
         padding: 16px;
     }

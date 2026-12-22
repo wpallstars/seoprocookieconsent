@@ -102,6 +102,8 @@ final class SEOProCookieConsent_Setup {
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-countries.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-document.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-store.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-matcher.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-ui.php';
         SEOProCookieConsent_Records::boot();
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/migrate/class-seoprocookieconsent-migrate.php';
         SEOProCookieConsent_Migrate::cli();

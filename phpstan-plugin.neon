@@ -14,9 +14,13 @@ parameters:
 			message: '#unknown class WP_CLI#'
 			path: includes/features/class-seoprocookieconsent-data-request.php
 		-
+			identifier: class.notFound
+			message: '#unknown class WP_CLI#'
+			path: includes/class-seoprocookieconsent-data-request-ui.php
+		-
 			identifier: function.notFound
-			message: '#Function (WP_CLI\\Utils\\format_items|cfturnstile_check|cfturnstile_script_enqueue) not found#'
-			path: includes/features/class-seoprocookieconsent-data-request.php
+			message: '#Function (WP_CLI\\Utils\\format_items|cfturnstile_script_enqueue) not found#'
+			path: includes/class-seoprocookieconsent-data-request-ui.php
 		# The starter has no features, tabs to rename or helpers yet:
 		# SEOProCookieConsent_Setup's lists are empty and its methods do nothing, so
 		# PHPStan reads the core code that uses them as having no effect.

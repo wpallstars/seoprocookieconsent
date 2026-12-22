@@ -212,33 +212,36 @@ abstract class SEOProCookieConsent_Document extends SEOProCookieConsent_Feature 
      * @return string Safe HTML.
      */
     private static function linkify_plain($line) {
-        $pattern = '~(https?://[^\s<>"]+|(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})~i';
+        $pattern = '~(https?://[^\s<>"]+|(?<![a-z0-9._%+-])[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})~i';
         $parts   = preg_split($pattern, $line, -1, PREG_SPLIT_DELIM_CAPTURE);
         if (!is_array($parts)) {
             return esc_html($line);
         }
         $out = '';
         foreach ($parts as $index => $part) {
-            if (0 === $index % 2) {
-                $out .= esc_html($part);
-                continue;
-            }
-            $trailing = '';
-            while ('' !== $part && preg_match('/[.,;:!?)\]]$/', $part)) {
-                $trailing = substr($part, -1) . $trailing;
-                $part     = substr($part, 0, -1);
-            }
-            if (0 === stripos($part, 'http://') || 0 === stripos($part, 'https://')) {
-                $url = esc_url($part, array('http', 'https'));
-                $out .= '' !== $url
-                    ? '<a href="' . $url . '" rel="noopener">' . esc_html($part) . '</a>' . esc_html($trailing)
-                    : esc_html($part . $trailing);
-            } elseif (is_email($part)) {
-                $out .= '<a href="' . esc_url('mailto:' . $part) . '">' . esc_html($part) . '</a>' . esc_html($trailing);
-            } else {
-                $out .= esc_html($part . $trailing);
-            }
+            $out .= 0 === $index % 2 ? esc_html($part) : self::linkify_token($part);
         }
         return $out;
+    }
+
+    /**
+     * Format one matched URL or email token as a safe anchor.
+     *
+     * @param string $part Matched URL or email token.
+     * @return string Safe HTML.
+     */
+    private static function linkify_token($part) {
+        $trimmed  = rtrim($part, '.,;:!?)]');
+        $trailing = substr($part, strlen($trimmed));
+        if (0 === stripos($trimmed, 'http://') || 0 === stripos($trimmed, 'https://')) {
+            $url = esc_url($trimmed, array('http', 'https'));
+            return '' !== $url
+                ? '<a href="' . $url . '" rel="noopener">' . esc_html($trimmed) . '</a>' . esc_html($trailing)
+                : esc_html($part);
+        }
+        if (is_email($trimmed)) {
+            return '<a href="' . esc_url('mailto:' . $trimmed) . '">' . esc_html($trimmed) . '</a>' . esc_html($trailing);
+        }
+        return esc_html($part);
     }
 }

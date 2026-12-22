@@ -63,31 +63,55 @@ final class SEOProCookieConsent_Terms extends SEOProCookieConsent_Document {
      */
     public static function migrate(array $options, $from_version) {
         if ($from_version < 3) {
-            $source = get_option('complianz_tc_options_terms-conditions', array());
-            if (is_array($source)) {
-                $map     = array(
-                    'organisation_name' => 'terms_business',
-                    'country_company'   => 'terms_country',
-                );
-                $contact = isset($source['contact_company']) ? $source['contact_company'] : '';
-                if ('manually' === $contact) {
-                    $map['email_company'] = 'terms_contact';
-                } elseif ('webpage' === $contact) {
-                    $map['page_company'] = 'terms_contact';
-                }
-                foreach ($map as $old => $new) {
-                    if (isset($source[$old]) && is_string($source[$old]) && '' !== trim($source[$old])) {
-                        $value   = 'terms_country' === $new ? SEOProCookieConsent_Countries::name($source[$old]) : $source[$old];
-                        $options = self::import_setting($options, $new, $value);
-                    }
-                }
-            }
+            $options = self::migrate_complianz_tc($options);
         }
         if ($from_version < 4) {
-            foreach (array('terms_country', 'privacy_country') as $key) {
-                if (isset($options[$key]) && is_string($options[$key]) && '' !== trim($options[$key])) {
-                    $options[$key] = SEOProCookieConsent_Countries::name($options[$key]);
-                }
+            $options = self::expand_country_codes($options);
+        }
+        return $options;
+    }
+
+    /**
+     * Import matching Complianz Terms & Conditions identity/contact settings.
+     *
+     * @param array $options Stored settings, without defaults.
+     * @return array
+     */
+    private static function migrate_complianz_tc(array $options) {
+        $source = get_option('complianz_tc_options_terms-conditions', array());
+        if (!is_array($source)) {
+            return $options;
+        }
+        $map     = array(
+            'organisation_name' => 'terms_business',
+            'country_company'   => 'terms_country',
+        );
+        $contact = isset($source['contact_company']) ? $source['contact_company'] : '';
+        if ('manually' === $contact) {
+            $map['email_company'] = 'terms_contact';
+        } elseif ('webpage' === $contact) {
+            $map['page_company'] = 'terms_contact';
+        }
+        foreach ($map as $old => $new) {
+            if (!isset($source[$old]) || !is_string($source[$old]) || '' === trim($source[$old])) {
+                continue;
+            }
+            $value   = 'terms_country' === $new ? SEOProCookieConsent_Countries::name($source[$old]) : $source[$old];
+            $options = self::import_setting($options, $new, $value);
+        }
+        return $options;
+    }
+
+    /**
+     * Expand stored two-letter country codes to full country names.
+     *
+     * @param array $options Stored settings, without defaults.
+     * @return array
+     */
+    private static function expand_country_codes(array $options) {
+        foreach (array('terms_country', 'privacy_country') as $key) {
+            if (isset($options[$key]) && is_string($options[$key]) && '' !== trim($options[$key])) {
+                $options[$key] = SEOProCookieConsent_Countries::name($options[$key]);
             }
         }
         return $options;

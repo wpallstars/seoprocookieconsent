@@ -34,8 +34,7 @@ final class SEOProCookieConsent_Countries {
             return $trimmed;
         }
         $code = strtoupper($trimmed);
-        $map  = self::all();
-        return isset($map[$code]) ? $map[$code] : $trimmed;
+        return isset(self::MAP[$code]) ? self::MAP[$code] : $trimmed;
     }
 
     /**
@@ -44,7 +43,15 @@ final class SEOProCookieConsent_Countries {
      * @return array<string,string>
      */
     public static function all() {
-        return array(
+        return self::MAP;
+    }
+
+    /**
+     * ISO 3166-1 alpha-2 country and territory names.
+     *
+     * @var array<string,string>
+     */
+    private const MAP = array(
             'AD' => 'Andorra',
             'AE' => 'United Arab Emirates',
             'AF' => 'Afghanistan',
@@ -296,6 +303,5 @@ final class SEOProCookieConsent_Countries {
             'ZA' => 'South Africa',
             'ZM' => 'Zambia',
             'ZW' => 'Zimbabwe',
-        );
-    }
+    );
 }
