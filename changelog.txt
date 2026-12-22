@@ -3,6 +3,7 @@
 Every change to SEO Pro Cookie Consent. readme.txt lists the latest version in short.
 
 = Unreleased =
+* Developers: core files synced with WP Plugin Starter commit 1f3bb8d (#273). .github/workflows/ci.yml and .github/workflows/release.yml take shivammathur/setup-php 2.41.0, and .github/workflows/sonarcloud.yml takes SonarSource/sonarqube-scan-action v9.0.0. No change to the plugin's behaviour.
 * Developers: core files synced with WP Plugin Starter commit 05e6c82 (#267). admin/includes/class-admin-theme.php takes the starter's user id and meta row type fixes, so the two PHPStan ignores for it leave phpstan-plugin.neon; .github/workflows/scorecard.yml takes github/codeql-action upload-sarif 4.39.6, and sonar-project.properties gains the plugin-only markers. No change to the plugin's behaviour.
 * Developers: core files synced with WP Plugin Starter commit 8ffc06b (#265). scripts/deploy-sites.sh reads the --zip file's Version: header with the starter's stricter parser (the same one the remote plugin_version uses), and RELEASING.md no longer suggests reusing the zip shop-release.sh built. No change to the plugin's behaviour.
 * Developers: core files synced with WP Plugin Starter commit f8f5393 (#263). admin/includes/class-admin-theme.php goes back to the starter's copy; the two PHPStan findings its earlier plugin-only change fixed are ignored in phpstan-plugin.neon until the starter takes that fix. No change to the plugin's behaviour.
