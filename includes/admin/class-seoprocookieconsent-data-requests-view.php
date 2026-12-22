@@ -1,6 +1,6 @@
 <?php
 /**
- * View templates for Tools → Personal Data Requests (list and detail screens).
+ * Detail screen view for Tools → Personal Data Requests.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  * SPDX-FileCopyrightText: 2026 Marcus Quinn
@@ -18,83 +18,6 @@ if (!defined('ABSPATH')) {
 final class SEOProCookieConsent_Data_Requests_View {
 
     /**
-     * Status labels.
-     *
-     * @return array<string,string>
-     */
-    public static function status_labels() {
-        return array(
-            'open'        => __('Open', 'seoprocookieconsent'),
-            'awaiting_id' => __('Awaiting ID', 'seoprocookieconsent'),
-            'in_progress' => __('In progress', 'seoprocookieconsent'),
-            'unverified'  => __('Unverified', 'seoprocookieconsent'),
-            'completed'   => __('Completed', 'seoprocookieconsent'),
-            'declined'    => __('Declined', 'seoprocookieconsent'),
-        );
-    }
-
-    /**
-     * Identity verification state labels.
-     *
-     * @return array<string,string>
-     */
-    public static function identity_labels() {
-        return array(
-            'unverified'      => __('Unverified', 'seoprocookieconsent'),
-            'email_verified'  => __('Email confirmed', 'seoprocookieconsent'),
-            'proof_requested' => __('Additional proof requested', 'seoprocookieconsent'),
-            'proof_verified'  => __('Identity & authority verified', 'seoprocookieconsent'),
-        );
-    }
-
-    /**
-     * Documented refusal or closure reasons for anti-spoofing and statutory exemptions.
-     *
-     * @return array<string,string>
-     */
-    public static function refusal_reasons() {
-        return array(
-            ''                        => __('— None / standard completion —', 'seoprocookieconsent'),
-            'unverified_identity'     => __('Identity not verified', 'seoprocookieconsent'),
-            'no_authority'            => __('Third-party authority not provided', 'seoprocookieconsent'),
-            'no_personal_data'        => __('No personal data held / business data only', 'seoprocookieconsent'),
-            'statutory_exemption'     => __('Legal / statutory retention obligation applies', 'seoprocookieconsent'),
-            'unfounded_or_excessive'  => __('Manifestly unfounded, excessive or fabricated notice', 'seoprocookieconsent'),
-            'withdrawn'               => __('Withdrawn by requester', 'seoprocookieconsent'),
-        );
-    }
-
-    /**
-     * Render the paged requests list screen.
-     *
-     * @param string $status Active status filter.
-     * @param int    $paged  Current page number.
-     */
-    public static function render_list($status, $paged) {
-        $counts = SEOProCookieConsent_Data_Request_Store::counts();
-        $list   = SEOProCookieConsent_Data_Request_Store::list_page($status, $paged, 25);
-        $base   = admin_url('tools.php?page=' . SEOProCookieConsent_Data_Requests_Page::PAGE);
-        $export = wp_nonce_url(admin_url('admin-post.php?action=seoprocookieconsent_data_requests_export'), 'seoprocookieconsent_data_requests_export');
-        ?>
-        <div class="spcc-dsar-admin__head">
-            <div>
-                <h2><?php esc_html_e('Personal Data Requests', 'seoprocookieconsent'); ?></h2>
-                <p class="description"><?php esc_html_e('Verify identity and authority before releasing or deleting personal data. Requests never delete data automatically.', 'seoprocookieconsent'); ?></p>
-            </div>
-            <div class="spcc-dsar-admin__head-actions">
-                <a class="button" href="<?php echo esc_url(SEOProCookieConsent_Admin_Manager::tab_url('policies')); ?>"><?php esc_html_e('Policies settings', 'seoprocookieconsent'); ?></a>
-                <?php if (SEOProCookieConsent_Data_Request_Store::ready()) : ?>
-                    <a class="button" href="<?php echo esc_url($export); ?>"><?php esc_html_e('Export CSV', 'seoprocookieconsent'); ?></a>
-                <?php endif; ?>
-            </div>
-        </div>
-        <?php
-        self::render_filters($status, $counts, $base);
-        self::render_table($list['rows'], $base);
-        self::render_pagination($list['total'], $paged, $status, $base);
-    }
-
-    /**
      * Render one request's detail view.
      *
      * @param int $id Request ID.
@@ -109,14 +32,14 @@ final class SEOProCookieConsent_Data_Requests_View {
         }
         $scrubbed = !empty($row['scrubbed_at']);
         $matches  = $scrubbed ? array() : SEOProCookieConsent_Data_Request_Matcher::site_matches($row);
-        $labels   = self::status_labels();
+        $labels   = SEOProCookieConsent_Data_Requests_List_View::status_labels();
         $st_label = $labels[(string) $row['status']] ?? (string) $row['status'];
         ?>
         <p><a href="<?php echo esc_url($base); ?>">&larr; <?php esc_html_e('All Personal Data Requests', 'seoprocookieconsent'); ?></a></p>
         <div class="spcc-dsar-admin__head">
             <div>
                 <h2><?php echo esc_html((string) $row['reference'] . ' — ' . $st_label); ?></h2>
-                <p><?php self::echo_deadline_badge($row); ?></p>
+                <p><?php SEOProCookieConsent_Data_Requests_List_View::echo_deadline_badge($row); ?></p>
             </div>
         </div>
         <?php
@@ -134,136 +57,6 @@ final class SEOProCookieConsent_Data_Requests_View {
             echo '</div>';
         }
         self::render_audit_card($row);
-    }
-
-    /**
-     * Render status filter pills.
-     *
-     * @param string            $status Active status.
-     * @param array<string,int> $counts Per-status counts.
-     * @param string            $base   Base screen URL.
-     */
-    private static function render_filters($status, array $counts, $base) {
-        $views = array_merge(array('all' => __('All', 'seoprocookieconsent')), self::status_labels());
-        echo '<nav aria-label="' . esc_attr__('Filter requests by status', 'seoprocookieconsent') . '"><ul class="spcc-dsar-admin__filters">';
-        foreach ($views as $key => $label) {
-            $url     = 'all' === $key ? $base : add_query_arg('status', $key, $base);
-            $classes = 'spcc-dsar-admin__filter' . ($status === $key ? ' spcc-dsar-admin__filter--current' : '');
-            $current = $status === $key ? ' aria-current="page"' : '';
-            printf(
-                '<li><a href="%1$s" class="%2$s"%3$s>%4$s <span class="spcc-dsar-admin__count">(%5$s)</span></a></li>',
-                esc_url($url),
-                esc_attr($classes),
-                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static attribute string.
-                $current,
-                esc_html($label),
-                esc_html((string) (int) ($counts[$key] ?? 0))
-            );
-        }
-        echo '</ul></nav>';
-    }
-
-    /**
-     * Render requests table.
-     *
-     * @param array<int,array<string,mixed>> $rows Hydrated rows.
-     * @param string                         $base Base screen URL.
-     */
-    private static function render_table(array $rows, $base) {
-        ?>
-        <div class="spcc-dsar-admin__table-wrap">
-            <table class="widefat striped spcc-dsar-admin__table">
-                <thead>
-                    <tr>
-                        <th scope="col"><?php esc_html_e('Reference', 'seoprocookieconsent'); ?></th>
-                        <th scope="col"><?php esc_html_e('Requester', 'seoprocookieconsent'); ?></th>
-                        <th scope="col"><?php esc_html_e('Requests', 'seoprocookieconsent'); ?></th>
-                        <th scope="col"><?php esc_html_e('Status', 'seoprocookieconsent'); ?></th>
-                        <th scope="col"><?php esc_html_e('Identity', 'seoprocookieconsent'); ?></th>
-                        <th scope="col"><?php esc_html_e('4-week deadline', 'seoprocookieconsent'); ?></th>
-                        <th scope="col"><?php esc_html_e('Received', 'seoprocookieconsent'); ?></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (empty($rows)) : ?>
-                        <tr><td colspan="7"><?php esc_html_e('No personal data requests found.', 'seoprocookieconsent'); ?></td></tr>
-                    <?php else : ?>
-                        <?php foreach ($rows as $row) : ?>
-                            <?php self::render_table_row($row, $base); ?>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-        </div>
-        <?php
-    }
-
-    /**
-     * Render one table row.
-     *
-     * @param array<string,mixed> $row  Hydrated row.
-     * @param string              $base Base screen URL.
-     */
-    private static function render_table_row(array $row, $base) {
-        $detail_url = add_query_arg('request', absint($row['id']), $base);
-        $st_labels  = self::status_labels();
-        $id_labels  = self::identity_labels();
-        $received   = (string) wp_date(get_option('date_format') . ' ' . get_option('time_format'), (int) $row['created_at']);
-        ?>
-        <tr>
-            <td>
-                <strong><a href="<?php echo esc_url($detail_url); ?>"><?php echo esc_html((string) $row['reference']); ?></a></strong>
-                <?php if ('other' === $row['on_behalf_of']) : ?>
-                    <span class="spcc-dsar-admin__tag spcc-dsar-admin__tag--warn"><?php esc_html_e('3rd party', 'seoprocookieconsent'); ?></span>
-                <?php endif; ?>
-            </td>
-            <td>
-                <?php if (!empty($row['scrubbed_at'])) : ?>
-                    <em><?php esc_html_e('Scrubbed (anonymised log)', 'seoprocookieconsent'); ?></em>
-                <?php else : ?>
-                    <?php echo esc_html((string) $row['requester_name']); ?><br />
-                    <code><?php echo esc_html((string) $row['requester_email']); ?></code>
-                <?php endif; ?>
-            </td>
-            <td><?php echo esc_html(implode(', ', (array) $row['request_types'])); ?></td>
-            <td><span class="spcc-dsar-admin__tag"><?php echo esc_html($st_labels[(string) $row['status']] ?? (string) $row['status']); ?></span></td>
-            <td><?php echo esc_html($id_labels[(string) $row['identity_status']] ?? (string) $row['identity_status']); ?></td>
-            <td><?php self::echo_deadline_badge($row); ?></td>
-            <td><?php echo esc_html($received); ?></td>
-        </tr>
-        <?php
-    }
-
-    /**
-     * Render table pagination links.
-     *
-     * @param int    $total  Total matching rows.
-     * @param int    $paged  Current page number.
-     * @param string $status Active status filter.
-     * @param string $base   Base screen URL.
-     */
-    private static function render_pagination($total, $paged, $status, $base) {
-        $pages = (int) ceil($total / 25);
-        if ($pages <= 1) {
-            return;
-        }
-        $links = paginate_links(array(
-            'base'      => add_query_arg('paged', '%#%', 'all' === $status ? $base : add_query_arg('status', $status, $base)),
-            'format'    => '',
-            'current'   => $paged,
-            'total'     => $pages,
-            'type'      => 'array',
-            'prev_text' => '&laquo;',
-            'next_text' => '&raquo;',
-        ));
-        if (!is_array($links)) {
-            return;
-        }
-        echo '<div class="tablenav"><div class="tablenav-pages">';
-        foreach ($links as $link) {
-            echo wp_kses((string) $link, array('a' => array('href' => true, 'class' => true), 'span' => array('class' => true, 'aria-current' => true)));
-        }
-        echo '</div></div>';
     }
 
     /**
@@ -299,7 +92,7 @@ final class SEOProCookieConsent_Data_Requests_View {
     private static function render_details_card(array $row, $scrubbed) {
         $type_labels = SEOProCookieConsent_Data_Request_UI::request_type_options();
         $rel_labels  = SEOProCookieConsent_Data_Request_UI::relationship_options();
-        $id_labels   = self::identity_labels();
+        $id_labels   = SEOProCookieConsent_Data_Requests_List_View::identity_labels();
         $is_third    = 'other' === $row['on_behalf_of'];
         ?>
         <div class="spcc-dsar-admin__card">
@@ -309,7 +102,7 @@ final class SEOProCookieConsent_Data_Requests_View {
                 <dd><?php echo $is_third ? esc_html__('Someone else (authorised representative)', 'seoprocookieconsent') : esc_html__('Myself', 'seoprocookieconsent'); ?></dd>
                 <dt><?php esc_html_e('Identity check', 'seoprocookieconsent'); ?></dt>
                 <dd><?php echo esc_html($id_labels[(string) $row['identity_status']] ?? (string) $row['identity_status']); ?></dd>
-                <?php self::render_requester_dd($row, $scrubbed, $is_third); ?>
+                <?php self::echo_requester_rows($row, $scrubbed, $is_third); ?>
                 <dt><?php esc_html_e('Requested actions', 'seoprocookieconsent'); ?></dt>
                 <dd><ul>
                     <?php foreach ((array) $row['request_types'] as $type) : ?>
@@ -331,28 +124,26 @@ final class SEOProCookieConsent_Data_Requests_View {
     }
 
     /**
-     * Render requester and optional third-party subject contact rows.
+     * Output requester and optional third-party subject definition rows.
      *
      * @param array<string,mixed> $row      Hydrated row.
      * @param bool                $scrubbed Whether personal details were scrubbed.
      * @param bool                $is_third Whether acting for someone else.
      */
-    private static function render_requester_dd(array $row, $scrubbed, $is_third) {
+    private static function echo_requester_rows(array $row, $scrubbed, $is_third) {
         if ($scrubbed) {
             return;
         }
-        ?>
-        <dt><?php esc_html_e('Requester', 'seoprocookieconsent'); ?></dt>
-        <dd><?php echo esc_html((string) $row['requester_name']); ?> &lt;<code><?php echo esc_html((string) $row['requester_email']); ?></code>&gt;</dd>
-        <?php if ('' !== (string) $row['requester_phone']) : ?>
-            <dt><?php esc_html_e('Phone', 'seoprocookieconsent'); ?></dt>
-            <dd><?php echo esc_html((string) $row['requester_phone']); ?></dd>
-        <?php endif; ?>
-        <?php if ($is_third) : ?>
-            <dt><?php esc_html_e('Data subject', 'seoprocookieconsent'); ?></dt>
-            <dd><?php echo esc_html((string) $row['subject_name']); ?> &lt;<code><?php echo esc_html((string) $row['subject_email']); ?></code>&gt;</dd>
-        <?php endif; ?>
-        <?php
+        echo '<dt>' . esc_html__('Requester', 'seoprocookieconsent') . '</dt>';
+        echo '<dd>' . esc_html((string) $row['requester_name']) . ' &lt;<code>' . esc_html((string) $row['requester_email']) . '</code>&gt;</dd>';
+        if ('' !== (string) $row['requester_phone']) {
+            echo '<dt>' . esc_html__('Phone', 'seoprocookieconsent') . '</dt>';
+            echo '<dd>' . esc_html((string) $row['requester_phone']) . '</dd>';
+        }
+        if ($is_third) {
+            echo '<dt>' . esc_html__('Data subject', 'seoprocookieconsent') . '</dt>';
+            echo '<dd>' . esc_html((string) $row['subject_name']) . ' &lt;<code>' . esc_html((string) $row['subject_email']) . '</code>&gt;</dd>';
+        }
     }
 
     /**
@@ -380,7 +171,7 @@ final class SEOProCookieConsent_Data_Requests_View {
                 <?php if (null !== ($matches['fluentforms'] ?? null)) : ?>
                     <li><strong><?php esc_html_e('Fluent Forms matches:', 'seoprocookieconsent'); ?></strong> <?php echo esc_html((string) absint($matches['fluentforms'])); ?></li>
                 <?php endif; ?>
-                <?php self::render_consent_match($row, $matches); ?>
+                <?php self::echo_consent_match($row, $matches); ?>
             </ul>
             <?php self::render_wp_requests_list((array) ($matches['wp_requests'] ?? array())); ?>
             <?php self::render_wp_core_bridge($row); ?>
@@ -409,28 +200,24 @@ final class SEOProCookieConsent_Data_Requests_View {
     }
 
     /**
-     * Render optional Consent ID lookup item.
+     * Output optional Consent ID lookup list item.
      *
      * @param array<string,mixed> $row     Hydrated row.
      * @param array<string,mixed> $matches Match summary.
      */
-    private static function render_consent_match(array $row, array $matches) {
+    private static function echo_consent_match(array $row, array $matches) {
         if ('' === (string) $row['consent_id']) {
             return;
         }
-        ?>
-        <li>
-            <strong><?php esc_html_e('Consent ID:', 'seoprocookieconsent'); ?></strong>
-            <code><?php echo esc_html((string) $row['consent_id']); ?></code>
-            (<?php echo esc_html((string) absint($matches['consent_records'] ?? 0)); ?>)
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="spcc-dsar-admin__inline-form">
-                <input type="hidden" name="action" value="seoprocookieconsent_records_lookup" />
-                <?php wp_nonce_field('seoprocookieconsent_records_lookup', '_wpnonce', false); ?>
-                <input type="hidden" name="visitor_id" value="<?php echo esc_attr((string) $row['consent_id']); ?>" />
-                <button type="submit" class="button button-small"><?php esc_html_e('Look up consent history', 'seoprocookieconsent'); ?></button>
-            </form>
-        </li>
-        <?php
+        echo '<li><strong>' . esc_html__('Consent ID:', 'seoprocookieconsent') . '</strong> '
+            . '<code>' . esc_html((string) $row['consent_id']) . '</code> '
+            . '(' . esc_html((string) absint($matches['consent_records'] ?? 0)) . ')'
+            . '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="spcc-dsar-admin__inline-form">'
+            . '<input type="hidden" name="action" value="seoprocookieconsent_records_lookup" />';
+        wp_nonce_field('seoprocookieconsent_records_lookup', '_wpnonce', false);
+        echo '<input type="hidden" name="visitor_id" value="' . esc_attr((string) $row['consent_id']) . '" />'
+            . '<button type="submit" class="button button-small">' . esc_html__('Look up consent history', 'seoprocookieconsent') . '</button>'
+            . '</form></li>';
     }
 
     /**
@@ -552,7 +339,7 @@ final class SEOProCookieConsent_Data_Requests_View {
                 <p>
                     <label for="spcc-dsar-status"><strong><?php esc_html_e('Status', 'seoprocookieconsent'); ?></strong></label><br />
                     <select id="spcc-dsar-status" name="status">
-                        <?php foreach (self::status_labels() as $val => $label) : ?>
+                        <?php foreach (SEOProCookieConsent_Data_Requests_List_View::status_labels() as $val => $label) : ?>
                             <option value="<?php echo esc_attr($val); ?>" <?php selected($row['status'], $val); ?>><?php echo esc_html($label); ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -560,7 +347,7 @@ final class SEOProCookieConsent_Data_Requests_View {
                 <p>
                     <label for="spcc-dsar-id-status"><strong><?php esc_html_e('Identity check', 'seoprocookieconsent'); ?></strong></label><br />
                     <select id="spcc-dsar-id-status" name="identity_status">
-                        <?php foreach (self::identity_labels() as $val => $label) : ?>
+                        <?php foreach (SEOProCookieConsent_Data_Requests_List_View::identity_labels() as $val => $label) : ?>
                             <option value="<?php echo esc_attr($val); ?>" <?php selected($row['identity_status'], $val); ?>><?php echo esc_html($label); ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -568,7 +355,7 @@ final class SEOProCookieConsent_Data_Requests_View {
                 <p>
                     <label for="spcc-dsar-reason"><strong><?php esc_html_e('Refusal / closure reason (optional)', 'seoprocookieconsent'); ?></strong></label><br />
                     <select id="spcc-dsar-reason" name="outcome_reason">
-                        <?php foreach (self::refusal_reasons() as $val => $label) : ?>
+                        <?php foreach (SEOProCookieConsent_Data_Requests_List_View::refusal_reasons() as $val => $label) : ?>
                             <option value="<?php echo esc_attr($val); ?>" <?php selected($row['outcome_reason'], $val); ?>><?php echo esc_html($label); ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -619,40 +406,5 @@ final class SEOProCookieConsent_Data_Requests_View {
             </table>
         </div>
         <?php
-    }
-
-    /**
-     * Output the escaped 4-week SLA deadline badge.
-     *
-     * @param array<string,mixed> $row Hydrated row.
-     */
-    private static function echo_deadline_badge(array $row) {
-        if ('unverified' === $row['status']) {
-            esc_html_e('Waiting for email verification', 'seoprocookieconsent');
-            return;
-        }
-        if (in_array($row['status'], array('completed', 'declined'), true)) {
-            $done = (int) $row['completed_at'];
-            echo esc_html($done > 0 ? sprintf(/* translators: %s: completion date. */ __('Closed %s', 'seoprocookieconsent'), (string) wp_date(get_option('date_format'), $done)) : __('Closed', 'seoprocookieconsent'));
-            return;
-        }
-        if ('awaiting_id' === $row['status'] && !empty($row['paused_at'])) {
-            echo '<span class="spcc-dsar-admin__tag">' . esc_html__('Clock paused (awaiting proof of ID)', 'seoprocookieconsent') . '</span>';
-            return;
-        }
-        $due = (int) $row['due_at'];
-        if ($due <= 0) {
-            echo esc_html('—');
-            return;
-        }
-        $days_left = (int) floor(($due - time()) / DAY_IN_SECONDS);
-        $date      = (string) wp_date(get_option('date_format'), $due);
-        if ($days_left < 0) {
-            echo '<span class="spcc-dsar-admin__tag spcc-dsar-admin__tag--danger">' . esc_html(sprintf(/* translators: 1: due date, 2: days overdue. */ __('Overdue: %1$s (%2$dd)', 'seoprocookieconsent'), $date, abs($days_left))) . '</span>';
-        } elseif ($days_left <= 7) {
-            echo '<span class="spcc-dsar-admin__tag spcc-dsar-admin__tag--warn">' . esc_html(sprintf(/* translators: 1: due date, 2: days remaining. */ __('%1$s (%2$dd left)', 'seoprocookieconsent'), $date, $days_left)) . '</span>';
-        } else {
-            echo esc_html(sprintf(/* translators: 1: due date, 2: days remaining. */ __('%1$s (%2$dd left)', 'seoprocookieconsent'), $date, $days_left));
-        }
     }
 }

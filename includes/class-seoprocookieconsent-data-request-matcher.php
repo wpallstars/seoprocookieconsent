@@ -1,7 +1,7 @@
 <?php
 /**
- * Read-only site record matching, WordPress Core privacy request bridge, and
- * formula-safe CSV export for Personal Data Requests (DSAR).
+ * Read-only site record matching and WordPress Core privacy request bridge for
+ * Personal Data Requests (DSAR).
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  * SPDX-FileCopyrightText: 2026 Marcus Quinn
@@ -17,6 +17,18 @@ if (!defined('ABSPATH')) {
 }
 
 final class SEOProCookieConsent_Data_Request_Matcher {
+
+    /**
+     * Whether a specific database table exists on this site.
+     *
+     * @param string $table Full table name.
+     * @return bool
+     */
+    public static function table_exists($table) {
+        global $wpdb;
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- exact table-existence check.
+        return $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table))) === $table;
+    }
 
     /**
      * Primary email address of the data subject for lookups and WP Core requests.
@@ -41,34 +53,24 @@ final class SEOProCookieConsent_Data_Request_Matcher {
      * @return int|WP_Error WordPress user_request ID.
      */
     public static function create_wp_core_request($id, $action, $actor = 'admin') {
-        $allowed = array('export_personal_data', 'remove_personal_data');
-        if (!in_array($action, $allowed, true)) {
-            return new WP_Error('spcc_dsar_bad_action', __('Unsupported WordPress privacy action.', 'seoprocookieconsent'));
+        $target = self::validate_core_target($id, $action);
+        if (is_wp_error($target)) {
+            return $target;
         }
-        $row = SEOProCookieConsent_Data_Request_Store::get($id);
-        if (!$row || !empty($row['scrubbed_at'])) {
-            return new WP_Error('spcc_dsar_not_found', __('Request not found or already scrubbed.', 'seoprocookieconsent'));
-        }
-        $email = self::target_email($row);
-        if (!is_email($email)) {
-            return new WP_Error('spcc_dsar_no_email', __('No valid target email address is recorded for this request.', 'seoprocookieconsent'));
-        }
-        $request_id = wp_create_user_request($email, $action, array(), 'confirmed');
+        $request_id = wp_create_user_request($target['email'], $action, array(), 'confirmed');
         if (is_wp_error($request_id)) {
             return $request_id;
         }
-        $field = 'export_personal_data' === $action ? 'wp_export_id' : 'wp_erase_id';
-        $label = 'export_personal_data' === $action
-            ? sprintf('Created WordPress Export Personal Data request #%d.', (int) $request_id)
-            : sprintf('Created WordPress Erase Personal Data request #%d (admin confirmed verification).', (int) $request_id);
-
+        $is_export = 'export_personal_data' === $action;
         SEOProCookieConsent_Data_Request_Store::update(
             $id,
             array(
-                'status' => 'open' === $row['status'] ? 'in_progress' : $row['status'],
-                $field   => (int) $request_id,
-                'event'  => 'export_personal_data' === $action ? 'wp_export_created' : 'wp_erase_created',
-                'note'   => $label,
+                'status'                             => 'open' === $target['status'] ? 'in_progress' : $target['status'],
+                $is_export ? 'wp_export_id' : 'wp_erase_id' => (int) $request_id,
+                'event'                              => $is_export ? 'wp_export_created' : 'wp_erase_created',
+                'note'                               => $is_export
+                    ? sprintf('Created WordPress Export Personal Data request #%d.', (int) $request_id)
+                    : sprintf('Created WordPress Erase Personal Data request #%d (admin confirmed verification).', (int) $request_id),
             ),
             $actor
         );
@@ -77,16 +79,14 @@ final class SEOProCookieConsent_Data_Request_Matcher {
 
     /**
      * Read-only summary of where the target email (or consent ID) appears on
-     * this site to help administrators verify legitimacy and spot fabricated
-     * or misdirected requests before taking action.
+     * this site to help administrators verify legitimacy before acting.
      *
      * @param array<string,mixed> $row Hydrated request row.
      * @return array<string,mixed>
      */
     public static function site_matches(array $row) {
-        $email      = self::target_email($row);
-        $consent_id = (string) ($row['consent_id'] ?? '');
-        $summary    = array(
+        $email   = self::target_email($row);
+        $summary = array(
             'target_email'    => $email,
             'user'            => null,
             'comments'        => 0,
@@ -102,8 +102,7 @@ final class SEOProCookieConsent_Data_Request_Matcher {
             $summary = self::match_core_signals($summary, $email);
             $summary = self::match_plugin_signals($summary, $email);
         }
-
-        $rec_count                  = self::match_consent_records($consent_id);
+        $rec_count                  = self::match_consent_records((string) ($row['consent_id'] ?? ''));
         $summary['consent_records'] = $rec_count;
         if ($rec_count > 0) {
             ++$summary['total_signals'];
@@ -112,30 +111,25 @@ final class SEOProCookieConsent_Data_Request_Matcher {
     }
 
     /**
-     * Stream all requests as CSV (bounded keyset paging, formula-safe cells).
+     * Validate request row and email before creating a WordPress Core privacy request.
+     *
+     * @param int    $id     Request ID.
+     * @param string $action WordPress privacy action.
+     * @return array{email:string,status:string}|WP_Error
      */
-    public static function export_csv() {
-        if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('You cannot export personal data requests.', 'seoprocookieconsent'), '', array('response' => 403));
+    private static function validate_core_target($id, $action) {
+        if (!in_array($action, array('export_personal_data', 'remove_personal_data'), true)) {
+            return new WP_Error('spcc_dsar_bad_action', __('Unsupported WordPress privacy action.', 'seoprocookieconsent'));
         }
-        check_admin_referer('seoprocookieconsent_data_requests_export');
-        if (!SEOProCookieConsent_Data_Request_Store::ready()) {
-            wp_die(esc_html__('No personal data requests yet.', 'seoprocookieconsent'));
+        $row = SEOProCookieConsent_Data_Request_Store::get($id);
+        if (!$row || !empty($row['scrubbed_at'])) {
+            return new WP_Error('spcc_dsar_not_found', __('Request not found or already scrubbed.', 'seoprocookieconsent'));
         }
-
-        nocache_headers();
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="personal-data-requests.csv"');
-        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming an authorized admin download.
-        $stream = fopen('php://output', 'w');
-        if (false === $stream) {
-            exit;
+        $email = self::target_email($row);
+        if (!is_email($email)) {
+            return new WP_Error('spcc_dsar_no_email', __('No valid target email address is recorded for this request.', 'seoprocookieconsent'));
         }
-        fputcsv($stream, self::csv_headers(), ',', '"', '');
-        self::stream_csv_rows($stream);
-        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- closes output stream.
-        fclose($stream);
-        exit;
+        return array('email' => $email, 'status' => (string) $row['status']);
     }
 
     /**
@@ -157,22 +151,13 @@ final class SEOProCookieConsent_Data_Request_Matcher {
             );
             ++$summary['total_signals'];
         }
-
         $comments            = (int) get_comments(array('author_email' => $email, 'status' => 'all', 'count' => true));
         $summary['comments'] = $comments;
         if ($comments > 0) {
             ++$summary['total_signals'];
         }
-
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded admin lookup of core privacy requests by exact title.
-        $wp_reqs = $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT ID, post_name, post_status, post_date_gmt FROM {$wpdb->posts} WHERE post_type = %s AND post_title = %s ORDER BY ID DESC LIMIT 10",
-                'user_request',
-                $email
-            ),
-            ARRAY_A
-        );
+        $wp_reqs = $wpdb->get_results($wpdb->prepare("SELECT ID, post_name, post_status, post_date_gmt FROM {$wpdb->posts} WHERE post_type = %s AND post_title = %s ORDER BY ID DESC LIMIT 10", 'user_request', $email), ARRAY_A);
         if (is_array($wp_reqs) && $wp_reqs) {
             $summary['wp_requests'] = $wp_reqs;
         }
@@ -187,28 +172,17 @@ final class SEOProCookieConsent_Data_Request_Matcher {
      * @return array<string,mixed>
      */
     private static function match_plugin_signals(array $summary, $email) {
-        $wc = self::match_woocommerce($email);
-        if (null !== $wc) {
-            $summary['woocommerce'] = $wc;
-            if ($wc > 0) {
-                ++$summary['total_signals'];
-            }
+        $summary['woocommerce'] = self::match_woocommerce($email);
+        if (is_int($summary['woocommerce']) && $summary['woocommerce'] > 0) {
+            ++$summary['total_signals'];
         }
-
-        $crm = self::match_fluentcrm($email);
-        if (null !== $crm) {
-            $summary['fluentcrm'] = $crm;
-            if ('none' !== $crm) {
-                ++$summary['total_signals'];
-            }
+        $summary['fluentcrm'] = self::match_fluentcrm($email);
+        if (is_string($summary['fluentcrm']) && 'none' !== $summary['fluentcrm']) {
+            ++$summary['total_signals'];
         }
-
-        $ff = self::match_fluentforms($email);
-        if (null !== $ff) {
-            $summary['fluentforms'] = $ff;
-            if ($ff > 0) {
-                ++$summary['total_signals'];
-            }
+        $summary['fluentforms'] = self::match_fluentforms($email);
+        if (is_int($summary['fluentforms']) && $summary['fluentforms'] > 0) {
+            ++$summary['total_signals'];
         }
         return $summary;
     }
@@ -223,12 +197,7 @@ final class SEOProCookieConsent_Data_Request_Matcher {
         if (!function_exists('wc_get_orders')) {
             return null;
         }
-        $orders = wc_get_orders(array(
-            'billing_email' => $email,
-            'limit'         => 1,
-            'paginate'      => true,
-            'return'        => 'ids',
-        ));
+        $orders = wc_get_orders(array('billing_email' => $email, 'limit' => 1, 'paginate' => true, 'return' => 'ids'));
         if (is_object($orders) && isset($orders->total)) {
             return (int) $orders->total;
         }
@@ -265,12 +234,12 @@ final class SEOProCookieConsent_Data_Request_Matcher {
         }
         global $wpdb;
         $details = $wpdb->prefix . 'fluentform_entry_details';
-        if (SEOProCookieConsent_Data_Request_Store::table_exists($details)) {
+        if (self::table_exists($details)) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- exact match on normalized Fluent Forms field value.
             return (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(DISTINCT submission_id) FROM %i WHERE field_value = %s', $details, $email));
         }
         $submissions = $wpdb->prefix . 'fluentform_submissions';
-        if (SEOProCookieConsent_Data_Request_Store::table_exists($submissions)) {
+        if (self::table_exists($submissions)) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded fallback match on quoted email in Fluent Forms response JSON.
             return (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE response LIKE %s', $submissions, '%"' . $wpdb->esc_like($email) . '"%'));
         }
@@ -284,100 +253,11 @@ final class SEOProCookieConsent_Data_Request_Matcher {
      * @return int
      */
     private static function match_consent_records($consent_id) {
-        if (!preg_match('/^[a-f0-9]{32}$/D', $consent_id)) {
-            return 0;
-        }
-        if (SEOProCookieConsent_Records::SCHEMA_VERSION !== get_option(SEOProCookieConsent_Records::SCHEMA)) {
+        if (!preg_match('/^[a-f0-9]{32}$/D', $consent_id) || SEOProCookieConsent_Records::SCHEMA_VERSION !== get_option(SEOProCookieConsent_Records::SCHEMA)) {
             return 0;
         }
         global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- indexed visitor_id count on our own records table.
         return (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE visitor_id = %s', $wpdb->prefix . 'seoprocookieconsent_records', $consent_id));
-    }
-
-    /**
-     * CSV header row.
-     *
-     * @return array<int,string>
-     */
-    private static function csv_headers() {
-        return array(
-            'Reference', 'Status', 'Identity Status', 'On Behalf Of',
-            'Request Types', 'Relationships', 'Requester Name', 'Requester Email',
-            'Subject Email', 'Consent ID', 'Created (UTC)', 'Verified (UTC)',
-            'Due (UTC)', 'Completed (UTC)', 'Scrubbed (UTC)', 'Outcome Reason',
-            'WP Export ID', 'WP Erase ID',
-        );
-    }
-
-    /**
-     * Keyset-paged row writer for CSV export.
-     *
-     * @param resource $stream Output stream.
-     */
-    private static function stream_csv_rows($stream) {
-        global $wpdb;
-        $table = SEOProCookieConsent_Data_Request_Store::table();
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- primary-key endpoint bounds the export snapshot.
-        $last  = (int) $wpdb->get_var($wpdb->prepare('SELECT id FROM %i ORDER BY id DESC LIMIT 1', $table));
-        $after = 0;
-        do {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- keyset-paged private export.
-            $rows = $wpdb->get_results($wpdb->prepare('SELECT * FROM %i WHERE id > %d AND id <= %d ORDER BY id LIMIT 500', $table, $after, $last), ARRAY_A);
-            foreach (is_array($rows) ? $rows : array() as $raw) {
-                $after = (int) $raw['id'];
-                fputcsv($stream, self::format_csv_row(SEOProCookieConsent_Data_Request_Store::hydrate($raw)), ',', '"', '');
-            }
-            $full = is_array($rows) && 500 === count($rows);
-        } while ($full && $after < $last);
-    }
-
-    /**
-     * Format one hydrated request row for formula-safe CSV output.
-     *
-     * @param array<string,mixed> $row Hydrated row.
-     * @return array<int,string>
-     */
-    private static function format_csv_row(array $row) {
-        return array(
-            self::csv_safe((string) $row['reference']),
-            self::csv_safe((string) $row['status']),
-            self::csv_safe((string) $row['identity_status']),
-            self::csv_safe((string) $row['on_behalf_of']),
-            self::csv_safe(implode(', ', (array) $row['request_types'])),
-            self::csv_safe(implode(', ', (array) $row['relationships'])),
-            self::csv_safe((string) $row['requester_name']),
-            self::csv_safe((string) $row['requester_email']),
-            self::csv_safe((string) $row['subject_email']),
-            self::csv_safe((string) $row['consent_id']),
-            self::iso((int) $row['created_at']),
-            self::iso((int) $row['verified_at']),
-            self::iso((int) $row['due_at']),
-            self::iso((int) $row['completed_at']),
-            self::iso((int) $row['scrubbed_at']),
-            self::csv_safe((string) $row['outcome_reason']),
-            (string) (int) $row['wp_export_id'],
-            (string) (int) $row['wp_erase_id'],
-        );
-    }
-
-    /**
-     * Neutralise spreadsheet formula prefixes on CSV export.
-     *
-     * @param string $value Cell value.
-     * @return string
-     */
-    private static function csv_safe($value) {
-        return preg_match('/^[\s]*[=+@-]/', $value) ? "'" . $value : $value;
-    }
-
-    /**
-     * Format a Unix timestamp as ISO-8601 UTC or empty string when 0.
-     *
-     * @param int $timestamp Timestamp.
-     * @return string
-     */
-    private static function iso($timestamp) {
-        return $timestamp > 0 ? gmdate('c', $timestamp) : '';
     }
 }

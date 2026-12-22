@@ -103,33 +103,31 @@ final class SEOProCookieConsent_Data_Request {
         );
     }
 
-    /**
-     * Register hooks: retention/admin management stays available once storage
-     * exists; visitor intake hooks run only when enabled.
-     */
+    /** Register hooks: retention/admin management stays available once storage exists. */
     public static function boot() {
         add_action('admin_init', array('SEOProCookieConsent_Data_Request_Store', 'sync'));
         add_action('seoprocookieconsent_settings_changed', array('SEOProCookieConsent_Data_Request_Store', 'sync'));
         add_action(SEOProCookieConsent_Data_Request_Store::CRON, function () {
-            SEOProCookieConsent_Data_Request_Store::cleanup();
+            SEOProCookieConsent_Data_Request_Lifecycle::cleanup();
         });
         add_action('seoprocookieconsent_setting_panel', array(__CLASS__, 'panel'));
-        add_action('admin_post_seoprocookieconsent_data_requests_export', array('SEOProCookieConsent_Data_Request_Matcher', 'export_csv'));
+        add_action('admin_post_seoprocookieconsent_data_requests_export', array('SEOProCookieConsent_Data_Request_Export', 'export_csv'));
 
         if (is_admin() && (self::enabled() || SEOProCookieConsent_Data_Request_Store::ready())) {
+            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-list-view.php';
             require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-view.php';
             require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-page.php';
             SEOProCookieConsent_Data_Requests_Page::boot();
         }
         if (defined('WP_CLI') && WP_CLI) {
-            WP_CLI::add_command('seoprocookieconsent requests', array('SEOProCookieConsent_Data_Request_UI', 'cli'));
+            WP_CLI::add_command('seoprocookieconsent requests', array('SEOProCookieConsent_Data_Request_Mail', 'cli'));
         }
         if (!self::enabled()) {
             return;
         }
         add_action('init', array(__CLASS__, 'register'));
         add_action('rest_api_init', array(__CLASS__, 'routes'));
-        add_action('template_redirect', array('SEOProCookieConsent_Data_Request_UI', 'handle_verification'), 1);
+        add_action('template_redirect', array('SEOProCookieConsent_Data_Request_Mail', 'handle_verification'), 1);
     }
 
     /**
@@ -252,7 +250,7 @@ final class SEOProCookieConsent_Data_Request {
         if (!empty($data['website'])) {
             return $generic_ok;
         }
-        $clean = self::validate_submission($data);
+        $clean = SEOProCookieConsent_Data_Request_Intake::validate($data);
         if (is_wp_error($clean)) {
             return $clean;
         }
@@ -260,7 +258,7 @@ final class SEOProCookieConsent_Data_Request {
         if (is_wp_error($created)) {
             return $created;
         }
-        SEOProCookieConsent_Data_Request_UI::send_verification_email($created);
+        SEOProCookieConsent_Data_Request_Mail::send_verification_email($created);
 
         /**
          * Fires after an unverified personal data request is stored and its
@@ -289,7 +287,7 @@ final class SEOProCookieConsent_Data_Request {
         if (!self::enabled() && !SEOProCookieConsent_Data_Request_Store::ready()) {
             return;
         }
-        $counts = SEOProCookieConsent_Data_Request_Store::counts();
+        $counts = SEOProCookieConsent_Data_Request_Lifecycle::counts();
         $active = (int) $counts['open'] + (int) $counts['awaiting_id'] + (int) $counts['in_progress'];
         $url    = admin_url('tools.php?page=seoprocookieconsent-requests');
         echo '<div class="spcc-panel-note"><p>' . esc_html(sprintf(
@@ -302,119 +300,5 @@ final class SEOProCookieConsent_Data_Request {
             echo ' <a class="button" href="' . esc_url($export) . '">' . esc_html__('Export requests (CSV)', 'seoprocookieconsent') . '</a>';
         }
         echo '</p></div>';
-    }
-
-    /**
-     * Validate bot-timing, declaration, fields, Turnstile and rate limits.
-     *
-     * @param array<string,mixed> $data Decoded JSON payload.
-     * @return array<string,mixed>|WP_Error
-     */
-    private static function validate_submission(array $data) {
-        $elapsed = isset($data['elapsed_ms']) && is_numeric($data['elapsed_ms']) ? (int) $data['elapsed_ms'] : 0;
-        if ($elapsed > 0 && $elapsed < self::MIN_FILL_MS) {
-            return new WP_Error('spcc_dsar_too_fast', __('Please review the form details and submit again.', 'seoprocookieconsent'), array('status' => 429));
-        }
-        if (empty($data['confirm'])) {
-            return new WP_Error('spcc_dsar_confirm', __('Please tick the confirmation box before submitting.', 'seoprocookieconsent'), array('status' => 400));
-        }
-        $fields = self::sanitize_fields($data);
-        $error  = self::check_required_fields($fields);
-        if (is_wp_error($error)) {
-            return $error;
-        }
-        if (!self::check_turnstile((string) ($data['turnstile'] ?? ''))) {
-            return new WP_Error('spcc_dsar_turnstile', __('Please complete the security check and try again.', 'seoprocookieconsent'), array('status' => 400));
-        }
-        if (!self::within_rate_limit((string) $fields['requester_email'])) {
-            return new WP_Error('spcc_dsar_rate_limit', __('Too many requests were submitted recently. Please wait an hour before trying again, or email us directly.', 'seoprocookieconsent'), array('status' => 429));
-        }
-        return $fields;
-    }
-
-    /**
-     * Sanitize submitted form fields into a bounded storage array.
-     *
-     * @param array<string,mixed> $data Raw JSON payload.
-     * @return array<string,mixed>
-     */
-    private static function sanitize_fields(array $data) {
-        $on_behalf = 'other' === ($data['on_behalf_of'] ?? '') ? 'other' : 'self';
-        $consent   = strtolower(trim((string) ($data['consent_id'] ?? '')));
-        $types     = array_values(array_intersect(array_map('sanitize_key', (array) ($data['request_types'] ?? array())), array_keys(SEOProCookieConsent_Data_Request_UI::request_type_options())));
-        $rels      = array_values(array_intersect(array_map('sanitize_key', (array) ($data['relationships'] ?? array())), array_keys(SEOProCookieConsent_Data_Request_UI::relationship_options())));
-
-        return array(
-            'on_behalf_of'    => $on_behalf,
-            'requester_name'  => substr(sanitize_text_field((string) ($data['requester_name'] ?? '')), 0, 200),
-            'requester_email' => substr(sanitize_email((string) ($data['requester_email'] ?? '')), 0, 200),
-            'requester_phone' => substr(sanitize_text_field((string) ($data['requester_phone'] ?? '')), 0, 60),
-            'subject_name'    => 'other' === $on_behalf ? substr(sanitize_text_field((string) ($data['subject_name'] ?? '')), 0, 200) : '',
-            'subject_email'   => 'other' === $on_behalf ? substr(sanitize_email((string) ($data['subject_email'] ?? '')), 0, 200) : '',
-            'consent_id'      => preg_match('/^[a-f0-9]{32}$/D', $consent) ? $consent : '',
-            'request_types'   => $types,
-            'relationships'   => $rels,
-            'notes'           => substr(sanitize_textarea_field((string) ($data['notes'] ?? '')), 0, 5000),
-        );
-    }
-
-    /**
-     * Check mandatory requester, subject and request-type fields.
-     *
-     * @param array<string,mixed> $fields Sanitized submission fields.
-     * @return true|WP_Error
-     */
-    private static function check_required_fields(array $fields) {
-        if ('' === $fields['requester_name'] || !is_email((string) $fields['requester_email'])) {
-            return new WP_Error('spcc_dsar_contact', __('Please enter your name and a valid email address.', 'seoprocookieconsent'), array('status' => 400));
-        }
-        if ('other' === $fields['on_behalf_of'] && ('' === $fields['subject_name'] || !is_email((string) $fields['subject_email']))) {
-            return new WP_Error('spcc_dsar_subject', __('Please enter the full name and email address of the person this request is about.', 'seoprocookieconsent'), array('status' => 400));
-        }
-        if (empty($fields['request_types'])) {
-            return new WP_Error('spcc_dsar_types', __('Please choose at least one request type.', 'seoprocookieconsent'), array('status' => 400));
-        }
-        return true;
-    }
-
-    /**
-     * Check Cloudflare Turnstile token when active and opted in.
-     *
-     * @param string $token Raw token.
-     * @return bool
-     */
-    private static function check_turnstile($token) {
-        if ('' === SEOProCookieConsent_Data_Request_UI::turnstile_site_key() || !function_exists('cfturnstile_check')) {
-            return true;
-        }
-        $clean = sanitize_text_field($token);
-        if ('' === $clean) {
-            return false;
-        }
-        $result = cfturnstile_check($clean);
-        return is_array($result) && !empty($result['success']);
-    }
-
-    /**
-     * Transient-backed per-hour rate limiting keyed by HMAC of IP and email.
-     *
-     * @param string $email Requester email.
-     * @return bool
-     */
-    private static function within_rate_limit($email) {
-        $ip   = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
-        $keys = array('seoprocookieconsent_dsar_rl_e_' . substr(hash_hmac('sha256', strtolower($email), wp_salt('auth')), 0, 20));
-        if ('' !== $ip) {
-            $keys[] = 'seoprocookieconsent_dsar_rl_i_' . substr(hash_hmac('sha256', $ip, wp_salt('auth')), 0, 20);
-        }
-        foreach ($keys as $key) {
-            if ((int) get_transient($key) >= self::RATE_LIMIT) {
-                return false;
-            }
-        }
-        foreach ($keys as $key) {
-            set_transient($key, (int) get_transient($key) + 1, HOUR_IN_SECONDS);
-        }
-        return true;
     }
 }

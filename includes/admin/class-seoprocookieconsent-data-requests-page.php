@@ -1,7 +1,7 @@
 <?php
 /**
  * Admin controller for Tools → Personal Data Requests: menu, assets, POST
- * workflow handlers, redirect notices and requester follow-up emails.
+ * workflow handlers and redirect notices.
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  * SPDX-FileCopyrightText: 2026 Marcus Quinn
@@ -39,7 +39,7 @@ final class SEOProCookieConsent_Data_Requests_Page {
         if (is_network_admin()) {
             return;
         }
-        $counts     = SEOProCookieConsent_Data_Request_Store::counts();
+        $counts     = SEOProCookieConsent_Data_Request_Lifecycle::counts();
         $active     = (int) $counts['open'] + (int) $counts['awaiting_id'] + (int) $counts['in_progress'];
         $menu_title = __('Personal Data Requests', 'seoprocookieconsent');
         if ($active > 0) {
@@ -137,7 +137,7 @@ final class SEOProCookieConsent_Data_Requests_Page {
         if ($req_id > 0) {
             SEOProCookieConsent_Data_Requests_View::render_detail($req_id);
         } else {
-            SEOProCookieConsent_Data_Requests_View::render_list($status, $paged);
+            SEOProCookieConsent_Data_Requests_List_View::render_list($status, $paged);
         }
         echo '</div>';
     }
@@ -174,7 +174,7 @@ final class SEOProCookieConsent_Data_Requests_Page {
     private static function op_request_id($id, array $row, $who) {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
         $custom = isset($_POST['id_message']) ? sanitize_textarea_field(wp_unslash($_POST['id_message'])) : '';
-        $sent   = self::send_identity_request_email($row, $custom);
+        $sent   = SEOProCookieConsent_Data_Request_Mail::send_identity_request_email($row, $custom);
         SEOProCookieConsent_Data_Request_Store::update(
             $id,
             array(
@@ -237,22 +237,37 @@ final class SEOProCookieConsent_Data_Requests_Page {
      * @param string              $who Acting admin login.
      */
     private static function op_update($id, array $row, $who) {
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        $status      = isset($_POST['status']) ? sanitize_key(wp_unslash($_POST['status'])) : (string) $row['status'];
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        $id_status   = isset($_POST['identity_status']) ? sanitize_key(wp_unslash($_POST['identity_status'])) : (string) $row['identity_status'];
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        $reason      = isset($_POST['outcome_reason']) ? sanitize_key(wp_unslash($_POST['outcome_reason'])) : '';
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        $extend_days = isset($_POST['extend_days']) ? absint($_POST['extend_days']) : 0;
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        $note        = isset($_POST['admin_note']) ? sanitize_textarea_field(wp_unslash($_POST['admin_note'])) : '';
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        $send_reply  = !empty($_POST['send_reply']);
+        $input   = self::read_update_input($row);
+        $updated = SEOProCookieConsent_Data_Request_Store::update($id, $input['changes'], $who);
+        if (is_wp_error($updated)) {
+            self::redirect(array('request' => $id, self::NOTICE_ARG => 'update_failed'));
+            return;
+        }
+        $notice = 'updated';
+        if ($input['send_reply'] && '' !== trim($input['note']) && !SEOProCookieConsent_Data_Request_Mail::send_outcome_email($updated, $input['note'])) {
+            $notice = 'mail_failed';
+        }
+        self::redirect(array('request' => $id, self::NOTICE_ARG => $notice));
+    }
 
-        $updated = SEOProCookieConsent_Data_Request_Store::update(
-            $id,
-            array(
+    /**
+     * Read and sanitize workflow update POST fields.
+     *
+     * @param array<string,mixed> $row Current row.
+     * @return array{changes:array<string,mixed>,note:string,send_reply:bool}
+     */
+    private static function read_update_input(array $row) {
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in handle_post().
+        $status      = isset($_POST['status']) ? sanitize_key(wp_unslash($_POST['status'])) : (string) $row['status'];
+        $id_status   = isset($_POST['identity_status']) ? sanitize_key(wp_unslash($_POST['identity_status'])) : (string) $row['identity_status'];
+        $reason      = isset($_POST['outcome_reason']) ? sanitize_key(wp_unslash($_POST['outcome_reason'])) : '';
+        $extend_days = isset($_POST['extend_days']) ? absint($_POST['extend_days']) : 0;
+        $note        = isset($_POST['admin_note']) ? sanitize_textarea_field(wp_unslash($_POST['admin_note'])) : '';
+        $send_reply  = !empty($_POST['send_reply']);
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+
+        return array(
+            'changes'    => array(
                 'status'          => $status,
                 'identity_status' => $id_status,
                 'outcome_reason'  => $reason,
@@ -260,77 +275,9 @@ final class SEOProCookieConsent_Data_Requests_Page {
                 'note'            => $note,
                 'event'           => $extend_days > 0 ? 'extended' : ('status_' . $status),
             ),
-            $who
+            'note'       => $note,
+            'send_reply' => $send_reply,
         );
-        if (is_wp_error($updated)) {
-            self::redirect(array('request' => $id, self::NOTICE_ARG => 'update_failed'));
-            return;
-        }
-        $notice = 'updated';
-        if ($send_reply && '' !== trim($note) && !self::send_outcome_email($updated, $note)) {
-            $notice = 'mail_failed';
-        }
-        self::redirect(array('request' => $id, self::NOTICE_ARG => $notice));
-    }
-
-    /**
-     * Send an email asking for proportionate proof of identity (and signed
-     * third-party written authority when applicable).
-     *
-     * @param array<string,mixed> $row    Request row.
-     * @param string              $custom Optional admin note.
-     * @return bool
-     */
-    private static function send_identity_request_email(array $row, $custom) {
-        $site    = wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES);
-        /* translators: 1: site name, 2: request reference. */
-        $subject = sprintf(__('[%1$s] Identity verification needed for request %2$s', 'seoprocookieconsent'), $site, (string) $row['reference']);
-        $lines   = array(
-            /* translators: %s: requester name. */
-            sprintf(__('Hello %s,', 'seoprocookieconsent'), (string) $row['requester_name']),
-            '',
-            /* translators: 1: request reference, 2: site name. */
-            sprintf(__('To protect personal data before processing your request (%1$s) on %2$s, we need to confirm your identity.', 'seoprocookieconsent'), (string) $row['reference'], $site),
-        );
-        if ('other' === $row['on_behalf_of']) {
-            $lines[] = __('Because you are acting on behalf of someone else, please also provide signed written authorisation from the data subject confirming you are authorised to make this request (this also applies to spouses and relatives).', 'seoprocookieconsent');
-        }
-        if ('' !== trim($custom)) {
-            $lines[] = '';
-            $lines[] = $custom;
-        }
-        $lines[] = '';
-        $lines[] = __('Please reply to this email with proportionate confirmation of your identity. Do not send passwords or payment card details.', 'seoprocookieconsent');
-        $lines[] = __('Our four-week response period is paused while we wait for confirmation and will resume as soon as we receive it.', 'seoprocookieconsent');
-
-        $headers = array('Reply-To: ' . SEOProCookieConsent_Data_Request_UI::notification_email());
-        return (bool) wp_mail((string) $row['requester_email'], $subject, implode("\n", $lines), $headers);
-    }
-
-    /**
-     * Send an admin response / outcome note to the requester.
-     *
-     * @param array<string,mixed> $row  Updated row.
-     * @param string              $note Response message.
-     * @return bool
-     */
-    private static function send_outcome_email(array $row, $note) {
-        $site      = wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES);
-        $st_labels = SEOProCookieConsent_Data_Requests_View::status_labels();
-        $st_label  = $st_labels[(string) $row['status']] ?? (string) $row['status'];
-        /* translators: 1: site name, 2: request reference. */
-        $subject = sprintf(__('[%1$s] Progress on personal data request %2$s', 'seoprocookieconsent'), $site, (string) $row['reference']);
-        $lines   = array(
-            /* translators: %s: requester name. */
-            sprintf(__('Hello %s,', 'seoprocookieconsent'), (string) $row['requester_name']),
-            '',
-            /* translators: 1: request reference, 2: status label. */
-            sprintf(__('Current status of your personal data request (%1$s): %2$s.', 'seoprocookieconsent'), (string) $row['reference'], $st_label),
-            '',
-            $note,
-        );
-        $headers = array('Reply-To: ' . SEOProCookieConsent_Data_Request_UI::notification_email());
-        return (bool) wp_mail((string) $row['requester_email'], $subject, implode("\n", $lines), $headers);
     }
 
     /**

@@ -82,6 +82,23 @@ final class SEOProCookieConsent_Terms extends SEOProCookieConsent_Document {
         if (!is_array($source)) {
             return $options;
         }
+        foreach (self::complianz_tc_map($source) as $old => $new) {
+            if (!isset($source[$old]) || !is_string($source[$old]) || '' === trim($source[$old])) {
+                continue;
+            }
+            $value   = 'terms_country' === $new ? SEOProCookieConsent_Countries::name($source[$old]) : $source[$old];
+            $options = self::import_setting($options, $new, $value);
+        }
+        return $options;
+    }
+
+    /**
+     * Field map for Complianz Terms & Conditions identity/contact answers.
+     *
+     * @param array $source Stored Complianz T&C option array.
+     * @return array<string,string>
+     */
+    private static function complianz_tc_map(array $source) {
         $map     = array(
             'organisation_name' => 'terms_business',
             'country_company'   => 'terms_country',
@@ -92,14 +109,7 @@ final class SEOProCookieConsent_Terms extends SEOProCookieConsent_Document {
         } elseif ('webpage' === $contact) {
             $map['page_company'] = 'terms_contact';
         }
-        foreach ($map as $old => $new) {
-            if (!isset($source[$old]) || !is_string($source[$old]) || '' === trim($source[$old])) {
-                continue;
-            }
-            $value   = 'terms_country' === $new ? SEOProCookieConsent_Countries::name($source[$old]) : $source[$old];
-            $options = self::import_setting($options, $new, $value);
-        }
-        return $options;
+        return $map;
     }
 
     /**

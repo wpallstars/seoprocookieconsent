@@ -1,7 +1,7 @@
 <?php
 /**
- * Storage, verification, SLA clock tracking and tiered retention cleanup for
- * Personal Data Requests (DSAR).
+ * Core table storage, token verification and row persistence for Personal Data
+ * Requests (DSAR).
  *
  * SPDX-License-Identifier: GPL-3.0-or-later
  * SPDX-FileCopyrightText: 2026 Marcus Quinn
@@ -40,18 +40,6 @@ final class SEOProCookieConsent_Data_Request_Store {
     public static function table() {
         global $wpdb;
         return $wpdb->prefix . 'seoprocookieconsent_data_requests';
-    }
-
-    /**
-     * Whether a specific database table exists on this site.
-     *
-     * @param string $table Full table name.
-     * @return bool
-     */
-    public static function table_exists($table) {
-        global $wpdb;
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- exact table-existence check.
-        return $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($table))) === $table;
     }
 
     /**
@@ -110,7 +98,7 @@ final class SEOProCookieConsent_Data_Request_Store {
                 KEY requester_email (requester_email(100)),
                 KEY completed_scrub (completed_at,scrubbed_at)
             ) {$collate};");
-            if (self::table_exists($table)) {
+            if (SEOProCookieConsent_Data_Request_Matcher::table_exists($table)) {
                 update_option(self::SCHEMA, self::SCHEMA_VERSION, false);
             }
         }
@@ -189,13 +177,12 @@ final class SEOProCookieConsent_Data_Request_Store {
         if (!self::ready() || !preg_match('/^[a-f0-9]{64}$/D', $token)) {
             return null;
         }
-        $hash = hash('sha256', $token);
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- indexed hash lookup on private table.
         $row = $wpdb->get_row(
             $wpdb->prepare(
                 'SELECT * FROM %i WHERE verify_token_hash = %s AND status = %s AND verify_expires_at >= %d LIMIT 1',
                 self::table(),
-                $hash,
+                hash('sha256', $token),
                 'unverified',
                 time()
             ),
@@ -218,7 +205,6 @@ final class SEOProCookieConsent_Data_Request_Store {
         }
 
         $now   = time();
-        $due   = $now + self::SLA_DAYS * DAY_IN_SECONDS;
         $audit = self::append_audit($row['audit_log'], 'requester', 'email_verified', 'Requester confirmed email address ownership via one-time link.');
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- atomic primary-key verification transition.
         $updated = $wpdb->update(
@@ -229,7 +215,7 @@ final class SEOProCookieConsent_Data_Request_Store {
                 'verified_at'       => $now,
                 'verify_token_hash' => '',
                 'verify_expires_at' => 0,
-                'due_at'            => $due,
+                'due_at'            => $now + self::SLA_DAYS * DAY_IN_SECONDS,
                 'identity_status'   => 'email_verified',
                 'audit_log'         => (string) wp_json_encode($audit),
             ),
@@ -257,69 +243,6 @@ final class SEOProCookieConsent_Data_Request_Store {
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- primary-key lookup on private table.
         $row = $wpdb->get_row($wpdb->prepare('SELECT * FROM %i WHERE id = %d LIMIT 1', self::table(), (int) $id), ARRAY_A);
         return is_array($row) ? self::hydrate($row) : null;
-    }
-
-    /**
-     * Return per-status request counts.
-     *
-     * @return array<string,int>
-     */
-    public static function counts() {
-        global $wpdb;
-        $counts = array('all' => 0);
-        foreach (self::STATUSES as $st) {
-            $counts[$st] = 0;
-        }
-        if (!self::ready()) {
-            return $counts;
-        }
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- indexed status count on private table.
-        $rows = $wpdb->get_results($wpdb->prepare('SELECT status, COUNT(*) AS cnt FROM %i GROUP BY status', self::table()), ARRAY_A);
-        foreach (is_array($rows) ? $rows : array() as $row) {
-            $st = (string) ($row['status'] ?? '');
-            $c  = (int) ($row['cnt'] ?? 0);
-            if (isset($counts[$st])) {
-                $counts[$st]    = $c;
-                $counts['all'] += $c;
-            }
-        }
-        return $counts;
-    }
-
-    /**
-     * Paged request listing for Tools → Personal Data Requests and WP-CLI.
-     *
-     * @param string $status   Status filter or "all".
-     * @param int    $page     1-based page number.
-     * @param int    $per_page Rows per page (max 100).
-     * @return array{rows:array<int,array<string,mixed>>,total:int}
-     */
-    public static function list_page($status = 'all', $page = 1, $per_page = 25) {
-        global $wpdb;
-        if (!self::ready()) {
-            return array('rows' => array(), 'total' => 0);
-        }
-        $per_page = max(1, min(100, (int) $per_page));
-        $offset   = max(0, ((int) $page - 1) * $per_page);
-        $table    = self::table();
-
-        if ('all' !== $status && in_array($status, self::STATUSES, true)) {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- indexed count on private table.
-            $total = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE status = %s', $table, $status));
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- indexed paged listing on private table.
-            $raw = $wpdb->get_results($wpdb->prepare('SELECT * FROM %i WHERE status = %s ORDER BY created_at DESC LIMIT %d OFFSET %d', $table, $status, $per_page, $offset), ARRAY_A);
-        } else {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- count on private table.
-            $total = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i', $table));
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- indexed paged listing on private table.
-            $raw = $wpdb->get_results($wpdb->prepare('SELECT * FROM %i ORDER BY created_at DESC LIMIT %d OFFSET %d', $table, $per_page, $offset), ARRAY_A);
-        }
-
-        $rows = array();
-        foreach (is_array($raw) ? $raw : array() as $row) {
-            $rows[] = self::hydrate($row);
-        }
-        return array('rows' => $rows, 'total' => $total);
     }
 
     /**
@@ -357,34 +280,6 @@ final class SEOProCookieConsent_Data_Request_Store {
     }
 
     /**
-     * Bounded retention cleanup for expired unverified rows, aged PII, and old logs.
-     *
-     * @return array{expired:int,scrubbed:int,deleted_logs:int}
-     */
-    public static function cleanup() {
-        $result = array('expired' => 0, 'scrubbed' => 0, 'deleted_logs' => 0);
-        if (!self::ready()) {
-            return $result;
-        }
-        $now        = time();
-        $days       = max(30, min(3650, (int) SEOProCookieConsent_Settings::get('data_request_days')));
-        $log_days   = max(0, min(3650, (int) SEOProCookieConsent_Settings::get('data_request_log_days')));
-        $pii_cutoff = $now - $days * DAY_IN_SECONDS;
-
-        $result['expired'] = self::delete_expired_unverified($now);
-        if (0 === $log_days) {
-            $result['deleted_logs'] = self::delete_completed_before($pii_cutoff);
-        } else {
-            $result['scrubbed']     = self::scrub_aged_requests($pii_cutoff, $now);
-            $result['deleted_logs'] = self::delete_scrubbed_before($now - max($days, $log_days) * DAY_IN_SECONDS);
-        }
-        if (max($result['expired'], $result['scrubbed'], $result['deleted_logs']) >= 500) {
-            wp_schedule_single_event($now + 300, self::CRON);
-        }
-        return $result;
-    }
-
-    /**
      * Decode JSON columns on a raw DB row.
      *
      * @param array<string,mixed> $row Raw database row.
@@ -412,10 +307,10 @@ final class SEOProCookieConsent_Data_Request_Store {
      */
     private static function build_update_payload(array $row, array $changes, $actor) {
         $now        = time();
-        $new_status = isset($changes['status']) && in_array($changes['status'], self::STATUSES, true) ? (string) $changes['status'] : (string) $row['status'];
-        $id_status  = isset($changes['identity_status']) && in_array($changes['identity_status'], self::IDENTITY_STATES, true) ? (string) $changes['identity_status'] : (string) $row['identity_status'];
-        $clock      = self::advance_clock($row, $new_status, $id_status, (int) ($changes['extend_days'] ?? 0), $now);
-        $completed  = in_array($new_status, array('completed', 'declined'), true) ? ((int) $row['completed_at'] ?: $now) : 0;
+        $new_status = self::pick_allowed($changes, 'status', self::STATUSES, (string) $row['status']);
+        $id_status  = self::pick_allowed($changes, 'identity_status', self::IDENTITY_STATES, (string) $row['identity_status']);
+        $clock      = SEOProCookieConsent_Data_Request_Lifecycle::advance_clock($row, $new_status, $id_status, (int) ($changes['extend_days'] ?? 0), $now);
+        $completed  = self::resolved_completed_at($new_status, (int) $row['completed_at'], $now);
         $event      = !empty($changes['event']) ? sanitize_key((string) $changes['event']) : ('status_' . $new_status);
         $audit      = self::append_audit($row['audit_log'], $actor, $event, (string) ($changes['note'] ?? ''));
 
@@ -435,120 +330,34 @@ final class SEOProCookieConsent_Data_Request_Store {
     }
 
     /**
-     * Apply SLA clock pause, resume and extension rules for a status transition.
+     * Pick an allowlisted string field from changes, falling back to current value.
      *
-     * @param array<string,mixed> $row         Current row.
-     * @param string              $new_status  Target status.
-     * @param string              $id_status   Target identity state.
-     * @param int                 $extend_days Optional statutory extension days.
-     * @param int                 $now         Current Unix timestamp.
-     * @return array{due_at:int,paused_at:int,paused_seconds:int,identity_status:string}
+     * @param array<string,mixed> $changes  Incoming changes.
+     * @param string              $key      Field key.
+     * @param string[]            $allowed  Allowed values.
+     * @param string              $fallback Default value.
+     * @return string
      */
-    private static function advance_clock(array $row, $new_status, $id_status, $extend_days, $now) {
-        $due_at     = (int) $row['due_at'];
-        $paused_at  = (int) $row['paused_at'];
-        $paused_sec = (int) $row['paused_seconds'];
-
-        if ('awaiting_id' === $new_status && 0 === $paused_at) {
-            $paused_at = $now;
-            if ('unverified' === $id_status || 'email_verified' === $id_status) {
-                $id_status = 'proof_requested';
-            }
-        } elseif ('awaiting_id' !== $new_status && $paused_at > 0) {
-            $delta       = max(0, $now - $paused_at);
-            $paused_sec += $delta;
-            $due_at      = $due_at > 0 ? $due_at + $delta : 0;
-            $paused_at   = 0;
+    private static function pick_allowed(array $changes, $key, array $allowed, $fallback) {
+        if (isset($changes[$key]) && in_array($changes[$key], $allowed, true)) {
+            return (string) $changes[$key];
         }
-        if ('unverified' !== $new_status && 0 === $due_at) {
-            $due_at = $now + self::SLA_DAYS * DAY_IN_SECONDS;
-        }
-        if ($extend_days > 0) {
-            $due_at = ($due_at > 0 ? $due_at : $now) + min(60, $extend_days) * DAY_IN_SECONDS;
-        }
-        return array(
-            'due_at'          => $due_at,
-            'paused_at'       => $paused_at,
-            'paused_seconds'  => $paused_sec,
-            'identity_status' => $id_status,
-        );
+        return $fallback;
     }
 
     /**
-     * Delete expired unverified requests (> 7 days).
+     * Compute completed_at timestamp for terminal vs active statuses.
      *
-     * @param int $now Current Unix timestamp.
+     * @param string $status  New status.
+     * @param int    $current Existing completed_at value.
+     * @param int    $now     Current Unix timestamp.
      * @return int
      */
-    private static function delete_expired_unverified($now) {
-        global $wpdb;
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded indexed cleanup on private table.
-        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE status = %s AND verify_expires_at > 0 AND verify_expires_at < %d ORDER BY created_at LIMIT 500', self::table(), 'unverified', $now)));
-    }
-
-    /**
-     * Delete completed/declined rows directly when compliance log retention is 0.
-     *
-     * @param int $cutoff Unix timestamp cutoff.
-     * @return int
-     */
-    private static function delete_completed_before($cutoff) {
-        global $wpdb;
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded indexed cleanup on private table.
-        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE completed_at > 0 AND completed_at < %d ORDER BY completed_at LIMIT 500', self::table(), $cutoff)));
-    }
-
-    /**
-     * Scrub personal details from completed/declined rows past detail retention.
-     *
-     * @param int $cutoff Unix timestamp cutoff.
-     * @param int $now    Current Unix timestamp.
-     * @return int
-     */
-    private static function scrub_aged_requests($cutoff, $now) {
-        global $wpdb;
-        $table = self::table();
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded indexed batch read for PII scrubbing.
-        $rows     = $wpdb->get_results($wpdb->prepare('SELECT id, audit_log FROM %i WHERE completed_at > 0 AND completed_at < %d AND scrubbed_at = 0 ORDER BY completed_at LIMIT 500', $table, $cutoff), ARRAY_A);
-        $scrubbed = 0;
-        foreach (is_array($rows) ? $rows : array() as $item) {
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- primary-key scrub of personal details on private table.
-            $ok = $wpdb->update(
-                $table,
-                array(
-                    'updated_at'        => $now,
-                    'scrubbed_at'       => $now,
-                    'verify_token_hash' => '',
-                    'requester_name'    => '',
-                    'requester_email'   => '',
-                    'requester_phone'   => '',
-                    'subject_name'      => '',
-                    'subject_email'     => '',
-                    'consent_id'        => '',
-                    'notes'             => '',
-                    'audit_log'         => (string) wp_json_encode(self::anonymise_audit((string) ($item['audit_log'] ?? ''), $now)),
-                ),
-                array('id' => (int) $item['id']),
-                array('%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s'),
-                array('%d')
-            );
-            if (false !== $ok) {
-                ++$scrubbed;
-            }
+    private static function resolved_completed_at($status, $current, $now) {
+        if (!in_array($status, array('completed', 'declined'), true)) {
+            return 0;
         }
-        return $scrubbed;
-    }
-
-    /**
-     * Delete anonymised compliance logs past total log retention.
-     *
-     * @param int $cutoff Unix timestamp cutoff.
-     * @return int
-     */
-    private static function delete_scrubbed_before($cutoff) {
-        global $wpdb;
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded indexed cleanup of expired anonymised logs.
-        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE scrubbed_at > 0 AND completed_at > 0 AND completed_at < %d ORDER BY completed_at LIMIT 500', self::table(), $cutoff)));
+        return $current > 0 ? $current : $now;
     }
 
     /**
@@ -568,28 +377,6 @@ final class SEOProCookieConsent_Data_Request_Store {
             'note'  => sanitize_textarea_field($note),
         );
         return $log;
-    }
-
-    /**
-     * Strip personal details from audit entries when scrubbing a completed request.
-     *
-     * @param string $json Raw audit_log JSON.
-     * @param int    $now  Scrub timestamp.
-     * @return array<int,array<string,mixed>>
-     */
-    private static function anonymise_audit($json, $now) {
-        $entries = json_decode($json, true);
-        $clean   = array();
-        foreach (is_array($entries) ? $entries : array() as $entry) {
-            if (is_array($entry)) {
-                $clean[] = array(
-                    'time'  => (int) ($entry['time'] ?? 0),
-                    'event' => sanitize_key((string) ($entry['event'] ?? '')),
-                );
-            }
-        }
-        $clean[] = array('time' => $now, 'event' => 'pii_scrubbed');
-        return $clean;
     }
 
     /**
