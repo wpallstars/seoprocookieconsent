@@ -10,7 +10,7 @@
 [![CodeFactor](https://www.codefactor.io/repository/github/wpallstars/seoprocookieconsent/badge)](https://www.codefactor.io/repository/github/wpallstars/seoprocookieconsent)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/wpallstars/seoprocookieconsent/badge)](https://scorecard.dev/viewer/?uri=github.com/wpallstars/seoprocookieconsent)
 [![License: GPL v3 or later](https://img.shields.io/badge/License-GPL%20v3%20or%20later-blue.svg)](LICENSE)
-[![Latest release](https://img.shields.io/badge/release-v1.0.25-blue.svg)](https://github.com/wpallstars/seoprocookieconsent/releases)
+[![Latest release](https://img.shields.io/badge/release-v1.1.0-blue.svg)](https://github.com/wpallstars/seoprocookieconsent/releases)
 
 [![Requires WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759B.svg?logo=wordpress)](readme.txt)
 [![Tested up to](https://img.shields.io/badge/tested%20up%20to-7.2-21759B.svg?logo=wordpress)](readme.txt)
@@ -42,7 +42,7 @@ Built and maintained with [aidevops](https://aidevops.sh), made from [WP Plugin 
 
 If this saves you time, headaches and costs, feel free to [buy me a coffee](https://buymeacoffee.com/marcusquinn), or whatever you like, to invest in making more things open-source.
 
-Version: 1.0.25
+Version: 1.1.0
 
 <!-- github-only:start -->
 ## Screenshots
@@ -437,7 +437,7 @@ Deleting the plugin removes its settings (on multisite, every site's and the net
 
 ## Changelog
 
-### Unreleased
+### 1.1.0
 
 - New: **Personal data requests (DSAR)** feature on the Policies tab (`seoprocookieconsent/data-request` block and `[spcc_data_request]` shortcode, off by default; #275). Provides a page-cache-safe, data-minimised personal data rights request form (access, erasure, rectification, portability, restriction/objection, withdraw consent) with optional client-side Consent ID prefill, HMAC rate limiting, Simple Cloudflare Turnstile support, signed one-time email verification (POST-confirmed against email scanners), a **Tools → Personal Data Requests** admin queue with 4-week SLA tracking, identity-proof request emails that pause the statutory clock, read-only site-records match checks, third-party authority and fabricated-takedown safeguards, structured decline reasons, audit trail, CSV export, explicit admin-confirmed WordPress Core Export/Erase integration, automatic retention scrubbing (default 365 days detail, 1,095 days anonymised log), `seoprocookieconsent_data_request_submitted` / `seoprocookieconsent_data_request_verified` hooks, WP-CLI (`wp seoprocookieconsent requests`), and Complianz `[cmplz-data-request]` / `[cmplz-dnsmpd]` migration.
 - Improved: **Privacy policy** and **Terms and conditions** expand two-letter ISO country codes (such as `JE` → `Jersey`, `GB` → `United Kingdom`) on Complianz import, settings upgrade (DB version 4) and render; safely link email and web addresses in contact and registration fields; add optional registration verification URL, registration certificate link, complaints page link and a **Section on privacy-first technology choices** (off by default); clarify signed written permission for representatives including spouses and relatives; and dynamically link to the Personal data request form and its configured retention period when enabled (#275).
