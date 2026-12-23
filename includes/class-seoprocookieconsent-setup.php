@@ -108,7 +108,8 @@ final class SEOProCookieConsent_Setup {
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-turnstile.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-intake.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-matcher.php';
-        require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-integrations.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-crm.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-support.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-mail.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-ui.php';
         SEOProCookieConsent_Records::boot();

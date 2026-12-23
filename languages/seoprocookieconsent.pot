@@ -46,7 +46,7 @@ msgstr ""
 #: admin/includes/class-admin-page.php:238
 #: admin/includes/class-network-manager.php:102
 #: includes/class-seoprocookieconsent-records.php:156
-#: includes/class-seoprocookieconsent-setup.php:195
+#: includes/class-seoprocookieconsent-setup.php:196
 #: includes/views/consent-banner.php:43
 #: includes/views/consent-banner.php:48
 msgid "Settings"
@@ -466,23 +466,162 @@ msgstr ""
 msgid "You cannot manage personal data requests."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:85
+#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:83
 msgid "Sent additional proof of identity request email; 4-week clock paused."
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:86
+#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:84
 msgid "Marked awaiting proof of identity (email failed to send); 4-week clock paused."
 msgstr ""
 
 #. translators: %s: identity verification method note.
-#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:111
+#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:109
 #, php-format
 msgid "Identity and authority verified (%s); statutory clock resumed."
 msgstr ""
 
 #. translators: %s: identity verification method note.
-#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:112
+#: includes/admin/class-seoprocookieconsent-data-requests-actions.php:110
 msgid "Identity and authority verified; statutory clock resumed."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:33
+msgid "WordPress Core Export & Erase"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:35
+msgid "Locked until identity is verified:"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:35
+msgid "Complete the Identity verification workflow card below (and confirm signed written authority for third-party requests) before creating a WordPress Export or Erase request."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:43
+msgid "Creates a confirmed WordPress privacy request for the target email. You still run the actual export or erasure on WordPress's Tools screen."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:50
+msgid "I verified the requester's identity and confirmed they are authorised to receive this personal data export."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:53
+msgid "Create WP Export Request"
+msgstr ""
+
+#. translators: %d: request ID.
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:55
+#, php-format
+msgid "Open Export (#%d)"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:64
+msgid "I verified the requester's identity and authority and confirmed this is not a fabricated or third-party takedown."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:67
+msgid "Create WP Erase Request"
+msgstr ""
+
+#. translators: %d: request ID.
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:69
+#, php-format
+msgid "Open Erasure (#%d)"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:89
+msgid "Identity verification workflow"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:90
+msgid "Email confirmation only proves control of an inbox. Complete this checklist before releasing, changing or deleting personal data in WordPress, FluentCRM or Fluent Support."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:92
+msgid "Email ownership confirmed via one-time link (never rely on email alone for high-risk disclosure or erasure)."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:93
+msgid "Independently corroborate identity (account/order details or proportionate ID check)."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:94
+msgid "If acting for someone else (including spouse or relative): obtain signed written authorisation and verify both parties."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:95
+msgid "Check for fabricated or competitor takedown attempts, then check matched records across WordPress, FluentCRM, Fluent Support and Fluent Forms."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:102
+msgid "Optional extra instruction in the identity-request email"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:103
+msgid "For example: reply with an invoice number or signed written authorisation from the data subject."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:104
+msgid "Email proof-of-identity request & pause clock"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:114
+msgid "How identity was verified (recorded in audit trail)"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:115
+msgid "e.g. Photo ID checked via Fluent Support ticket #123"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:117
+msgid "I verified the requester's identity and confirmed they are entitled to make this request."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:119
+msgid "I verified signed written authorisation from the data subject for this third-party request."
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:121
+msgid "Mark identity verified & unlock Export/Erase"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:138
+msgid "Update status, outcome or extension"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:145
+#: includes/admin/class-seoprocookieconsent-data-requests-list-view.php:224
+#: includes/wpallstars-reports/class-wpallstars-reports.php:856
+msgid "Status"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:153
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:103
+msgid "Identity check"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:161
+msgid "Refusal / closure reason (optional)"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:169
+msgid "Extend deadline for complex request (days, 0–60)"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:173
+msgid "Audit note / message to requester"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:176
+msgid "Email this note to the requester"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:177
+msgid "Save update"
+msgstr ""
+
+#: includes/admin/class-seoprocookieconsent-data-requests-cards.php:190
+msgid "I received and verified signed written authorisation from the data subject."
 msgstr ""
 
 #: includes/admin/class-seoprocookieconsent-data-requests-list-view.php:28
@@ -668,12 +807,6 @@ msgstr ""
 msgid "Requests"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-list-view.php:224
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:440
-#: includes/wpallstars-reports/class-wpallstars-reports.php:856
-msgid "Status"
-msgstr ""
-
 #: includes/admin/class-seoprocookieconsent-data-requests-list-view.php:225
 msgid "Identity"
 msgstr ""
@@ -823,11 +956,6 @@ msgstr ""
 msgid "Myself"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:103
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:448
-msgid "Identity check"
-msgstr ""
-
 #: includes/admin/class-seoprocookieconsent-data-requests-view.php:106
 msgid "Requested actions"
 msgstr ""
@@ -924,152 +1052,23 @@ msgstr ""
 msgid "WordPress Core privacy requests for this email"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:324
-msgid "WordPress Core Export & Erase"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:326
-msgid "Locked until identity is verified:"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:326
-msgid "Complete the Identity verification workflow card below (and confirm signed written authority for third-party requests) before creating a WordPress Export or Erase request."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:334
-msgid "Creates a confirmed WordPress privacy request for the target email. You still run the actual export or erasure on WordPress's Tools screen."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:341
-msgid "I verified the requester's identity and confirmed they are authorised to receive this personal data export."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:343
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:359
-msgid "I received and verified signed written authorisation from the data subject."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:346
-msgid "Create WP Export Request"
-msgstr ""
-
-#. translators: %d: request ID.
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:348
-#, php-format
-msgid "Open Export (#%d)"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:357
-msgid "I verified the requester's identity and authority and confirmed this is not a fabricated or third-party takedown."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:362
-msgid "Create WP Erase Request"
-msgstr ""
-
-#. translators: %d: request ID.
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:364
-#, php-format
-msgid "Open Erasure (#%d)"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:384
-msgid "Identity verification workflow"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:385
-msgid "Email confirmation only proves control of an inbox. Complete this checklist before releasing, changing or deleting personal data in WordPress, FluentCRM or Fluent Support."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:387
-msgid "Email ownership confirmed via one-time link (never rely on email alone for high-risk disclosure or erasure)."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:388
-msgid "Independently corroborate identity (account/order details or proportionate ID check)."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:389
-msgid "If acting for someone else (including spouse or relative): obtain signed written authorisation and verify both parties."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:390
-msgid "Check for fabricated or competitor takedown attempts, then check matched records across WordPress, FluentCRM, Fluent Support and Fluent Forms."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:397
-msgid "Optional extra instruction in the identity-request email"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:398
-msgid "For example: reply with an invoice number or signed written authorisation from the data subject."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:399
-msgid "Email proof-of-identity request & pause clock"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:409
-msgid "How identity was verified (recorded in audit trail)"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:410
-msgid "e.g. Photo ID checked via Fluent Support ticket #123"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:412
-msgid "I verified the requester's identity and confirmed they are entitled to make this request."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:414
-msgid "I verified signed written authorisation from the data subject for this third-party request."
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:416
-msgid "Mark identity verified & unlock Export/Erase"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:433
-msgid "Update status, outcome or extension"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:456
-msgid "Refusal / closure reason (optional)"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:464
-msgid "Extend deadline for complex request (days, 0–60)"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:468
-msgid "Audit note / message to requester"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:471
-msgid "Email this note to the requester"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:472
-msgid "Save update"
-msgstr ""
-
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:486
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:320
 msgid "Audit trail"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:490
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:324
 msgid "Time (UTC)"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:491
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:325
 msgid "Actor"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:492
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:326
 msgid "Event"
 msgstr ""
 
-#: includes/admin/class-seoprocookieconsent-data-requests-view.php:493
+#: includes/admin/class-seoprocookieconsent-data-requests-view.php:327
 msgid "Note"
 msgstr ""
 
@@ -1313,6 +1312,50 @@ msgstr ""
 msgid "Cookie settings"
 msgstr ""
 
+#: includes/class-seoprocookieconsent-data-request-crm.php:69
+msgid "DSAR — Verify Identity Before Disclosure"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-crm.php:70
+msgid "Compliance hold: do not disclose, alter or delete personal data until identity and authority are verified."
+msgstr ""
+
+#. translators: %s: request reference.
+#: includes/class-seoprocookieconsent-data-request-crm.php:78
+#, php-format
+msgid "DSAR Hold: %s"
+msgstr ""
+
+#. translators: 1: request reference, 2: admin URL.
+#: includes/class-seoprocookieconsent-data-request-crm.php:81
+#, php-format
+msgid "Personal data request %1$s confirmed email ownership only. Identity is NOT yet verified. Do not disclose, alter or delete this contact's personal data until identity (and signed written authority for third-party requests) is verified under Tools → Personal Data Requests: %2$s"
+msgstr ""
+
+#. translators: %s: request reference.
+#: includes/class-seoprocookieconsent-data-request-crm.php:109
+#, php-format
+msgid "DSAR Verified: %s"
+msgstr ""
+
+#. translators: %s: request reference.
+#: includes/class-seoprocookieconsent-data-request-crm.php:110
+#, php-format
+msgid "Identity and authority verified for personal data request %s."
+msgstr ""
+
+#. translators: %s: request reference.
+#: includes/class-seoprocookieconsent-data-request-crm.php:169
+#, php-format
+msgid "DSAR Closed: %s"
+msgstr ""
+
+#. translators: 1: request reference, 2: status.
+#: includes/class-seoprocookieconsent-data-request-crm.php:170
+#, php-format
+msgid "Personal data request %1$s closed with status \"%2$s\". Compliance hold tag removed."
+msgstr ""
+
 #: includes/class-seoprocookieconsent-data-request-export.php:23
 msgid "You cannot export personal data requests."
 msgstr ""
@@ -1353,124 +1396,6 @@ msgstr ""
 #: includes/class-seoprocookieconsent-data-request-intake.php:94
 #: includes/class-seoprocookieconsent-data-request-ui.php:154
 msgid "Please specify your relationship when selecting \"Other\"."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:87
-msgid "DSAR — Verify Identity Before Disclosure"
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:88
-msgid "Compliance hold: do not disclose, alter or delete personal data until identity and authority are verified."
-msgstr ""
-
-#. translators: %s: request reference.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:98
-#, php-format
-msgid "DSAR Hold: %s"
-msgstr ""
-
-#. translators: 1: request reference, 2: admin URL.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:103
-#, php-format
-msgid "Personal data request %1$s confirmed email ownership only. Identity is NOT yet verified. Do not disclose, alter or delete this contact's personal data until identity (and signed written authority for third-party requests) is verified under Tools → Personal Data Requests: %2$s"
-msgstr ""
-
-#. translators: %s: request reference.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:141
-#, php-format
-msgid "DSAR Closed: %s"
-msgstr ""
-
-#. translators: 1: request reference, 2: status.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:142
-#, php-format
-msgid "Personal data request %1$s closed with status \"%2$s\". Compliance hold tag removed."
-msgstr ""
-
-#. translators: %s: request reference.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:147
-#, php-format
-msgid "DSAR Verified: %s"
-msgstr ""
-
-#. translators: %s: request reference.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:148
-#, php-format
-msgid "Identity and authority verified for personal data request %s."
-msgstr ""
-
-#. translators: %s: request reference.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:205
-#, php-format
-msgid "[%s] Personal data request — identity verification required"
-msgstr ""
-
-#. translators: %s: identity state.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:237
-#, php-format
-msgid "Identity check: %s"
-msgstr ""
-
-#. translators: %s: request status.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:240
-#, php-format
-msgid "Status: %s"
-msgstr ""
-
-#. translators: %s: request reference.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:307
-#, php-format
-msgid "Personal data request %s has confirmed email ownership."
-msgstr ""
-
-#. translators: %s: requested actions.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:308
-#, php-format
-msgid "Requested actions: %s."
-msgstr ""
-
-#. translators: %s: requested actions.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:309
-msgid "Important: confirming your email address only confirms access to that inbox. Before we disclose, correct or delete any personal data, our team will verify your identity — and, if acting on behalf of someone else, signed written authorisation from the data subject."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:324
-msgid "INTERNAL ONLY — DO NOT DISCLOSE DATA UNTIL IDENTITY IS VERIFIED"
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:326
-msgid "THIRD-PARTY REQUEST WARNING:"
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:326
-msgid "Requester is acting on behalf of another person. Require signed written authorisation from the data subject AND verify both parties before releasing or deleting any data (applies equally to spouses and relatives)."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:329
-msgid "Email confirmation is NOT identity proof. Never confirm whether an account exists or disclose personal data in replies until verified."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:330
-msgid "Request proportionate proof of identity (or corroborate via existing account/order details) and pause the 4-week clock in Tools → Personal Data Requests."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:331
-msgid "Check for fabricated, grievance or competitor takedown attempts against public listings or third-party records."
-msgstr ""
-
-#: includes/class-seoprocookieconsent-data-request-integrations.php:332
-msgid "Mark identity verified in WordPress before creating any Export or Erase request, then check WordPress, FluentCRM, Fluent Support, WooCommerce and Fluent Forms."
-msgstr ""
-
-#. translators: %d: matched site signal count.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:334
-#, php-format
-msgid "Read-only site signal count for target email: %d."
-msgstr ""
-
-#. translators: %d: matched site signal count.
-#: includes/class-seoprocookieconsent-data-request-integrations.php:335
-msgid "Open request in Tools → Personal Data Requests"
 msgstr ""
 
 #: includes/class-seoprocookieconsent-data-request-mail.php:33
@@ -1691,19 +1616,93 @@ msgstr ""
 msgid "Could not update request."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-data-request-turnstile.php:72
-msgid "Simple Cloudflare Turnstile"
+#. translators: %s: request reference.
+#: includes/class-seoprocookieconsent-data-request-support.php:67
+#, php-format
+msgid "[%s] Personal data request — identity verification required"
+msgstr ""
+
+#. translators: %s: identity state.
+#: includes/class-seoprocookieconsent-data-request-support.php:98
+#, php-format
+msgid "Identity check: %s"
+msgstr ""
+
+#. translators: %s: request status.
+#: includes/class-seoprocookieconsent-data-request-support.php:101
+#, php-format
+msgid "Status: %s"
+msgstr ""
+
+#. translators: %s: request reference.
+#: includes/class-seoprocookieconsent-data-request-support.php:194
+#, php-format
+msgid "Personal data request %s has confirmed email ownership."
+msgstr ""
+
+#. translators: %s: requested actions.
+#: includes/class-seoprocookieconsent-data-request-support.php:195
+#, php-format
+msgid "Requested actions: %s."
+msgstr ""
+
+#. translators: %s: requested actions.
+#: includes/class-seoprocookieconsent-data-request-support.php:196
+msgid "Important: confirming your email address only confirms access to that inbox. Before we disclose, correct or delete any personal data, our team will verify your identity — and, if acting on behalf of someone else, signed written authorisation from the data subject."
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-support.php:210
+msgid "INTERNAL ONLY — DO NOT DISCLOSE DATA UNTIL IDENTITY IS VERIFIED"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-support.php:212
+msgid "THIRD-PARTY REQUEST WARNING:"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-support.php:212
+msgid "Requester is acting on behalf of another person. Require signed written authorisation from the data subject AND verify both parties before releasing or deleting any data (applies equally to spouses and relatives)."
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-support.php:215
+msgid "Email confirmation is NOT identity proof. Never confirm whether an account exists or disclose personal data in replies until verified."
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-support.php:216
+msgid "Request proportionate proof of identity (or corroborate via existing account/order details) and pause the 4-week clock in Tools → Personal Data Requests."
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-support.php:217
+msgid "Check for fabricated, grievance or competitor takedown attempts against public listings or third-party records."
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-support.php:218
+msgid "Mark identity verified in WordPress before creating any Export or Erase request, then check WordPress, FluentCRM, Fluent Support, WooCommerce and Fluent Forms."
+msgstr ""
+
+#. translators: %d: matched site signal count.
+#: includes/class-seoprocookieconsent-data-request-support.php:220
+#, php-format
+msgid "Read-only site signal count for target email: %d."
+msgstr ""
+
+#. translators: %d: matched site signal count.
+#: includes/class-seoprocookieconsent-data-request-support.php:221
+msgid "Open request in Tools → Personal Data Requests"
 msgstr ""
 
 #: includes/class-seoprocookieconsent-data-request-turnstile.php:73
-msgid "Fluent Forms"
+msgid "Simple Cloudflare Turnstile"
 msgstr ""
 
 #: includes/class-seoprocookieconsent-data-request-turnstile.php:74
-msgid "FluentAuth"
+msgid "Fluent Forms"
 msgstr ""
 
 #: includes/class-seoprocookieconsent-data-request-turnstile.php:75
+msgid "FluentAuth"
+msgstr ""
+
+#: includes/class-seoprocookieconsent-data-request-turnstile.php:76
 msgid "Custom configuration"
 msgstr ""
 
@@ -1760,8 +1759,8 @@ msgid "Other"
 msgstr ""
 
 #: includes/class-seoprocookieconsent-data-request-ui.php:119
-#: includes/features/class-seoprocookieconsent-data-request.php:158
-#: includes/features/class-seoprocookieconsent-data-request.php:166
+#: includes/features/class-seoprocookieconsent-data-request.php:171
+#: includes/features/class-seoprocookieconsent-data-request.php:179
 msgid "Personal data request"
 msgstr ""
 
@@ -2270,19 +2269,19 @@ msgstr ""
 msgid "Saved. Reload the page to see the change."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:291
+#: includes/class-seoprocookieconsent-setup.php:292
 msgid "Consent"
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:292
+#: includes/class-seoprocookieconsent-setup.php:293
 msgid "Hold back cookies until visitors allow them, with a short banner only where it is needed."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:295
+#: includes/class-seoprocookieconsent-setup.php:296
 msgid "Policies"
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:296
+#: includes/class-seoprocookieconsent-setup.php:297
 msgid "Cookie policy, privacy policy, terms and conditions and personal data requests, inside pages you write. Review before publishing; not legal advice."
 msgstr ""
 
@@ -2663,66 +2662,66 @@ msgstr ""
 msgid "When Fluent Support is active, creates a support ticket with a customer-safe summary and a private internal agent checklist on verified requests so staff follow identity verification steps before responding."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:159
+#: includes/features/class-seoprocookieconsent-data-request.php:172
 msgid "Page-cache-safe form for data subject access, correction, restriction and erasure requests with email verification."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:165
+#: includes/features/class-seoprocookieconsent-data-request.php:178
 msgid "Heading"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:171
+#: includes/features/class-seoprocookieconsent-data-request.php:184
 msgid "Show introduction text"
 msgstr ""
 
 #. translators: 1: days personal details are kept, 2: total days anonymised log is kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:190
+#: includes/features/class-seoprocookieconsent-data-request.php:203
 #, php-format
 msgid "When you submit a personal data request, we keep its details for %1$s days after completion to handle any follow-up, then remove personal details and keep only an anonymised compliance record (reference, dates, request type and outcome) for up to %2$s days in total. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
 #. translators: %s: days request records are kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:197
+#: includes/features/class-seoprocookieconsent-data-request.php:210
 #, php-format
 msgid "When you submit a personal data request, we keep a record of it for %s days after completion to show we dealt with it, then delete it automatically. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:247
+#: includes/features/class-seoprocookieconsent-data-request.php:260
 msgid "Request payload is too large."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:251
+#: includes/features/class-seoprocookieconsent-data-request.php:264
 msgid "Invalid request format."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:256
+#: includes/features/class-seoprocookieconsent-data-request.php:269
 msgid "Thank you. If your email address is valid, we have sent you a verification link. Open the link in your email to confirm your request."
 msgstr ""
 
 #. translators: %s: Turnstile source plugin name.
-#: includes/features/class-seoprocookieconsent-data-request.php:305
+#: includes/features/class-seoprocookieconsent-data-request.php:318
 #, php-format
 msgid "Spam protection: Cloudflare Turnstile active (%s)."
 msgstr ""
 
 #. translators: %s: Turnstile source plugin name.
-#: includes/features/class-seoprocookieconsent-data-request.php:306
+#: includes/features/class-seoprocookieconsent-data-request.php:319
 msgid "Spam protection: Cloudflare Turnstile is not configured on this site yet. Add keys in Simple Cloudflare Turnstile, Fluent Forms or FluentAuth to protect this form."
 msgstr ""
 
 #. translators: %d: active personal data request count.
-#: includes/features/class-seoprocookieconsent-data-request.php:309
+#: includes/features/class-seoprocookieconsent-data-request.php:322
 #, php-format
 msgid "Active requests needing attention: %d."
 msgid_plural "Active requests needing attention: %d."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:311
+#: includes/features/class-seoprocookieconsent-data-request.php:324
 msgid "Open Personal Data Requests"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:314
+#: includes/features/class-seoprocookieconsent-data-request.php:327
 msgid "Export requests (CSV)"
 msgstr ""
 

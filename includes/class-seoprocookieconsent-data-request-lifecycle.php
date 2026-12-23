@@ -43,6 +43,38 @@ final class SEOProCookieConsent_Data_Request_Lifecycle {
     }
 
     /**
+     * Link a created Fluent Support ticket ID onto a request row without altering status.
+     *
+     * @param int $id        Request ID.
+     * @param int $ticket_id Support ticket ID.
+     */
+    public static function record_support_ticket($id, $ticket_id) {
+        global $wpdb;
+        $row = SEOProCookieConsent_Data_Request_Store::get($id);
+        if (!$row || $ticket_id <= 0) {
+            return;
+        }
+        $audit   = (array) $row['audit_log'];
+        $audit[] = array(
+            'time'  => time(),
+            'actor' => 'system',
+            'event' => 'support_ticket_created',
+            'note'  => sprintf('Linked Fluent Support verification ticket #%d.', $ticket_id),
+        );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- primary-key link update on private table.
+        $wpdb->update(
+            SEOProCookieConsent_Data_Request_Store::table(),
+            array(
+                'support_ticket_id' => $ticket_id,
+                'audit_log'         => (string) wp_json_encode($audit),
+            ),
+            array('id' => (int) $row['id']),
+            array('%d', '%s'),
+            array('%d')
+        );
+    }
+
+    /**
      * Return per-status request counts.
      *
      * @return array<string,int>

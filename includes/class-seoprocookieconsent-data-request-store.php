@@ -295,32 +295,6 @@ final class SEOProCookieConsent_Data_Request_Store {
     }
 
     /**
-     * Link a created Fluent Support ticket ID onto a request row without altering workflow status.
-     *
-     * @param int $id        Request ID.
-     * @param int $ticket_id Support ticket ID.
-     */
-    public static function record_support_ticket($id, $ticket_id) {
-        global $wpdb;
-        $row = self::get($id);
-        if (!$row || $ticket_id <= 0) {
-            return;
-        }
-        $audit = self::append_audit($row['audit_log'], 'system', 'support_ticket_created', sprintf('Linked Fluent Support verification ticket #%d.', $ticket_id));
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- primary-key link update on private table.
-        $wpdb->update(
-            self::table(),
-            array(
-                'support_ticket_id' => $ticket_id,
-                'audit_log'         => (string) wp_json_encode($audit),
-            ),
-            array('id' => (int) $row['id']),
-            array('%d', '%s'),
-            array('%d')
-        );
-    }
-
-    /**
      * Decode JSON columns on a raw DB row.
      *
      * @param array<string,mixed> $row Raw database row.

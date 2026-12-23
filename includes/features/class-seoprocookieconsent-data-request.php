@@ -126,18 +126,11 @@ final class SEOProCookieConsent_Data_Request extends SEOProCookieConsent_Feature
         });
         add_action('seoprocookieconsent_setting_panel', array(__CLASS__, 'panel'));
         add_action('admin_post_seoprocookieconsent_data_requests_export', array('SEOProCookieConsent_Data_Request_Export', 'export_csv'));
-        SEOProCookieConsent_Data_Request_Integrations::boot();
-        if ((self::enabled() || get_option(SEOProCookieConsent_Data_Request_Store::SCHEMA)) && !wp_next_scheduled(SEOProCookieConsent_Data_Request_Store::CRON)) {
-            wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', SEOProCookieConsent_Data_Request_Store::CRON);
-        }
+        SEOProCookieConsent_Data_Request_CRM::boot();
+        SEOProCookieConsent_Data_Request_Support::boot();
+        self::ensure_cron();
+        self::boot_admin();
 
-        if (is_admin() && (self::enabled() || SEOProCookieConsent_Data_Request_Store::ready())) {
-            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-list-view.php';
-            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-view.php';
-            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-actions.php';
-            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-page.php';
-            SEOProCookieConsent_Data_Requests_Page::boot();
-        }
         if (defined('WP_CLI') && WP_CLI) {
             WP_CLI::add_command('seoprocookieconsent requests', array('SEOProCookieConsent_Data_Request_Mail', 'cli'));
         }
@@ -147,6 +140,26 @@ final class SEOProCookieConsent_Data_Request extends SEOProCookieConsent_Feature
         add_action('init', array(__CLASS__, 'register'));
         add_action('rest_api_init', array(__CLASS__, 'routes'));
         add_action('template_redirect', array('SEOProCookieConsent_Data_Request_Mail', 'handle_verification'), 1);
+    }
+
+    /** Self-heal missing daily retention cleanup cron when feature or table exists. */
+    private static function ensure_cron() {
+        if ((self::enabled() || get_option(SEOProCookieConsent_Data_Request_Store::SCHEMA)) && !wp_next_scheduled(SEOProCookieConsent_Data_Request_Store::CRON)) {
+            wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', SEOProCookieConsent_Data_Request_Store::CRON);
+        }
+    }
+
+    /** Load and boot Tools → Personal Data Requests admin classes when needed. */
+    private static function boot_admin() {
+        if (!is_admin() || (!self::enabled() && !SEOProCookieConsent_Data_Request_Store::ready())) {
+            return;
+        }
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-list-view.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-cards.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-view.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-actions.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-page.php';
+        SEOProCookieConsent_Data_Requests_Page::boot();
     }
 
     /** Register the shortcode and block. */

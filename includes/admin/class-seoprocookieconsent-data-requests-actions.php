@@ -31,15 +31,13 @@ final class SEOProCookieConsent_Data_Requests_Actions {
             self::redirect(array(SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'cleanup_done'));
             return;
         }
-        $row  = SEOProCookieConsent_Data_Request_Store::get($id);
-        $user = wp_get_current_user();
-        $who  = $user instanceof WP_User && '' !== $user->user_login ? $user->user_login : 'admin';
-
+        $row = SEOProCookieConsent_Data_Request_Store::get($id);
         if (!$row) {
             self::redirect(array(SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'not_found'));
             return;
         }
-        self::dispatch_post($op, $id, $row, $who);
+        $user = wp_get_current_user();
+        self::dispatch_post($op, $id, $row, $user->user_login ?: 'admin');
     }
 
     /**
@@ -132,26 +130,38 @@ final class SEOProCookieConsent_Data_Requests_Actions {
      * @param string              $who Acting admin login.
      */
     private static function op_wp_core($op, $id, array $row, $who) {
-        if ('proof_verified' !== (string) ($row['identity_status'] ?? '')) {
-            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'verify_identity_first'));
+        $guard = self::wp_core_guard_error($op, $row);
+        if ('' !== $guard) {
+            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => $guard));
             return;
         }
-        // phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        $box_key = 'wp_export' === $op ? 'confirm_verified_export' : 'confirm_verified_erase';
-        if (empty($_POST[$box_key])) {
-            $err = 'wp_export' === $op ? 'confirm_export_required' : 'confirm_erase_required';
-            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => $err));
-            return;
-        }
-        if ('other' === (string) $row['on_behalf_of'] && empty($_POST['confirm_written_authority'])) {
-            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'confirm_authority_required'));
-            return;
-        }
-        // phpcs:enable WordPress.Security.NonceVerification.Missing
         $wp_action = 'wp_export' === $op ? 'export_personal_data' : 'remove_personal_data';
         $ok_notice = 'wp_export' === $op ? 'wp_export_created' : 'wp_erase_created';
         $res       = SEOProCookieConsent_Data_Request_Matcher::create_wp_core_request($id, $wp_action, $who);
         self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => is_wp_error($res) ? 'wp_error' : $ok_notice));
+    }
+
+    /**
+     * Check verification and confirmation prerequisites for WP Core Export/Erase handoff.
+     *
+     * @param string              $op  Operation: wp_export or wp_erase.
+     * @param array<string,mixed> $row Hydrated row.
+     * @return string Error notice code, or '' when all checks pass.
+     */
+    private static function wp_core_guard_error($op, array $row) {
+        if ('proof_verified' !== (string) ($row['identity_status'] ?? '')) {
+            return 'verify_identity_first';
+        }
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in handle_post().
+        $is_export = 'wp_export' === $op;
+        if (empty($_POST[$is_export ? 'confirm_verified_export' : 'confirm_verified_erase'])) {
+            return $is_export ? 'confirm_export_required' : 'confirm_erase_required';
+        }
+        if ('other' === (string) $row['on_behalf_of'] && empty($_POST['confirm_written_authority'])) {
+            return 'confirm_authority_required';
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+        return '';
     }
 
     /**

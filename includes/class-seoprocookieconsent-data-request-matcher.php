@@ -180,11 +180,11 @@ final class SEOProCookieConsent_Data_Request_Matcher {
         if (is_int($summary['woocommerce']) && $summary['woocommerce'] > 0) {
             ++$summary['total_signals'];
         }
-        $summary['fluentcrm'] = self::match_fluentcrm($email);
+        $summary['fluentcrm'] = SEOProCookieConsent_Data_Request_CRM::match_contact($email);
         if (is_array($summary['fluentcrm'])) {
             ++$summary['total_signals'];
         }
-        $summary['fluentsupport'] = self::match_fluentsupport($email);
+        $summary['fluentsupport'] = SEOProCookieConsent_Data_Request_Support::match_customer($email);
         if (is_array($summary['fluentsupport'])) {
             ++$summary['total_signals'];
         }
@@ -210,62 +210,6 @@ final class SEOProCookieConsent_Data_Request_Matcher {
             return (int) $orders->total;
         }
         return is_array($orders) ? count($orders) : 0;
-    }
-
-    /**
-     * Check FluentCRM subscriber ID, status and DSAR hold tag when active.
-     *
-     * @param string $email Target email.
-     * @return array{id:int,status:string,hold:bool}|string|null
-     */
-    private static function match_fluentcrm($email) {
-        if (!class_exists('FluentCrm\App\Models\Subscriber')) {
-            return null;
-        }
-        try {
-            $contact = \FluentCrm\App\Models\Subscriber::where('email', $email)->first();
-            if (!$contact) {
-                return 'none';
-            }
-            $hold = false;
-            if (is_callable(array($contact, 'hasAnyTagId')) && class_exists('FluentCrm\App\Models\Tag')) {
-                $tag  = \FluentCrm\App\Models\Tag::where('slug', SEOProCookieConsent_Data_Request_Integrations::CRM_TAG_SLUG)->first();
-                $hold = $tag && !empty($tag->id) ? (bool) call_user_func(array($contact, 'hasAnyTagId'), array((int) $tag->id)) : false;
-            }
-            return array(
-                'id'     => (int) $contact->id,
-                'status' => (string) ($contact->status ?? 'found'),
-                'hold'   => $hold,
-            );
-        } catch (\Throwable $e) {
-            return null;
-        }
-    }
-
-    /**
-     * Check Fluent Support customer and ticket count when active (read-only).
-     *
-     * @param string $email Target email.
-     * @return array{id:int,tickets:int}|string|null
-     */
-    private static function match_fluentsupport($email) {
-        global $wpdb;
-        $persons = $wpdb->prefix . 'fs_persons';
-        $tickets = $wpdb->prefix . 'fs_tickets';
-        if (!self::table_exists($persons) || !self::table_exists($tickets)) {
-            return null;
-        }
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- read-only customer lookup on Fluent Support table.
-        $person_id = (int) $wpdb->get_var($wpdb->prepare('SELECT id FROM %i WHERE email = %s AND person_type = %s LIMIT 1', $persons, $email, 'customer'));
-        if ($person_id <= 0) {
-            return 'none';
-        }
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- read-only ticket count for matched customer.
-        $count = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE customer_id = %d', $tickets, $person_id));
-        return array(
-            'id'      => $person_id,
-            'tickets' => $count,
-        );
     }
 
     /**
