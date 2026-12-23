@@ -2,7 +2,7 @@
 
 Every change to SEO Pro Cookie Consent. readme.txt lists the latest version in short.
 
-= Unreleased =
+= 1.2.0 =
 * New: Personal data requests (DSAR) adds a conditional "Other" relationship specify input (schema v2, CSV export, and scrubbed during retention cleanup); automatic multi-source Cloudflare Turnstile spam protection (Simple Cloudflare Turnstile 1.44+ explicit render queue, Fluent Forms, FluentAuth or seoprocookieconsent_data_request_turnstile_keys filter) with fail-closed server-side verification; Contact page fallbacks for noscript and rate-limit messages; self-healing retention cron with fallback timestamp guards, last-run telemetry, manual "Run retention cleanup now" action and wp seoprocookieconsent requests cleanup|health CLI; strict identity and third-party signed-authority verification gates on both WordPress Export and Erase handoffs and completion; clickable FluentCRM and Fluent Support read-only record matching; automatic FluentCRM compliance hold tags and internal notes for existing contacts (never creating marketing subscribers); and automatic Fluent Support verification tickets with customer-safe summaries and private internal agent verification checklists.
 * Fixed: Require includes/class-seoprocookieconsent-thumbnails.php in SEOProCookieConsent_Setup::load() so sites with Keep consent records enabled never hit a missing class during DB version upgrades (#280).
 

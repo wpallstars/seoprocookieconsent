@@ -5,7 +5,7 @@ Tags: cookie consent, gdpr, cookie banner, consent mode, privacy
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,7 +105,7 @@ With Cookie consent on, WP-Cron fetches video thumbnails from i.ytimg.com (YouTu
 
 == Changelog ==
 
-= Unreleased =
+= 1.2.0 =
 * New: Personal data requests adds conditional "Other" relationship input, multi-source Cloudflare Turnstile, strict Export/Erase identity & authority gates, FluentCRM hold tags, Fluent Support verification tickets, Contact page fallbacks and retention cron health.
 * Fixed: Load SEOProCookieConsent_Thumbnails early during DB upgrades with consent records active (#280).
 
