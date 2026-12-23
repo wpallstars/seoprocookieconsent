@@ -126,8 +126,6 @@ final class SEOProCookieConsent_Data_Request extends SEOProCookieConsent_Feature
         });
         add_action('seoprocookieconsent_setting_panel', array(__CLASS__, 'panel'));
         add_action('admin_post_seoprocookieconsent_data_requests_export', array('SEOProCookieConsent_Data_Request_Export', 'export_csv'));
-        SEOProCookieConsent_Data_Request_CRM::boot();
-        SEOProCookieConsent_Data_Request_Support::boot();
         self::ensure_cron();
         self::boot_admin();
 

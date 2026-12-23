@@ -113,6 +113,8 @@ final class SEOProCookieConsent_Setup {
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-mail.php';
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/class-seoprocookieconsent-data-request-ui.php';
         SEOProCookieConsent_Records::boot();
+        SEOProCookieConsent_Data_Request_CRM::boot();
+        SEOProCookieConsent_Data_Request_Support::boot();
         require_once SEOPROCOOKIECONSENT_DIR . 'includes/migrate/class-seoprocookieconsent-migrate.php';
         SEOProCookieConsent_Migrate::cli();
         SEOProCookieConsent_Migrate::watch();

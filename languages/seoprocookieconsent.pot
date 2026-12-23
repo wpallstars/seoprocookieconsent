@@ -46,7 +46,7 @@ msgstr ""
 #: admin/includes/class-admin-page.php:238
 #: admin/includes/class-network-manager.php:102
 #: includes/class-seoprocookieconsent-records.php:156
-#: includes/class-seoprocookieconsent-setup.php:196
+#: includes/class-seoprocookieconsent-setup.php:198
 #: includes/views/consent-banner.php:43
 #: includes/views/consent-banner.php:48
 msgid "Settings"
@@ -1760,8 +1760,8 @@ msgid "Other"
 msgstr ""
 
 #: includes/class-seoprocookieconsent-data-request-ui.php:119
-#: includes/features/class-seoprocookieconsent-data-request.php:171
-#: includes/features/class-seoprocookieconsent-data-request.php:179
+#: includes/features/class-seoprocookieconsent-data-request.php:169
+#: includes/features/class-seoprocookieconsent-data-request.php:177
 msgid "Personal data request"
 msgstr ""
 
@@ -2270,19 +2270,19 @@ msgstr ""
 msgid "Saved. Reload the page to see the change."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:292
+#: includes/class-seoprocookieconsent-setup.php:294
 msgid "Consent"
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:293
+#: includes/class-seoprocookieconsent-setup.php:295
 msgid "Hold back cookies until visitors allow them, with a short banner only where it is needed."
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:296
+#: includes/class-seoprocookieconsent-setup.php:298
 msgid "Policies"
 msgstr ""
 
-#: includes/class-seoprocookieconsent-setup.php:297
+#: includes/class-seoprocookieconsent-setup.php:299
 msgid "Cookie policy, privacy policy, terms and conditions and personal data requests, inside pages you write. Review before publishing; not legal advice."
 msgstr ""
 
@@ -2663,66 +2663,66 @@ msgstr ""
 msgid "When Fluent Support is active, creates a support ticket with a customer-safe summary and a private internal agent checklist on verified requests so staff follow identity verification steps before responding."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:172
+#: includes/features/class-seoprocookieconsent-data-request.php:170
 msgid "Page-cache-safe form for data subject access, correction, restriction and erasure requests with email verification."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:178
+#: includes/features/class-seoprocookieconsent-data-request.php:176
 msgid "Heading"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:184
+#: includes/features/class-seoprocookieconsent-data-request.php:182
 msgid "Show introduction text"
 msgstr ""
 
 #. translators: 1: days personal details are kept, 2: total days anonymised log is kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:203
+#: includes/features/class-seoprocookieconsent-data-request.php:201
 #, php-format
 msgid "When you submit a personal data request, we keep its details for %1$s days after completion to handle any follow-up, then remove personal details and keep only an anonymised compliance record (reference, dates, request type and outcome) for up to %2$s days in total. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
 #. translators: %s: days request records are kept.
-#: includes/features/class-seoprocookieconsent-data-request.php:210
+#: includes/features/class-seoprocookieconsent-data-request.php:208
 #, php-format
 msgid "When you submit a personal data request, we keep a record of it for %s days after completion to show we dealt with it, then delete it automatically. Unconfirmed submissions are deleted automatically after 7 days."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:260
+#: includes/features/class-seoprocookieconsent-data-request.php:258
 msgid "Request payload is too large."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:264
+#: includes/features/class-seoprocookieconsent-data-request.php:262
 msgid "Invalid request format."
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:269
+#: includes/features/class-seoprocookieconsent-data-request.php:267
 msgid "Thank you. If your email address is valid, we have sent you a verification link. Open the link in your email to confirm your request."
 msgstr ""
 
 #. translators: %s: Turnstile source plugin name.
-#: includes/features/class-seoprocookieconsent-data-request.php:318
+#: includes/features/class-seoprocookieconsent-data-request.php:316
 #, php-format
 msgid "Spam protection: Cloudflare Turnstile active (%s)."
 msgstr ""
 
 #. translators: %s: Turnstile source plugin name.
-#: includes/features/class-seoprocookieconsent-data-request.php:319
+#: includes/features/class-seoprocookieconsent-data-request.php:317
 msgid "Spam protection: Cloudflare Turnstile is not configured on this site yet. Add keys in Simple Cloudflare Turnstile, Fluent Forms or FluentAuth to protect this form."
 msgstr ""
 
 #. translators: %d: active personal data request count.
-#: includes/features/class-seoprocookieconsent-data-request.php:322
+#: includes/features/class-seoprocookieconsent-data-request.php:320
 #, php-format
 msgid "Active requests needing attention: %d."
 msgid_plural "Active requests needing attention: %d."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:324
+#: includes/features/class-seoprocookieconsent-data-request.php:322
 msgid "Open Personal Data Requests"
 msgstr ""
 
-#: includes/features/class-seoprocookieconsent-data-request.php:327
+#: includes/features/class-seoprocookieconsent-data-request.php:325
 msgid "Export requests (CSV)"
 msgstr ""
 
