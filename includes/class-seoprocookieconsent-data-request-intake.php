@@ -37,11 +37,11 @@ final class SEOProCookieConsent_Data_Request_Intake {
         if (is_wp_error($error)) {
             return $error;
         }
-        if (!self::check_turnstile((string) ($data['turnstile'] ?? ''))) {
+        if (!SEOProCookieConsent_Data_Request_Turnstile::verify((string) ($data['turnstile'] ?? ''))) {
             return new WP_Error('spcc_dsar_turnstile', __('Please complete the security check and try again.', 'seoprocookieconsent'), array('status' => 400));
         }
         if (!self::within_rate_limit((string) $fields['requester_email'])) {
-            return new WP_Error('spcc_dsar_rate_limit', __('Too many requests were submitted recently. Please wait an hour before trying again, or email us directly.', 'seoprocookieconsent'), array('status' => 429));
+            return new WP_Error('spcc_dsar_rate_limit', __('Too many requests were submitted recently. Please wait an hour before trying again, or reach us through our Contact page.', 'seoprocookieconsent'), array('status' => 429));
         }
         return $fields;
     }
@@ -57,18 +57,20 @@ final class SEOProCookieConsent_Data_Request_Intake {
         $consent   = strtolower(trim((string) ($data['consent_id'] ?? '')));
         $types     = array_values(array_intersect(array_map('sanitize_key', (array) ($data['request_types'] ?? array())), array_keys(SEOProCookieConsent_Data_Request_UI::request_type_options())));
         $rels      = array_values(array_intersect(array_map('sanitize_key', (array) ($data['relationships'] ?? array())), array_keys(SEOProCookieConsent_Data_Request_UI::relationship_options())));
+        $rel_other = in_array('other', $rels, true) ? substr(sanitize_text_field((string) ($data['relationship_other'] ?? '')), 0, 200) : '';
 
         return array(
-            'on_behalf_of'    => $on_behalf,
-            'requester_name'  => substr(sanitize_text_field((string) ($data['requester_name'] ?? '')), 0, 200),
-            'requester_email' => substr(sanitize_email((string) ($data['requester_email'] ?? '')), 0, 200),
-            'requester_phone' => substr(sanitize_text_field((string) ($data['requester_phone'] ?? '')), 0, 60),
-            'subject_name'    => 'other' === $on_behalf ? substr(sanitize_text_field((string) ($data['subject_name'] ?? '')), 0, 200) : '',
-            'subject_email'   => 'other' === $on_behalf ? substr(sanitize_email((string) ($data['subject_email'] ?? '')), 0, 200) : '',
-            'consent_id'      => preg_match('/^[a-f0-9]{32}$/D', $consent) ? $consent : '',
-            'request_types'   => $types,
-            'relationships'   => $rels,
-            'notes'           => substr(sanitize_textarea_field((string) ($data['notes'] ?? '')), 0, 5000),
+            'on_behalf_of'       => $on_behalf,
+            'requester_name'     => substr(sanitize_text_field((string) ($data['requester_name'] ?? '')), 0, 200),
+            'requester_email'    => substr(sanitize_email((string) ($data['requester_email'] ?? '')), 0, 200),
+            'requester_phone'    => substr(sanitize_text_field((string) ($data['requester_phone'] ?? '')), 0, 60),
+            'subject_name'       => 'other' === $on_behalf ? substr(sanitize_text_field((string) ($data['subject_name'] ?? '')), 0, 200) : '',
+            'subject_email'      => 'other' === $on_behalf ? substr(sanitize_email((string) ($data['subject_email'] ?? '')), 0, 200) : '',
+            'consent_id'         => preg_match('/^[a-f0-9]{32}$/D', $consent) ? $consent : '',
+            'request_types'      => $types,
+            'relationships'      => $rels,
+            'relationship_other' => $rel_other,
+            'notes'              => substr(sanitize_textarea_field((string) ($data['notes'] ?? '')), 0, 5000),
         );
     }
 
@@ -88,25 +90,10 @@ final class SEOProCookieConsent_Data_Request_Intake {
         if (empty($fields['request_types'])) {
             return new WP_Error('spcc_dsar_types', __('Please choose at least one request type.', 'seoprocookieconsent'), array('status' => 400));
         }
+        if (in_array('other', (array) $fields['relationships'], true) && '' === trim((string) ($fields['relationship_other'] ?? ''))) {
+            return new WP_Error('spcc_dsar_relationship_other', __('Please specify your relationship when selecting "Other".', 'seoprocookieconsent'), array('status' => 400));
+        }
         return true;
-    }
-
-    /**
-     * Check Cloudflare Turnstile token when active and opted in.
-     *
-     * @param string $token Raw token.
-     * @return bool
-     */
-    private static function check_turnstile($token) {
-        if ('' === SEOProCookieConsent_Data_Request_UI::turnstile_site_key() || !function_exists('cfturnstile_check')) {
-            return true;
-        }
-        $clean = sanitize_text_field($token);
-        if ('' === $clean) {
-            return false;
-        }
-        $result = cfturnstile_check($clean);
-        return is_array($result) && !empty($result['success']);
     }
 
     /**

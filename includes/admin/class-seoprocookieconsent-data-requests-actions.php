@@ -26,6 +26,11 @@ final class SEOProCookieConsent_Data_Requests_Actions {
 
         $id   = isset($_POST['request_id']) ? absint($_POST['request_id']) : 0;
         $op   = isset($_POST['operation']) ? sanitize_key(wp_unslash($_POST['operation'])) : '';
+        if ('run_cleanup' === $op) {
+            SEOProCookieConsent_Data_Request_Lifecycle::cleanup();
+            self::redirect(array(SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'cleanup_done'));
+            return;
+        }
         $row  = SEOProCookieConsent_Data_Request_Store::get($id);
         $user = wp_get_current_user();
         $who  = $user instanceof WP_User && '' !== $user->user_login ? $user->user_login : 'admin';
@@ -49,9 +54,9 @@ final class SEOProCookieConsent_Data_Requests_Actions {
         if ('request_id' === $op) {
             self::op_request_id($id, $row, $who);
         } elseif ('resume_verified' === $op) {
-            self::op_resume_verified($id, $who);
+            self::op_resume_verified($id, $row, $who);
         } elseif ('wp_export' === $op || 'wp_erase' === $op) {
-            self::op_wp_core($op, $id, $who);
+            self::op_wp_core($op, $id, $row, $who);
         } elseif ('update' === $op) {
             self::op_update($id, $row, $who);
         } else {
@@ -86,19 +91,32 @@ final class SEOProCookieConsent_Data_Requests_Actions {
     }
 
     /**
-     * Mark identity verified and resume the 4-week statutory clock.
+     * Mark identity verified (with explicit checks) and resume the 4-week clock.
      *
-     * @param int    $id  Request ID.
-     * @param string $who Acting admin login.
+     * @param int                 $id  Request ID.
+     * @param array<string,mixed> $row Hydrated row.
+     * @param string              $who Acting admin login.
      */
-    private static function op_resume_verified($id, $who) {
+    private static function op_resume_verified($id, array $row, $who) {
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in handle_post().
+        $checked_id   = !empty($_POST['confirm_id_checked']);
+        $checked_auth = 'other' !== (string) $row['on_behalf_of'] || !empty($_POST['confirm_authority_checked']);
+        $method       = isset($_POST['verify_method']) ? sanitize_text_field(wp_unslash($_POST['verify_method'])) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
+        if (!$checked_id || !$checked_auth) {
+            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'confirm_verify_required'));
+            return;
+        }
+        $note = '' !== $method
+            ? sprintf(/* translators: %s: identity verification method note. */ __('Identity and authority verified (%s); statutory clock resumed.', 'seoprocookieconsent'), $method)
+            : __('Identity and authority verified; statutory clock resumed.', 'seoprocookieconsent');
         SEOProCookieConsent_Data_Request_Store::update(
             $id,
             array(
                 'status'          => 'in_progress',
                 'identity_status' => 'proof_verified',
                 'event'           => 'proof_verified',
-                'note'            => __('Identity and authority verified; statutory clock resumed.', 'seoprocookieconsent'),
+                'note'            => $note,
             ),
             $who
         );
@@ -106,18 +124,30 @@ final class SEOProCookieConsent_Data_Requests_Actions {
     }
 
     /**
-     * Create a confirmed WordPress Core Export or Erase request.
+     * Create a confirmed WordPress Core Export or Erase request after identity verification.
      *
-     * @param string $op  Operation: wp_export or wp_erase.
-     * @param int    $id  Request ID.
-     * @param string $who Acting admin login.
+     * @param string              $op  Operation: wp_export or wp_erase.
+     * @param int                 $id  Request ID.
+     * @param array<string,mixed> $row Hydrated row.
+     * @param string              $who Acting admin login.
      */
-    private static function op_wp_core($op, $id, $who) {
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        if ('wp_erase' === $op && empty($_POST['confirm_verified_erase'])) {
-            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'confirm_erase_required'));
+    private static function op_wp_core($op, $id, array $row, $who) {
+        if ('proof_verified' !== (string) ($row['identity_status'] ?? '')) {
+            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'verify_identity_first'));
             return;
         }
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in handle_post().
+        $box_key = 'wp_export' === $op ? 'confirm_verified_export' : 'confirm_verified_erase';
+        if (empty($_POST[$box_key])) {
+            $err = 'wp_export' === $op ? 'confirm_export_required' : 'confirm_erase_required';
+            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => $err));
+            return;
+        }
+        if ('other' === (string) $row['on_behalf_of'] && empty($_POST['confirm_written_authority'])) {
+            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'confirm_authority_required'));
+            return;
+        }
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
         $wp_action = 'wp_export' === $op ? 'export_personal_data' : 'remove_personal_data';
         $ok_notice = 'wp_export' === $op ? 'wp_export_created' : 'wp_erase_created';
         $res       = SEOProCookieConsent_Data_Request_Matcher::create_wp_core_request($id, $wp_action, $who);
@@ -133,7 +163,12 @@ final class SEOProCookieConsent_Data_Requests_Actions {
      */
     private static function op_update($id, array $row, $who) {
         $input   = self::read_update_input($row);
-        $updated = SEOProCookieConsent_Data_Request_Store::update($id, $input['changes'], $who);
+        $changes = $input['changes'];
+        if ('completed' === $changes['status'] && 'proof_verified' !== $changes['identity_status'] && '' === (string) $changes['outcome_reason']) {
+            self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'verify_before_complete'));
+            return;
+        }
+        $updated = SEOProCookieConsent_Data_Request_Store::update($id, $changes, $who);
         if (is_wp_error($updated)) {
             self::redirect(array('request' => $id, SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'update_failed'));
             return;

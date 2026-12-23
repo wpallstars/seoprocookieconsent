@@ -90,9 +90,58 @@ final class SEOProCookieConsent_Data_Requests_List_View {
             </div>
         </div>
         <?php
+        self::render_health_bar();
         self::render_filters($status, $counts, $base);
         self::render_table($list['rows'], $base);
         self::render_pagination($list['total'], $paged, $status, $base);
+    }
+
+    /** Render Turnstile spam protection status and retention cleanup cron health bar. */
+    private static function render_health_bar() {
+        $health    = SEOProCookieConsent_Data_Request_Lifecycle::cron_health();
+        $turnstile = SEOProCookieConsent_Data_Request_Turnstile::config();
+        $fmt       = get_option('date_format') . ' ' . get_option('time_format');
+        $next_str  = $health['next_run'] > 0 ? (string) wp_date($fmt, $health['next_run']) : __('Not scheduled', 'seoprocookieconsent');
+        $last      = $health['last'];
+        $last_str  = is_array($last)
+            ? sprintf(
+                /* translators: 1: date/time, 2: expired deleted, 3: scrubbed, 4: logs deleted. */
+                __('%1$s (%2$d expired, %3$d scrubbed, %4$d logs removed)', 'seoprocookieconsent'),
+                (string) wp_date($fmt, $last['time']),
+                $last['expired'],
+                $last['scrubbed'],
+                $last['deleted_logs']
+            )
+            : __('Not yet run', 'seoprocookieconsent');
+        $ts_str = '' !== $turnstile['site_key']
+            ? sprintf(/* translators: %s: source plugin. */ __('Active (%s)', 'seoprocookieconsent'), SEOProCookieConsent_Data_Request_Turnstile::source_label($turnstile['source']))
+            : __('Not configured', 'seoprocookieconsent');
+        ?>
+        <div class="spcc-dsar-admin__health">
+            <div>
+                <strong><?php esc_html_e('Turnstile spam protection:', 'seoprocookieconsent'); ?></strong>
+                <span class="spcc-dsar-admin__tag<?php echo '' === $turnstile['site_key'] ? ' spcc-dsar-admin__tag--warn' : ''; ?>"><?php echo esc_html($ts_str); ?></span>
+                &nbsp;·&nbsp;
+                <strong><?php esc_html_e('Next retention cleanup:', 'seoprocookieconsent'); ?></strong>
+                <?php if ($health['overdue']) : ?>
+                    <span class="spcc-dsar-admin__tag spcc-dsar-admin__tag--danger"><?php echo esc_html(sprintf(/* translators: %s: overdue schedule date. */ __('Overdue (%s) — check WP-Cron', 'seoprocookieconsent'), $next_str)); ?></span>
+                <?php else : ?>
+                    <span><?php echo esc_html($next_str); ?></span>
+                <?php endif; ?>
+                &nbsp;·&nbsp;
+                <strong><?php esc_html_e('Last cleanup:', 'seoprocookieconsent'); ?></strong>
+                <span><?php echo esc_html($last_str); ?></span>
+            </div>
+            <?php if (SEOProCookieConsent_Data_Request_Store::ready()) : ?>
+                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                    <input type="hidden" name="action" value="<?php echo esc_attr(SEOProCookieConsent_Data_Requests_Page::ACTION); ?>" />
+                    <input type="hidden" name="operation" value="run_cleanup" />
+                    <?php wp_nonce_field(SEOProCookieConsent_Data_Requests_Page::ACTION); ?>
+                    <button type="submit" class="button button-small"><?php esc_html_e('Run retention cleanup now', 'seoprocookieconsent'); ?></button>
+                </form>
+            <?php endif; ?>
+        </div>
+        <?php
     }
 
     /**

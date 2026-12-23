@@ -198,6 +198,28 @@ html.spcc-dark .spcc-dsar-admin__tag--warn {
     color: var(--spcc-ui-warning, #f0c33c);
 }
 
+.spcc-dsar-admin__health {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--spcc-ui-border, #dcdcde);
+    border-radius: 6px;
+    background: var(--spcc-ui-surface, #fff);
+    color: var(--spcc-ui-text, #1d2327);
+    font-size: 13px;
+}
+
+.spcc-dsar-admin__checklist {
+    margin: 8px 0 14px;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+}
+
 html.spcc-dark .spcc-dsar-admin__tag--danger {
     border-color: var(--spcc-ui-bad, #ff8085);
     color: var(--spcc-ui-bad, #ff8085);

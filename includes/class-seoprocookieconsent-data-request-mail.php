@@ -52,7 +52,7 @@ final class SEOProCookieConsent_Data_Request_Mail {
         $subject = sprintf(__('[%1$s] Confirm your personal data request (%2$s)', 'seoprocookieconsent'), $site, (string) $row['reference']);
         $body    = sprintf(
             /* translators: 1: requester name, 2: site name, 3: request reference, 4: verification URL. */
-            __("Hello %1\$s,\n\nWe received a personal data request (%3\$s) on %2\$s using this email address.\n\nTo confirm you made this request, open the link below and choose \"Confirm my request\":\n%4\$s\n\nThis link expires in 7 days. If you did not make this request, you can ignore this email and the unconfirmed submission will be deleted automatically.\n", 'seoprocookieconsent'),
+            __("Hello %1\$s,\n\nWe received a personal data request (%3\$s) on %2\$s using this email address.\n\nTo confirm you made this request, open the link below and choose \"Confirm my request\":\n%4\$s\n\nPlease note: confirming this link only verifies access to your email address. To protect personal data from unauthorised requests, we will verify your identity — and require signed written authorisation if you are acting for someone else — before disclosing, changing or deleting any personal data.\n\nThis link expires in 7 days. If you did not make this request, you can ignore this email and the unconfirmed submission will be deleted automatically.\n", 'seoprocookieconsent'),
             (string) $row['requester_name'],
             $site,
             (string) $row['reference'],
@@ -122,7 +122,7 @@ final class SEOProCookieConsent_Data_Request_Mail {
     }
 
     /**
-     * WP-CLI: wp seoprocookieconsent requests list|show|status|purge.
+     * WP-CLI: wp seoprocookieconsent requests list|show|status|purge|cleanup|health.
      *
      * @param array<int,string>    $args       Subcommand and positional arguments.
      * @param array<string,string> $assoc_args Flags.
@@ -135,11 +135,13 @@ final class SEOProCookieConsent_Data_Request_Mail {
             self::cli_show(isset($args[1]) ? absint($args[1]) : 0);
         } elseif ('status' === $sub) {
             self::cli_status($args, $assoc_args);
-        } elseif ('purge' === $sub) {
+        } elseif ('purge' === $sub || 'cleanup' === $sub) {
             $res = SEOProCookieConsent_Data_Request_Lifecycle::cleanup();
             WP_CLI::success(sprintf('Cleanup complete: %d expired unverified, %d scrubbed, %d old logs deleted.', $res['expired'], $res['scrubbed'], $res['deleted_logs']));
+        } elseif ('health' === $sub) {
+            self::cli_health();
         } else {
-            WP_CLI::error('Usage: wp seoprocookieconsent requests <list|show|status|purge>');
+            WP_CLI::error('Usage: wp seoprocookieconsent requests <list|show|status|purge|cleanup|health>');
         }
     }
 
@@ -175,7 +177,7 @@ final class SEOProCookieConsent_Data_Request_Mail {
         $html = '<h1>' . esc_html__('Request confirmed', 'seoprocookieconsent') . '</h1>'
             . '<p>' . esc_html(sprintf(
                 /* translators: 1: request reference, 2: target response date. */
-                __('Thank you. Your personal data request (%1$s) has been confirmed and sent to our team. We will reply without undue delay and within four weeks (by %2$s), or let you know if we need to verify your identity or extend the timeframe.', 'seoprocookieconsent'),
+                __('Thank you. Your personal data request (%1$s) has confirmed email ownership and been sent to our team. We will verify your identity (and written authorisation if acting for someone else) before releasing, changing or deleting any personal data, and reply without undue delay within four weeks (by %2$s).', 'seoprocookieconsent'),
                 (string) $verified['reference'],
                 (string) $due
             )) . '</p>'
@@ -324,5 +326,20 @@ final class SEOProCookieConsent_Data_Request_Mail {
             return;
         }
         WP_CLI::success(sprintf('Updated %s to %s.', (string) $result['reference'], (string) $result['status']));
+    }
+
+    /** WP-CLI health subcommand: cron scheduling, last cleanup receipt and Turnstile state. */
+    private static function cli_health() {
+        $health    = SEOProCookieConsent_Data_Request_Lifecycle::cron_health();
+        $turnstile = SEOProCookieConsent_Data_Request_Turnstile::config();
+        $payload   = array(
+            'schema_ready'     => SEOProCookieConsent_Data_Request_Store::ready(),
+            'cron_next_utc'    => $health['next_run'] > 0 ? gmdate('c', $health['next_run']) : null,
+            'cron_overdue'     => $health['overdue'],
+            'last_cleanup'     => $health['last'],
+            'turnstile_active' => '' !== $turnstile['site_key'],
+            'turnstile_source' => $turnstile['source'],
+        );
+        WP_CLI::log((string) wp_json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
     }
 }

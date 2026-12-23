@@ -71,17 +71,37 @@ final class SEOProCookieConsent_Data_Request_UI {
     }
 
     /**
-     * Turnstile site key when Simple Cloudflare Turnstile is active and opted in.
+     * Public Contact page URL (from Privacy/Terms contact URL, or published /contact/ page).
+     *
+     * @return string
+     */
+    public static function contact_page_url() {
+        foreach (array('privacy_contact', 'terms_contact') as $key) {
+            $text = (string) SEOProCookieConsent_Settings::get($key);
+            if (preg_match('#https?://[^\s<>"]+#i', $text, $match)) {
+                $url = esc_url_raw(rtrim($match[0], '.,;:)'));
+                if ('' !== $url) {
+                    return $url;
+                }
+            }
+        }
+        foreach (array('contact', 'contact-us') as $slug) {
+            $page = get_page_by_path($slug);
+            if ($page instanceof WP_Post && 'publish' === $page->post_status) {
+                return (string) get_permalink($page);
+            }
+        }
+        return '';
+    }
+
+    /**
+     * Turnstile site key when Cloudflare Turnstile is configured and opted in.
      *
      * @return string
      */
     public static function turnstile_site_key() {
-        if (!(bool) SEOProCookieConsent_Settings::get('data_request_turnstile') || !function_exists('cfturnstile_check')) {
-            return '';
-        }
-        $key    = trim((string) get_option('cfturnstile_key', ''));
-        $secret = trim((string) get_option('cfturnstile_secret', ''));
-        return '' !== $key && '' !== $secret ? $key : '';
+        $config = SEOProCookieConsent_Data_Request_Turnstile::config();
+        return $config['site_key'];
     }
 
     /**
@@ -120,24 +140,25 @@ final class SEOProCookieConsent_Data_Request_UI {
 
         $script = 'assets/js/data-request.js';
         wp_enqueue_script(SEOProCookieConsent_Data_Request::SCRIPT_HANDLE, SEOProCookieConsent::asset_url($script), array(), SEOProCookieConsent_Setup::asset_version($script), true);
+        $turnstile = SEOProCookieConsent_Data_Request_Turnstile::config();
         wp_add_inline_script(
             SEOProCookieConsent_Data_Request::SCRIPT_HANDLE,
             'window.spccDataRequest=' . wp_json_encode(array(
-                'endpoint' => esc_url_raw(rest_url(SEOProCookieConsent_Data_Request::REST_NAMESPACE . SEOProCookieConsent_Data_Request::REST_ROUTE)),
-                'cookie'   => SEOProCookieConsent_Consent::COOKIE,
-                'records'  => SEOProCookieConsent_Consent::enabled() && (bool) SEOProCookieConsent_Settings::get('consent_records'),
-                'i18n'     => array(
-                    'sending'     => __('Sending request…', 'seoprocookieconsent'),
-                    'needType'    => __('Please select at least one request type.', 'seoprocookieconsent'),
-                    'needConfirm' => __('Please tick the confirmation box before submitting.', 'seoprocookieconsent'),
-                    'failed'      => __('Could not submit your request. Please check your details and try again.', 'seoprocookieconsent'),
+                'endpoint'        => esc_url_raw(rest_url(SEOProCookieConsent_Data_Request::REST_NAMESPACE . SEOProCookieConsent_Data_Request::REST_ROUTE)),
+                'cookie'          => SEOProCookieConsent_Consent::COOKIE,
+                'records'         => SEOProCookieConsent_Consent::enabled() && (bool) SEOProCookieConsent_Settings::get('consent_records'),
+                'turnstileSuffix' => '' !== $turnstile['site_key'] ? SEOProCookieConsent_Data_Request_Turnstile::WIDGET_SUFFIX : '',
+                'i18n'            => array(
+                    'sending'      => __('Sending request…', 'seoprocookieconsent'),
+                    'needType'     => __('Please select at least one request type.', 'seoprocookieconsent'),
+                    'needOtherRel' => __('Please specify your relationship when selecting "Other".', 'seoprocookieconsent'),
+                    'needConfirm'  => __('Please tick the confirmation box before submitting.', 'seoprocookieconsent'),
+                    'failed'       => __('Could not submit your request. Please check your details and try again.', 'seoprocookieconsent'),
                 ),
             )) . ';',
             'before'
         );
-        if ('' !== self::turnstile_site_key() && function_exists('cfturnstile_script_enqueue')) {
-            cfturnstile_script_enqueue();
-        }
+        SEOProCookieConsent_Data_Request_Turnstile::enqueue($turnstile);
     }
 
     /**
@@ -147,14 +168,27 @@ final class SEOProCookieConsent_Data_Request_UI {
      */
     private static function render_intro($intro) {
         if ($intro) {
-            echo '<p class="spcc-dsar__intro">' . esc_html__('Use this form to ask for a copy of your personal data, have it corrected, restrict or object to how it is used, or request deletion. We will first email you a one-time link to confirm your email address, and may ask for proportionate proof of identity (or signed written permission for someone else) before releasing or deleting personal data. We reply without undue delay and within four weeks.', 'seoprocookieconsent') . '</p>';
+            echo '<p class="spcc-dsar__intro">' . esc_html__('Use this form to ask for a copy of your personal data, have it corrected, restrict or object to how it is used, or request deletion. Confirming your email only verifies access to that inbox: we never release, change or delete personal data until we have verified your identity — and signed written authorisation if you are acting for someone else (including a spouse or relative). We reply without undue delay and within four weeks.', 'seoprocookieconsent') . '</p>';
         }
+        $contact_url    = self::contact_page_url();
         $explicit_email = sanitize_email((string) SEOProCookieConsent_Settings::get('data_request_email'));
-        $noscript       = '' !== $explicit_email
-            /* translators: %s: contact email address. */
-            ? sprintf(__('JavaScript is needed to send this form online. You can email your request directly to %s.', 'seoprocookieconsent'), $explicit_email)
-            : __('JavaScript is needed to send this form online. Please contact us using the details in our privacy policy.', 'seoprocookieconsent');
-        echo '<noscript><p class="spcc-dsar__noscript">' . esc_html($noscript) . '</p></noscript>';
+        if ('' !== $contact_url) {
+            $link = '<a href="' . esc_url($contact_url) . '">' . esc_html__('our Contact page', 'seoprocookieconsent') . '</a>';
+            echo '<noscript><p class="spcc-dsar__noscript">' . sprintf(
+                /* translators: %s: HTML link to the site Contact page. */
+                esc_html__('JavaScript is needed to send this form online. You can reach us through %s.', 'seoprocookieconsent'),
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped HTML anchor built above.
+                $link
+            ) . '</p></noscript>';
+        } elseif ('' !== $explicit_email) {
+            echo '<noscript><p class="spcc-dsar__noscript">' . esc_html(sprintf(
+                /* translators: %s: contact email address. */
+                __('JavaScript is needed to send this form online. You can email your request directly to %s.', 'seoprocookieconsent'),
+                $explicit_email
+            )) . '</p></noscript>';
+        } else {
+            echo '<noscript><p class="spcc-dsar__noscript">' . esc_html__('JavaScript is needed to send this form online. Please contact us using the details in our privacy policy.', 'seoprocookieconsent') . '</p></noscript>';
+        }
     }
 
     /** Render honeypot, self/third-party radios and conditional data-subject fields. */
@@ -207,6 +241,10 @@ final class SEOProCookieConsent_Data_Request_UI {
                     <label class="spcc-dsar__choice"><input type="checkbox" name="relationships[]" value="<?php echo esc_attr($value); ?>" /><span><?php echo esc_html($label); ?></span></label>
                 <?php endforeach; ?>
             </div>
+            <div class="spcc-dsar__field spcc-dsar__relationship-other" hidden>
+                <label for="spcc-dsar-relationship-other"><?php esc_html_e('Please specify your relationship', 'seoprocookieconsent'); ?> <span class="spcc-dsar__req" aria-hidden="true">*</span></label>
+                <input type="text" id="spcc-dsar-relationship-other" name="relationship_other" maxlength="200" autocomplete="off" />
+            </div>
         </fieldset>
         <?php
     }
@@ -246,10 +284,7 @@ final class SEOProCookieConsent_Data_Request_UI {
 
     /** Render Turnstile widget, declaration, retention summary, submit button and live status. */
     private static function render_footer_section() {
-        $turnstile_key = self::turnstile_site_key();
-        if ('' !== $turnstile_key) {
-            echo '<div class="spcc-dsar__turnstile"><div class="cf-turnstile" data-sitekey="' . esc_attr($turnstile_key) . '"></div></div>';
-        }
+        SEOProCookieConsent_Data_Request_Turnstile::render_widget(SEOProCookieConsent_Data_Request_Turnstile::config());
         ?>
         <div class="spcc-dsar__field">
             <label class="spcc-dsar__choice">

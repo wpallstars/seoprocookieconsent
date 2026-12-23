@@ -130,16 +130,22 @@ final class SEOProCookieConsent_Data_Requests_Page {
             return;
         }
         $messages = array(
-            'updated'                => array('success', __('Request updated.', 'seoprocookieconsent')),
-            'id_requested'           => array('success', __('Proof-of-identity email sent and 4-week deadline paused.', 'seoprocookieconsent')),
-            'proof_verified'         => array('success', __('Identity marked verified and 4-week deadline resumed.', 'seoprocookieconsent')),
-            'wp_export_created'      => array('success', __('WordPress Export Personal Data request created. Run the export under Tools → Export Personal Data.', 'seoprocookieconsent')),
-            'wp_erase_created'       => array('success', __('WordPress Erase Personal Data request created. Complete erasure under Tools → Erase Personal Data.', 'seoprocookieconsent')),
-            'confirm_erase_required' => array('warning', __('Tick the verification safeguard checkbox before creating a WordPress erasure request.', 'seoprocookieconsent')),
-            'wp_error'               => array('warning', __('Could not create the WordPress privacy request (a matching open request may already exist under Tools → Export/Erase Personal Data).', 'seoprocookieconsent')),
-            'mail_failed'            => array('warning', __('Status updated, but the email could not be sent. Check your site mail settings.', 'seoprocookieconsent')),
-            'update_failed'          => array('warning', __('Could not update this request.', 'seoprocookieconsent')),
-            'not_found'              => array('warning', __('Request not found.', 'seoprocookieconsent')),
+            'updated'                    => array('success', __('Request updated.', 'seoprocookieconsent')),
+            'cleanup_done'               => array('success', __('Retention cleanup ran and updated the last-run record.', 'seoprocookieconsent')),
+            'id_requested'               => array('success', __('Proof-of-identity email sent and 4-week deadline paused.', 'seoprocookieconsent')),
+            'proof_verified'             => array('success', __('Identity marked verified and 4-week deadline resumed.', 'seoprocookieconsent')),
+            'wp_export_created'          => array('success', __('WordPress Export Personal Data request created. Run the export under Tools → Export Personal Data.', 'seoprocookieconsent')),
+            'wp_erase_created'           => array('success', __('WordPress Erase Personal Data request created. Complete erasure under Tools → Erase Personal Data.', 'seoprocookieconsent')),
+            'verify_identity_first'      => array('warning', __('Mark requester identity and authority verified before creating a WordPress export or erasure request.', 'seoprocookieconsent')),
+            'confirm_verify_required'    => array('warning', __('Tick all required identity and authority confirmation boxes before marking this request verified.', 'seoprocookieconsent')),
+            'confirm_export_required'    => array('warning', __('Tick the verification safeguard checkbox before creating a WordPress export request.', 'seoprocookieconsent')),
+            'confirm_erase_required'     => array('warning', __('Tick the verification safeguard checkbox before creating a WordPress erasure request.', 'seoprocookieconsent')),
+            'confirm_authority_required' => array('warning', __('Confirm signed written third-party authorisation before exporting or erasing another person\'s data.', 'seoprocookieconsent')),
+            'verify_before_complete'     => array('warning', __('Verify identity before marking a fulfilled request completed, or select a closure/refusal reason if no personal data was disclosed or deleted.', 'seoprocookieconsent')),
+            'wp_error'                   => array('warning', __('Could not create the WordPress privacy request (a matching open request may already exist under Tools → Export/Erase Personal Data).', 'seoprocookieconsent')),
+            'mail_failed'                => array('warning', __('Status updated, but the email could not be sent. Check your site mail settings.', 'seoprocookieconsent')),
+            'update_failed'              => array('warning', __('Could not update this request.', 'seoprocookieconsent')),
+            'not_found'                  => array('warning', __('Request not found.', 'seoprocookieconsent')),
         );
         if (!isset($messages[$code])) {
             return;

@@ -437,6 +437,11 @@ Deleting the plugin removes its settings (on multisite, every site's and the net
 
 ## Changelog
 
+### Unreleased
+
+- New: **Personal data requests (DSAR)** adds a conditional "Other" relationship specify field (validated, displayed, exported to CSV and scrubbed with personal details), automatic multi-source **Cloudflare Turnstile** protection (Simple Cloudflare Turnstile 1.44+ explicit render queue, Fluent Forms, FluentAuth or custom filter, verified server-side via Cloudflare `siteverify`), Contact page fallbacks instead of unconfigured email addresses, observable **Retention & cron health** telemetry with a manual **Run retention cleanup now** control and `wp seoprocookieconsent requests cleanup|health`, strict server-side identity and third-party signed-authority verification gates on both WordPress Export and Erase handoffs, clickable **FluentCRM** and **Fluent Support** record matching, automatic **FluentCRM** compliance hold tagging (`dsar-verification-required`, never creating marketing subscribers), and automatic **Fluent Support** verification tickets with private internal agent verification checklists.
+- Fixed: load `SEOProCookieConsent_Thumbnails` before settings migrations so upgrading a site with **Keep consent records** active no longer fails with a missing class (#280).
+
 ### 1.1.1
 
 - Fixed: **Personal data requests (DSAR)** feature class (`SEOProCookieConsent_Data_Request`) now extends `SEOProCookieConsent_Feature` so the feature registers its settings card, REST intake route, `seoprocookieconsent/data-request` block, `[spcc_data_request]` shortcode, and **Tools → Personal Data Requests** admin screen as intended, with a release preflight guard to catch missing feature inheritance.

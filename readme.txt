@@ -93,7 +93,7 @@ GitHub releases are the stable beta channel: each version comes out there first.
 
 == External services ==
 
-With Cookie consent on, WP-Cron fetches thumbnails for embedded videos: YouTube images from i.ytimg.com; Vimeo metadata from vimeo.com and images from i.vimeocdn.com. Requests send the video ID and server IP, not visitor data. Images stay in local uploads; failures retry after a day. Disabling Cookie consent stops new downloads. Unavailable thumbnails show a generic video picture. YouTube privacy: https://policies.google.com/privacy ; Vimeo privacy: https://vimeo.com/privacy
+With Cookie consent on, WP-Cron fetches video thumbnails from i.ytimg.com (YouTube), vimeo.com and i.vimeocdn.com (Vimeo) using only the video ID and server IP; images stay in local uploads. With Personal data requests and Cloudflare Turnstile keys configured, the form loads Cloudflare Turnstile and verifies tokens via challenges.cloudflare.com/turnstile/v0/siteverify. Privacy: https://policies.google.com/privacy , https://vimeo.com/privacy , https://www.cloudflare.com/privacypolicy/
 
 == Screenshots ==
 
@@ -105,11 +105,11 @@ With Cookie consent on, WP-Cron fetches thumbnails for embedded videos: YouTube 
 
 == Changelog ==
 
+= Unreleased =
+* New: Personal data requests adds conditional "Other" relationship input, multi-source Cloudflare Turnstile, strict Export/Erase identity & authority gates, FluentCRM hold tags, Fluent Support verification tickets, Contact page fallbacks and retention cron health.
+* Fixed: Load SEOProCookieConsent_Thumbnails early during DB upgrades with consent records active (#280).
+
 = 1.1.1 =
 * Fixed: Personal data requests (DSAR) feature now extends SEOProCookieConsent_Feature so its settings, block, shortcode, REST intake and Tools → Personal Data Requests screen register properly (#278).
-
-= 1.1.0 =
-* New: Personal data requests (DSAR) form block and shortcode with signed email verification, Tools → Personal Data Requests queue, 4-week SLA pauses, anti-spoofing checks, WordPress Export/Erase links and retention scrubbing (#275).
-* Improved: Privacy policy and Terms expand ISO country codes, link contact/registration URLs, add optional registration/certificate/complaints links and privacy-first technology section, and link dynamically to the DSAR form (#275).
 
 Every change: changelog.txt.

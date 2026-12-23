@@ -785,6 +785,12 @@
     gap: 4px;
 }
 
+.spcc-dsar__other[hidden],
+.spcc-dsar__consent-id[hidden],
+.spcc-dsar__relationship-other[hidden] {
+    display: none;
+}
+
 .spcc-dsar__field > label {
     font-weight: 600;
     color: var(--spcc-strong);

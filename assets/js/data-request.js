@@ -76,6 +76,7 @@
             on_behalf_of: behalf ? behalf.value : 'self',
             request_types: checkedValues(form, 'request_types[]'),
             relationships: checkedValues(form, 'relationships[]'),
+            relationship_other: fieldValue(form, 'input[name="relationship_other"]'),
             requester_name: fieldValue(form, 'input[name="requester_name"]'),
             requester_email: fieldValue(form, 'input[name="requester_email"]'),
             requester_phone: fieldValue(form, 'input[name="requester_phone"]'),
@@ -130,10 +131,69 @@
         }
     }
 
+    function toggleRelationshipOther(form) {
+        var box = form.querySelector('input[name="relationships[]"][value="other"]');
+        var wrap = form.querySelector('.spcc-dsar__relationship-other');
+        var input = form.querySelector('input[name="relationship_other"]');
+        var checked = !!(box && box.checked);
+        if (wrap) {
+            wrap.hidden = !checked;
+        }
+        if (input) {
+            input.required = checked;
+            if (!checked) {
+                input.value = '';
+            }
+        }
+    }
+
+    function initTurnstile(form) {
+        var widget = form.querySelector('.cf-turnstile');
+        if (!widget) {
+            return;
+        }
+        if (cfg.turnstileSuffix) {
+            window.cfturnstileQueue = window.cfturnstileQueue || [];
+            if (window.cfturnstileQueue.indexOf(cfg.turnstileSuffix) === -1) {
+                window.cfturnstileQueue.push(cfg.turnstileSuffix);
+            }
+            if (typeof window.cfturnstileRender === 'function') {
+                window.cfturnstileRender();
+                return;
+            }
+        }
+        var attempts = 0;
+        var timer = window.setInterval(function () {
+            attempts += 1;
+            if (widget.querySelector('iframe, input[name="cf-turnstile-response"]')) {
+                window.clearInterval(timer);
+                return;
+            }
+            if (window.turnstile && typeof window.turnstile.render === 'function') {
+                window.clearInterval(timer);
+                try {
+                    window.turnstile.render(widget, {
+                        sitekey: widget.getAttribute('data-sitekey') || '',
+                        theme: widget.getAttribute('data-theme') || 'auto',
+                        action: widget.getAttribute('data-action') || 'spcc_data_request'
+                    });
+                } catch (e) {
+                    // Ignore duplicate explicit render attempts.
+                }
+            } else if (attempts >= 40) {
+                window.clearInterval(timer);
+            }
+        }, 250);
+    }
+
     function sendRequest(form, status, submit, state) {
         var payload = collectPayload(form, state.loadedAt);
         if (!payload.request_types.length) {
             setStatus(status, i18n('needType', 'Please choose at least one request type.'), 'error');
+            return;
+        }
+        if (payload.relationships.indexOf('other') !== -1 && !payload.relationship_other.trim()) {
+            setStatus(status, i18n('needOtherRel', 'Please specify your relationship when selecting "Other".'), 'error');
             return;
         }
         var confirmBox = form.querySelector('input[name="confirm"]');
@@ -166,6 +226,7 @@
                 if (res.ok && res.body && res.body.message) {
                     form.reset();
                     toggleBehalf(form);
+                    toggleRelationshipOther(form);
                     state.loadedAt = Date.now();
                     setStatus(status, res.body.message, 'success');
                 } else {
@@ -200,6 +261,15 @@
             });
         }
         toggleBehalf(form);
+
+        var otherRel = form.querySelector('input[name="relationships[]"][value="other"]');
+        if (otherRel) {
+            otherRel.addEventListener('change', function () {
+                toggleRelationshipOther(form);
+            });
+        }
+        toggleRelationshipOther(form);
+        initTurnstile(form);
 
         form.addEventListener('submit', function (event) {
             event.preventDefault();

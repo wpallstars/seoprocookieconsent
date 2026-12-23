@@ -40,6 +40,7 @@ function seoprocookieconsent_uninstall_site() {
     delete_option('seoprocookieconsent_records_schema');
     wp_clear_scheduled_hook('seoprocookieconsent_records_cleanup');
     delete_option('seoprocookieconsent_data_requests_schema');
+    delete_option('seoprocookieconsent_data_requests_last_cleanup');
     wp_clear_scheduled_hook('seoprocookieconsent_data_requests_cleanup');
 
     $tables = array(
