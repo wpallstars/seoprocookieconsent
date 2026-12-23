@@ -24,13 +24,8 @@ final class SEOProCookieConsent_Data_Requests_Actions {
         }
         check_admin_referer(SEOProCookieConsent_Data_Requests_Page::ACTION);
 
-        $id   = isset($_POST['request_id']) ? absint($_POST['request_id']) : 0;
-        $op   = isset($_POST['operation']) ? sanitize_key(wp_unslash($_POST['operation'])) : '';
-        if ('run_cleanup' === $op) {
-            SEOProCookieConsent_Data_Request_Lifecycle::cleanup();
-            self::redirect(array(SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'cleanup_done'));
-            return;
-        }
+        $id  = isset($_POST['request_id']) ? absint($_POST['request_id']) : 0;
+        $op  = self::post_key('operation', '');
         $row = SEOProCookieConsent_Data_Request_Store::get($id);
         if (!$row) {
             self::redirect(array(SEOProCookieConsent_Data_Requests_Page::NOTICE_ARG => 'not_found'));
@@ -198,9 +193,9 @@ final class SEOProCookieConsent_Data_Requests_Actions {
      */
     private static function read_update_input(array $row) {
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- verified in handle_post().
-        $status      = isset($_POST['status']) ? sanitize_key(wp_unslash($_POST['status'])) : (string) $row['status'];
-        $id_status   = isset($_POST['identity_status']) ? sanitize_key(wp_unslash($_POST['identity_status'])) : (string) $row['identity_status'];
-        $reason      = isset($_POST['outcome_reason']) ? sanitize_key(wp_unslash($_POST['outcome_reason'])) : '';
+        $status      = self::post_key('status', (string) $row['status']);
+        $id_status   = self::post_key('identity_status', (string) $row['identity_status']);
+        $reason      = self::post_key('outcome_reason', '');
         $extend_days = isset($_POST['extend_days']) ? absint($_POST['extend_days']) : 0;
         $note        = isset($_POST['admin_note']) ? sanitize_textarea_field(wp_unslash($_POST['admin_note'])) : '';
         $send_reply  = !empty($_POST['send_reply']);
@@ -218,6 +213,18 @@ final class SEOProCookieConsent_Data_Requests_Actions {
             'note'       => $note,
             'send_reply' => $send_reply,
         );
+    }
+
+    /**
+     * Read and sanitize a POST key string with fallback.
+     *
+     * @param string $field   POST key name.
+     * @param string $default Fallback value.
+     * @return string
+     */
+    private static function post_key($field, $default) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in handle_post().
+        return isset($_POST[$field]) ? sanitize_key(wp_unslash($_POST[$field])) : $default;
     }
 
     /**

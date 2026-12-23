@@ -32,6 +32,18 @@ final class SEOProCookieConsent_Data_Requests_Page {
         add_filter('seoprocookieconsent_admin_theme_screens', array(__CLASS__, 'theme_screens'));
         add_filter('removable_query_args', array(__CLASS__, 'removable_args'));
         add_action('admin_post_' . self::ACTION, array('SEOProCookieConsent_Data_Requests_Actions', 'handle_post'));
+        add_action('admin_post_seoprocookieconsent_data_requests_cleanup', array(__CLASS__, 'handle_cleanup'));
+    }
+
+    /** Handle manual on-demand retention cleanup from the list screen. */
+    public static function handle_cleanup() {
+        if (!current_user_can('manage_options') || is_network_admin()) {
+            wp_die(esc_html__('You cannot manage personal data requests.', 'seoprocookieconsent'), '', array('response' => 403));
+        }
+        check_admin_referer('seoprocookieconsent_data_requests_cleanup');
+        SEOProCookieConsent_Data_Request_Lifecycle::cleanup();
+        wp_safe_redirect(add_query_arg(array('page' => self::PAGE, self::NOTICE_ARG => 'cleanup_done'), admin_url('tools.php')));
+        exit;
     }
 
     /** Add Tools → Personal Data Requests (site admin only). */

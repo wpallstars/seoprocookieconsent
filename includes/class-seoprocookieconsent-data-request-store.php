@@ -118,40 +118,52 @@ final class SEOProCookieConsent_Data_Request_Store {
      */
     public static function create(array $data) {
         global $wpdb;
-        if (!self::ready()) {
-            self::sync();
-        }
+        self::sync();
         if (!self::ready()) {
             return new WP_Error('spcc_dsar_unavailable', __('Personal data request storage is not ready yet.', 'seoprocookieconsent'), array('status' => 503));
         }
 
-        $now   = time();
-        $token = self::random_hex(32);
-        $audit = array(array('time' => $now, 'actor' => 'requester', 'event' => 'submitted', 'note' => 'Verification email queued.'));
-        $row   = array(
-            'reference'         => 'DSAR-' . gmdate('Y', $now) . '-' . strtoupper(self::random_hex(4)),
-            'status'            => 'unverified',
-            'created_at'        => $now,
-            'updated_at'        => $now,
-            'verified_at'       => 0,
-            'verify_token_hash' => hash('sha256', $token),
-            'verify_expires_at' => $now + self::VERIFY_TTL,
-            'due_at'            => 0,
-            'paused_at'         => 0,
-            'paused_seconds'    => 0,
-            'completed_at'      => 0,
-            'scrubbed_at'       => 0,
-            'on_behalf_of'      => 'other' === ($data['on_behalf_of'] ?? '') ? 'other' : 'self',
-            'requester_name'    => (string) ($data['requester_name'] ?? ''),
-            'requester_email'   => (string) ($data['requester_email'] ?? ''),
-            'requester_phone'   => (string) ($data['requester_phone'] ?? ''),
-            'subject_name'      => (string) ($data['subject_name'] ?? ''),
-            'subject_email'     => (string) ($data['subject_email'] ?? ''),
-            'consent_id'        => (string) ($data['consent_id'] ?? ''),
-            'request_types'      => (string) wp_json_encode(array_values((array) ($data['request_types'] ?? array()))),
-            'relationships'      => (string) wp_json_encode(array_values((array) ($data['relationships'] ?? array()))),
-            'relationship_other' => (string) ($data['relationship_other'] ?? ''),
-            'notes'              => (string) ($data['notes'] ?? ''),
+        $now      = time();
+        $token    = self::random_hex(32);
+        $audit    = array(array('time' => $now, 'actor' => 'requester', 'event' => 'submitted', 'note' => 'Verification email queued.'));
+        $defaults = array(
+            'on_behalf_of'       => 'self',
+            'requester_name'     => '',
+            'requester_email'    => '',
+            'requester_phone'    => '',
+            'subject_name'       => '',
+            'subject_email'      => '',
+            'consent_id'         => '',
+            'request_types'      => array(),
+            'relationships'      => array(),
+            'relationship_other' => '',
+            'notes'              => '',
+        );
+        $in  = array_merge($defaults, $data);
+        $row = array(
+            'reference'          => 'DSAR-' . gmdate('Y', $now) . '-' . strtoupper(self::random_hex(4)),
+            'status'             => 'unverified',
+            'created_at'         => $now,
+            'updated_at'         => $now,
+            'verified_at'        => 0,
+            'verify_token_hash'  => hash('sha256', $token),
+            'verify_expires_at'  => $now + self::VERIFY_TTL,
+            'due_at'             => 0,
+            'paused_at'          => 0,
+            'paused_seconds'     => 0,
+            'completed_at'       => 0,
+            'scrubbed_at'        => 0,
+            'on_behalf_of'       => 'other' === $in['on_behalf_of'] ? 'other' : 'self',
+            'requester_name'     => (string) $in['requester_name'],
+            'requester_email'    => (string) $in['requester_email'],
+            'requester_phone'    => (string) $in['requester_phone'],
+            'subject_name'       => (string) $in['subject_name'],
+            'subject_email'      => (string) $in['subject_email'],
+            'consent_id'         => (string) $in['consent_id'],
+            'request_types'      => (string) wp_json_encode(array_values((array) $in['request_types'])),
+            'relationships'      => (string) wp_json_encode(array_values((array) $in['relationships'])),
+            'relationship_other' => (string) $in['relationship_other'],
+            'notes'              => (string) $in['notes'],
             'identity_status'    => 'unverified',
             'outcome_reason'     => '',
             'wp_export_id'       => 0,

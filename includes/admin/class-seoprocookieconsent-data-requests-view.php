@@ -43,7 +43,7 @@ final class SEOProCookieConsent_Data_Requests_View {
             </div>
         </div>
         <?php
-        self::render_callouts($row, $scrubbed, $matches);
+        SEOProCookieConsent_Data_Requests_Cards::render_callouts($row, $scrubbed, $matches);
         echo '<div class="spcc-dsar-admin__grid">';
         self::render_details_card($row, $scrubbed);
         if (!$scrubbed) {
@@ -57,30 +57,6 @@ final class SEOProCookieConsent_Data_Requests_View {
             echo '</div>';
         }
         self::render_audit_card($row);
-    }
-
-    /**
-     * Render anti-spoofing, third-party and zero-match callouts.
-     *
-     * @param array<string,mixed> $row      Hydrated row.
-     * @param bool                $scrubbed Whether personal details were scrubbed.
-     * @param array<string,mixed> $matches  Read-only site matches.
-     */
-    private static function render_callouts(array $row, $scrubbed, array $matches) {
-        if ($scrubbed) {
-            echo '<div class="spcc-dsar-admin__callout"><p>' . esc_html__('Personal details for this completed request have been scrubbed under your retention setting. Only the anonymised statutory compliance record remains.', 'seoprocookieconsent') . '</p></div>';
-            return;
-        }
-        $types = (array) $row['request_types'];
-        if ('other' === $row['on_behalf_of']) {
-            echo '<div class="spcc-dsar-admin__callout spcc-dsar-admin__callout--warning"><p><strong>' . esc_html__('Third-party representative request:', 'seoprocookieconsent') . '</strong> ' . esc_html__('Do not release, alter or delete another person\'s data (including for a spouse or relative) until you receive signed written authorisation from the data subject and verify identity.', 'seoprocookieconsent') . '</p></div>';
-        }
-        if (in_array('erasure', $types, true) || in_array('restriction', $types, true)) {
-            echo '<div class="spcc-dsar-admin__callout spcc-dsar-admin__callout--warning"><p><strong>' . esc_html__('Anti-spoofing & fabricated takedown safeguard:', 'seoprocookieconsent') . '</strong> ' . esc_html__('Confirm the requester owns the personal data before deleting or restricting anything. Watch for grievance or competitor takedown attempts targeting public business listings or another person\'s records. When in doubt, request additional proof of identity first (which pauses the 4-week clock) or decline with a documented reason.', 'seoprocookieconsent') . '</p></div>';
-        }
-        if (0 === (int) ($matches['total_signals'] ?? 0)) {
-            echo '<div class="spcc-dsar-admin__callout"><p><strong>' . esc_html__('No site records matched:', 'seoprocookieconsent') . '</strong> ' . esc_html__('No WordPress account, comments, consent records or connected CRM/form/order records matched this email on this site. Check offline systems or confirm whether this request is misdirected or unfounded before acting.', 'seoprocookieconsent') . '</p></div>';
-        }
     }
 
     /**

@@ -134,9 +134,8 @@ final class SEOProCookieConsent_Data_Requests_List_View {
             </div>
             <?php if (SEOProCookieConsent_Data_Request_Store::ready()) : ?>
                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                    <input type="hidden" name="action" value="<?php echo esc_attr(SEOProCookieConsent_Data_Requests_Page::ACTION); ?>" />
-                    <input type="hidden" name="operation" value="run_cleanup" />
-                    <?php wp_nonce_field(SEOProCookieConsent_Data_Requests_Page::ACTION); ?>
+                    <input type="hidden" name="action" value="seoprocookieconsent_data_requests_cleanup" />
+                    <?php wp_nonce_field('seoprocookieconsent_data_requests_cleanup'); ?>
                     <button type="submit" class="button button-small"><?php esc_html_e('Run retention cleanup now', 'seoprocookieconsent'); ?></button>
                 </form>
             <?php endif; ?>
