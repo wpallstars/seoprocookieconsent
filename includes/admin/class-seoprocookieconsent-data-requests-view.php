@@ -43,7 +43,7 @@ final class SEOProCookieConsent_Data_Requests_View {
             </div>
         </div>
         <?php
-        self::render_callouts($row, $scrubbed, $matches);
+        SEOProCookieConsent_Data_Requests_Cards::render_callouts($row, $scrubbed, $matches);
         echo '<div class="spcc-dsar-admin__grid">';
         self::render_details_card($row, $scrubbed);
         if (!$scrubbed) {
@@ -52,35 +52,11 @@ final class SEOProCookieConsent_Data_Requests_View {
         echo '</div>';
         if (!$scrubbed) {
             echo '<div class="spcc-dsar-admin__grid">';
-            self::render_identity_card($row);
-            self::render_update_card($row);
+            SEOProCookieConsent_Data_Requests_Cards::render_identity_card($row);
+            SEOProCookieConsent_Data_Requests_Cards::render_update_card($row);
             echo '</div>';
         }
         self::render_audit_card($row);
-    }
-
-    /**
-     * Render anti-spoofing, third-party and zero-match callouts.
-     *
-     * @param array<string,mixed> $row      Hydrated row.
-     * @param bool                $scrubbed Whether personal details were scrubbed.
-     * @param array<string,mixed> $matches  Read-only site matches.
-     */
-    private static function render_callouts(array $row, $scrubbed, array $matches) {
-        if ($scrubbed) {
-            echo '<div class="spcc-dsar-admin__callout"><p>' . esc_html__('Personal details for this completed request have been scrubbed under your retention setting. Only the anonymised statutory compliance record remains.', 'seoprocookieconsent') . '</p></div>';
-            return;
-        }
-        $types = (array) $row['request_types'];
-        if ('other' === $row['on_behalf_of']) {
-            echo '<div class="spcc-dsar-admin__callout spcc-dsar-admin__callout--warning"><p><strong>' . esc_html__('Third-party representative request:', 'seoprocookieconsent') . '</strong> ' . esc_html__('Do not release, alter or delete another person\'s data (including for a spouse or relative) until you receive signed written authorisation from the data subject and verify identity.', 'seoprocookieconsent') . '</p></div>';
-        }
-        if (in_array('erasure', $types, true) || in_array('restriction', $types, true)) {
-            echo '<div class="spcc-dsar-admin__callout spcc-dsar-admin__callout--warning"><p><strong>' . esc_html__('Anti-spoofing & fabricated takedown safeguard:', 'seoprocookieconsent') . '</strong> ' . esc_html__('Confirm the requester owns the personal data before deleting or restricting anything. Watch for grievance or competitor takedown attempts targeting public business listings or another person\'s records. When in doubt, request additional proof of identity first (which pauses the 4-week clock) or decline with a documented reason.', 'seoprocookieconsent') . '</p></div>';
-        }
-        if (0 === (int) ($matches['total_signals'] ?? 0)) {
-            echo '<div class="spcc-dsar-admin__callout"><p><strong>' . esc_html__('No site records matched:', 'seoprocookieconsent') . '</strong> ' . esc_html__('No WordPress account, comments, consent records or connected CRM/form/order records matched this email on this site. Check offline systems or confirm whether this request is misdirected or unfounded before acting.', 'seoprocookieconsent') . '</p></div>';
-        }
     }
 
     /**
@@ -110,9 +86,8 @@ final class SEOProCookieConsent_Data_Requests_View {
                     <?php endforeach; ?>
                 </ul></dd>
                 <?php if (!empty($row['relationships'])) : ?>
-                    <?php $rels = array_map(function ($r) use ($rel_labels) { return $rel_labels[$r] ?? (string) $r; }, (array) $row['relationships']); ?>
                     <dt><?php esc_html_e('Relationships', 'seoprocookieconsent'); ?></dt>
-                    <dd><?php echo esc_html(implode(', ', $rels)); ?></dd>
+                    <dd><?php echo esc_html(self::format_relationships($row, $rel_labels, $scrubbed)); ?></dd>
                 <?php endif; ?>
                 <?php if (!$scrubbed && '' !== (string) $row['notes']) : ?>
                     <dt><?php esc_html_e('Requester notes', 'seoprocookieconsent'); ?></dt>
@@ -147,6 +122,27 @@ final class SEOProCookieConsent_Data_Requests_View {
     }
 
     /**
+     * Format relationship labels including optional "Other" detail when not scrubbed.
+     *
+     * @param array<string,mixed>  $row        Hydrated row.
+     * @param array<string,string> $rel_labels Relationship label map.
+     * @param bool                 $scrubbed   Whether PII was scrubbed.
+     * @return string
+     */
+    private static function format_relationships(array $row, array $rel_labels, $scrubbed) {
+        $other = $scrubbed ? '' : trim((string) ($row['relationship_other'] ?? ''));
+        $items = array();
+        foreach ((array) $row['relationships'] as $rel) {
+            $label = $rel_labels[$rel] ?? (string) $rel;
+            if ('other' === $rel && '' !== $other) {
+                $label .= ': ' . $other;
+            }
+            $items[] = $label;
+        }
+        return implode(', ', $items);
+    }
+
+    /**
      * Render read-only site records match summary and WP Core handoff card.
      *
      * @param array<string,mixed> $row     Hydrated row.
@@ -166,7 +162,13 @@ final class SEOProCookieConsent_Data_Requests_View {
                     <li><strong><?php esc_html_e('WooCommerce orders:', 'seoprocookieconsent'); ?></strong> <?php echo esc_html((string) absint($matches['woocommerce'])); ?></li>
                 <?php endif; ?>
                 <?php if (null !== ($matches['fluentcrm'] ?? null)) : ?>
-                    <li><strong><?php esc_html_e('FluentCRM contact:', 'seoprocookieconsent'); ?></strong> <?php echo esc_html((string) $matches['fluentcrm']); ?></li>
+                    <li><strong><?php esc_html_e('FluentCRM contact:', 'seoprocookieconsent'); ?></strong> <?php self::render_fluentcrm_match($matches['fluentcrm']); ?></li>
+                <?php endif; ?>
+                <?php if (null !== ($matches['fluentsupport'] ?? null)) : ?>
+                    <li><strong><?php esc_html_e('Fluent Support customer:', 'seoprocookieconsent'); ?></strong> <?php self::render_fluentsupport_match($matches['fluentsupport']); ?></li>
+                <?php endif; ?>
+                <?php if (!empty($row['support_ticket_id'])) : ?>
+                    <li><strong><?php esc_html_e('DSAR support ticket:', 'seoprocookieconsent'); ?></strong> <a href="<?php echo esc_url(admin_url('admin.php?page=fluent-support#/tickets/' . absint($row['support_ticket_id']) . '/view')); ?>"><?php echo esc_html(sprintf(/* translators: %d: ticket ID. */ __('Ticket #%d', 'seoprocookieconsent'), absint($row['support_ticket_id']))); ?></a></li>
                 <?php endif; ?>
                 <?php if (null !== ($matches['fluentforms'] ?? null)) : ?>
                     <li><strong><?php esc_html_e('Fluent Forms matches:', 'seoprocookieconsent'); ?></strong> <?php echo esc_html((string) absint($matches['fluentforms'])); ?></li>
@@ -174,7 +176,7 @@ final class SEOProCookieConsent_Data_Requests_View {
                 <?php self::echo_consent_match($row, $matches); ?>
             </ul>
             <?php self::render_wp_requests_list((array) ($matches['wp_requests'] ?? array())); ?>
-            <?php self::render_wp_core_bridge($row); ?>
+            <?php SEOProCookieConsent_Data_Requests_Cards::render_wp_core_bridge($row); ?>
         </div>
         <?php
     }
@@ -196,6 +198,48 @@ final class SEOProCookieConsent_Data_Requests_View {
             esc_html((string) $uid),
             esc_html((string) ($user['login'] ?? '')),
             esc_html(implode(', ', (array) ($user['roles'] ?? array())))
+        );
+    }
+
+    /**
+     * Render matched FluentCRM contact link and compliance hold indicator.
+     *
+     * @param array<string,mixed>|string $crm FluentCRM match value.
+     */
+    private static function render_fluentcrm_match($crm) {
+        if (!is_array($crm) || empty($crm['id'])) {
+            esc_html_e('None', 'seoprocookieconsent');
+            return;
+        }
+        $cid = absint($crm['id']);
+        printf(
+            '<a href="%1$s">#%2$s (%3$s)</a>',
+            esc_url(admin_url('admin.php?page=fluentcrm-admin#/subscribers/' . $cid)),
+            esc_html((string) $cid),
+            esc_html((string) ($crm['status'] ?? 'found'))
+        );
+        if (!empty($crm['hold'])) {
+            echo ' <span class="spcc-dsar-admin__tag spcc-dsar-admin__tag--warn">' . esc_html__('DSAR verification hold', 'seoprocookieconsent') . '</span>';
+        }
+    }
+
+    /**
+     * Render matched Fluent Support customer profile link and ticket count.
+     *
+     * @param array<string,mixed>|string $support Fluent Support match value.
+     */
+    private static function render_fluentsupport_match($support) {
+        if (!is_array($support) || empty($support['id'])) {
+            esc_html_e('None', 'seoprocookieconsent');
+            return;
+        }
+        $sid     = absint($support['id']);
+        $tickets = absint($support['tickets'] ?? 0);
+        printf(
+            '<a href="%1$s">#%2$s</a> (%3$s)',
+            esc_url(admin_url('admin.php?page=fluent-support#/customers/' . $sid . '/view')),
+            esc_html((string) $sid),
+            esc_html(sprintf(/* translators: %d: ticket count. */ _n('%d ticket', '%d tickets', $tickets, 'seoprocookieconsent'), $tickets))
         );
     }
 
@@ -239,140 +283,6 @@ final class SEOProCookieConsent_Data_Requests_View {
             );
         }
         echo '</ul>';
-    }
-
-    /**
-     * Render admin-confirmed WordPress Core Export and Erase handoff controls.
-     *
-     * @param array<string,mixed> $row Hydrated row.
-     */
-    private static function render_wp_core_bridge(array $row) {
-        if (!(bool) SEOProCookieConsent_Settings::get('data_request_wp_core')) {
-            return;
-        }
-        $req_id = (string) absint($row['id']);
-        $action = SEOProCookieConsent_Data_Requests_Page::ACTION;
-        ?>
-        <hr />
-        <h4><?php esc_html_e('WordPress Core Export & Erase', 'seoprocookieconsent'); ?></h4>
-        <p class="description"><?php esc_html_e('Creates a confirmed WordPress privacy request for the target email. You still run the actual export or erasure on WordPress\'s Tools screen.', 'seoprocookieconsent'); ?></p>
-        <div class="spcc-dsar-admin__core-actions">
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                <input type="hidden" name="action" value="<?php echo esc_attr($action); ?>" />
-                <input type="hidden" name="request_id" value="<?php echo esc_attr($req_id); ?>" />
-                <input type="hidden" name="operation" value="wp_export" />
-                <?php wp_nonce_field($action); ?>
-                <div class="spcc-dsar-admin__action-row">
-                    <button type="submit" class="button"><?php esc_html_e('Create WP Export Request', 'seoprocookieconsent'); ?></button>
-                    <?php if (!empty($row['wp_export_id'])) : ?>
-                        <a href="<?php echo esc_url(admin_url('export-personal-data.php')); ?>"><?php echo esc_html(sprintf(/* translators: %d: request ID. */ __('Open Export (#%d)', 'seoprocookieconsent'), absint($row['wp_export_id']))); ?></a>
-                    <?php endif; ?>
-                </div>
-            </form>
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" class="spcc-dsar-admin__erase-form">
-                <input type="hidden" name="action" value="<?php echo esc_attr($action); ?>" />
-                <input type="hidden" name="request_id" value="<?php echo esc_attr($req_id); ?>" />
-                <input type="hidden" name="operation" value="wp_erase" />
-                <?php wp_nonce_field($action); ?>
-                <p><label><input type="checkbox" name="confirm_verified_erase" value="1" required /> <?php esc_html_e('I verified the requester\'s identity and authority and confirmed this is not a fabricated or third-party takedown.', 'seoprocookieconsent'); ?></label></p>
-                <div class="spcc-dsar-admin__action-row">
-                    <button type="submit" class="button"><?php esc_html_e('Create WP Erase Request', 'seoprocookieconsent'); ?></button>
-                    <?php if (!empty($row['wp_erase_id'])) : ?>
-                        <a href="<?php echo esc_url(admin_url('erase-personal-data.php')); ?>"><?php echo esc_html(sprintf(/* translators: %d: request ID. */ __('Open Erasure (#%d)', 'seoprocookieconsent'), absint($row['wp_erase_id']))); ?></a>
-                    <?php endif; ?>
-                </div>
-            </form>
-        </div>
-        <?php
-    }
-
-    /**
-     * Render identity proof request and clock resume card.
-     *
-     * @param array<string,mixed> $row Hydrated row.
-     */
-    private static function render_identity_card(array $row) {
-        $req_id = (string) absint($row['id']);
-        $action = SEOProCookieConsent_Data_Requests_Page::ACTION;
-        ?>
-        <div class="spcc-dsar-admin__card">
-            <h3><?php esc_html_e('Identity verification workflow', 'seoprocookieconsent'); ?></h3>
-            <p class="description"><?php esc_html_e('Where you have reasonable doubt about identity or third-party authority, request proportionate proof. The 4-week clock pauses while awaiting proof and resumes automatically once verified.', 'seoprocookieconsent'); ?></p>
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                <input type="hidden" name="action" value="<?php echo esc_attr($action); ?>" />
-                <input type="hidden" name="request_id" value="<?php echo esc_attr($req_id); ?>" />
-                <input type="hidden" name="operation" value="request_id" />
-                <?php wp_nonce_field($action); ?>
-                <p><label for="spcc-id-msg"><?php esc_html_e('Optional extra instruction in the identity-request email', 'seoprocookieconsent'); ?></label></p>
-                <p><textarea id="spcc-id-msg" name="id_message" rows="3" class="large-text" placeholder="<?php esc_attr_e('For example: reply with an invoice number or signed written authorisation from the data subject.', 'seoprocookieconsent'); ?>"></textarea></p>
-                <p><button type="submit" class="button"><?php esc_html_e('Email proof-of-identity request & pause clock', 'seoprocookieconsent'); ?></button></p>
-            </form>
-            <?php if ('awaiting_id' === $row['status'] || 'proof_requested' === $row['identity_status']) : ?>
-                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                    <input type="hidden" name="action" value="<?php echo esc_attr($action); ?>" />
-                    <input type="hidden" name="request_id" value="<?php echo esc_attr($req_id); ?>" />
-                    <input type="hidden" name="operation" value="resume_verified" />
-                    <?php wp_nonce_field($action); ?>
-                    <p><button type="submit" class="button button-primary"><?php esc_html_e('Mark identity verified & resume clock', 'seoprocookieconsent'); ?></button></p>
-                </form>
-            <?php endif; ?>
-        </div>
-        <?php
-    }
-
-    /**
-     * Render status, refusal reason, extension and response card.
-     *
-     * @param array<string,mixed> $row Hydrated row.
-     */
-    private static function render_update_card(array $row) {
-        $req_id = (string) absint($row['id']);
-        $action = SEOProCookieConsent_Data_Requests_Page::ACTION;
-        ?>
-        <div class="spcc-dsar-admin__card">
-            <h3><?php esc_html_e('Update status, outcome or extension', 'seoprocookieconsent'); ?></h3>
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                <input type="hidden" name="action" value="<?php echo esc_attr($action); ?>" />
-                <input type="hidden" name="request_id" value="<?php echo esc_attr($req_id); ?>" />
-                <input type="hidden" name="operation" value="update" />
-                <?php wp_nonce_field($action); ?>
-                <p>
-                    <label for="spcc-dsar-status"><strong><?php esc_html_e('Status', 'seoprocookieconsent'); ?></strong></label><br />
-                    <select id="spcc-dsar-status" name="status">
-                        <?php foreach (SEOProCookieConsent_Data_Requests_List_View::status_labels() as $val => $label) : ?>
-                            <option value="<?php echo esc_attr($val); ?>" <?php selected($row['status'], $val); ?>><?php echo esc_html($label); ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </p>
-                <p>
-                    <label for="spcc-dsar-id-status"><strong><?php esc_html_e('Identity check', 'seoprocookieconsent'); ?></strong></label><br />
-                    <select id="spcc-dsar-id-status" name="identity_status">
-                        <?php foreach (SEOProCookieConsent_Data_Requests_List_View::identity_labels() as $val => $label) : ?>
-                            <option value="<?php echo esc_attr($val); ?>" <?php selected($row['identity_status'], $val); ?>><?php echo esc_html($label); ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </p>
-                <p>
-                    <label for="spcc-dsar-reason"><strong><?php esc_html_e('Refusal / closure reason (optional)', 'seoprocookieconsent'); ?></strong></label><br />
-                    <select id="spcc-dsar-reason" name="outcome_reason">
-                        <?php foreach (SEOProCookieConsent_Data_Requests_List_View::refusal_reasons() as $val => $label) : ?>
-                            <option value="<?php echo esc_attr($val); ?>" <?php selected($row['outcome_reason'], $val); ?>><?php echo esc_html($label); ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </p>
-                <p>
-                    <label for="spcc-dsar-extend"><strong><?php esc_html_e('Extend deadline for complex request (days, 0–60)', 'seoprocookieconsent'); ?></strong></label><br />
-                    <input type="number" id="spcc-dsar-extend" name="extend_days" min="0" max="60" value="0" class="small-text" />
-                </p>
-                <p>
-                    <label for="spcc-dsar-note"><strong><?php esc_html_e('Audit note / message to requester', 'seoprocookieconsent'); ?></strong></label><br />
-                    <textarea id="spcc-dsar-note" name="admin_note" rows="4" class="large-text"></textarea>
-                </p>
-                <p><label><input type="checkbox" name="send_reply" value="1" /> <?php esc_html_e('Email this note to the requester', 'seoprocookieconsent'); ?></label></p>
-                <p><button type="submit" class="button button-primary"><?php esc_html_e('Save update', 'seoprocookieconsent'); ?></button></p>
-            </form>
-        </div>
-        <?php
     }
 
     /**

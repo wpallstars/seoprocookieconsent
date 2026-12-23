@@ -94,6 +94,7 @@ final class SEOProCookieConsent_Data_Request_Matcher {
             'wp_requests'     => array(),
             'woocommerce'     => null,
             'fluentcrm'       => null,
+            'fluentsupport'   => null,
             'fluentforms'     => null,
             'total_signals'   => 0,
         );
@@ -124,6 +125,9 @@ final class SEOProCookieConsent_Data_Request_Matcher {
         $row = SEOProCookieConsent_Data_Request_Store::get($id);
         if (!$row || !empty($row['scrubbed_at'])) {
             return new WP_Error('spcc_dsar_not_found', __('Request not found or already scrubbed.', 'seoprocookieconsent'));
+        }
+        if ('proof_verified' !== (string) ($row['identity_status'] ?? '')) {
+            return new WP_Error('spcc_dsar_unverified_identity', __('Verify requester identity and authority before creating a WordPress export or erasure request.', 'seoprocookieconsent'));
         }
         $email = self::target_email($row);
         if (!is_email($email)) {
@@ -176,8 +180,12 @@ final class SEOProCookieConsent_Data_Request_Matcher {
         if (is_int($summary['woocommerce']) && $summary['woocommerce'] > 0) {
             ++$summary['total_signals'];
         }
-        $summary['fluentcrm'] = self::match_fluentcrm($email);
-        if (is_string($summary['fluentcrm']) && 'none' !== $summary['fluentcrm']) {
+        $summary['fluentcrm'] = SEOProCookieConsent_Data_Request_CRM::match_contact($email);
+        if (is_array($summary['fluentcrm'])) {
+            ++$summary['total_signals'];
+        }
+        $summary['fluentsupport'] = SEOProCookieConsent_Data_Request_Support::match_customer($email);
+        if (is_array($summary['fluentsupport'])) {
             ++$summary['total_signals'];
         }
         $summary['fluentforms'] = self::match_fluentforms($email);
@@ -202,24 +210,6 @@ final class SEOProCookieConsent_Data_Request_Matcher {
             return (int) $orders->total;
         }
         return is_array($orders) ? count($orders) : 0;
-    }
-
-    /**
-     * Check FluentCRM subscriber status when FluentCRM is active.
-     *
-     * @param string $email Target email.
-     * @return string|null
-     */
-    private static function match_fluentcrm($email) {
-        if (!class_exists('FluentCrm\App\Models\Subscriber')) {
-            return null;
-        }
-        try {
-            $contact = \FluentCrm\App\Models\Subscriber::where('email', $email)->first();
-            return $contact ? (string) ($contact->status ?? 'found') : 'none';
-        } catch (\Throwable $e) {
-            return null;
-        }
     }
 
     /**

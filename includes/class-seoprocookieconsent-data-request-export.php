@@ -86,13 +86,23 @@ final class SEOProCookieConsent_Data_Request_Export {
      * @return array<int,string>
      */
     private static function format_row(array $row) {
+        $rels      = (array) $row['relationships'];
+        $rel_other = trim((string) ($row['relationship_other'] ?? ''));
+        if ('' !== $rel_other) {
+            $rels = array_map(
+                function ($r) use ($rel_other) {
+                    return 'other' === $r ? 'other: ' . $rel_other : (string) $r;
+                },
+                $rels
+            );
+        }
         return array(
             self::csv_safe((string) $row['reference']),
             self::csv_safe((string) $row['status']),
             self::csv_safe((string) $row['identity_status']),
             self::csv_safe((string) $row['on_behalf_of']),
             self::csv_safe(implode(', ', (array) $row['request_types'])),
-            self::csv_safe(implode(', ', (array) $row['relationships'])),
+            self::csv_safe(implode(', ', $rels)),
             self::csv_safe((string) $row['requester_name']),
             self::csv_safe((string) $row['requester_email']),
             self::csv_safe((string) $row['subject_email']),

@@ -32,6 +32,18 @@ final class SEOProCookieConsent_Data_Requests_Page {
         add_filter('seoprocookieconsent_admin_theme_screens', array(__CLASS__, 'theme_screens'));
         add_filter('removable_query_args', array(__CLASS__, 'removable_args'));
         add_action('admin_post_' . self::ACTION, array('SEOProCookieConsent_Data_Requests_Actions', 'handle_post'));
+        add_action('admin_post_seoprocookieconsent_data_requests_cleanup', array(__CLASS__, 'handle_cleanup'));
+    }
+
+    /** Handle manual on-demand retention cleanup from the list screen. */
+    public static function handle_cleanup() {
+        if (!current_user_can('manage_options') || is_network_admin()) {
+            wp_die(esc_html__('You cannot manage personal data requests.', 'seoprocookieconsent'), '', array('response' => 403));
+        }
+        check_admin_referer('seoprocookieconsent_data_requests_cleanup');
+        SEOProCookieConsent_Data_Request_Lifecycle::cleanup();
+        wp_safe_redirect(add_query_arg(array('page' => self::PAGE, self::NOTICE_ARG => 'cleanup_done'), admin_url('tools.php')));
+        exit;
     }
 
     /** Add Tools → Personal Data Requests (site admin only). */
@@ -130,16 +142,22 @@ final class SEOProCookieConsent_Data_Requests_Page {
             return;
         }
         $messages = array(
-            'updated'                => array('success', __('Request updated.', 'seoprocookieconsent')),
-            'id_requested'           => array('success', __('Proof-of-identity email sent and 4-week deadline paused.', 'seoprocookieconsent')),
-            'proof_verified'         => array('success', __('Identity marked verified and 4-week deadline resumed.', 'seoprocookieconsent')),
-            'wp_export_created'      => array('success', __('WordPress Export Personal Data request created. Run the export under Tools → Export Personal Data.', 'seoprocookieconsent')),
-            'wp_erase_created'       => array('success', __('WordPress Erase Personal Data request created. Complete erasure under Tools → Erase Personal Data.', 'seoprocookieconsent')),
-            'confirm_erase_required' => array('warning', __('Tick the verification safeguard checkbox before creating a WordPress erasure request.', 'seoprocookieconsent')),
-            'wp_error'               => array('warning', __('Could not create the WordPress privacy request (a matching open request may already exist under Tools → Export/Erase Personal Data).', 'seoprocookieconsent')),
-            'mail_failed'            => array('warning', __('Status updated, but the email could not be sent. Check your site mail settings.', 'seoprocookieconsent')),
-            'update_failed'          => array('warning', __('Could not update this request.', 'seoprocookieconsent')),
-            'not_found'              => array('warning', __('Request not found.', 'seoprocookieconsent')),
+            'updated'                    => array('success', __('Request updated.', 'seoprocookieconsent')),
+            'cleanup_done'               => array('success', __('Retention cleanup ran and updated the last-run record.', 'seoprocookieconsent')),
+            'id_requested'               => array('success', __('Proof-of-identity email sent and 4-week deadline paused.', 'seoprocookieconsent')),
+            'proof_verified'             => array('success', __('Identity marked verified and 4-week deadline resumed.', 'seoprocookieconsent')),
+            'wp_export_created'          => array('success', __('WordPress Export Personal Data request created. Run the export under Tools → Export Personal Data.', 'seoprocookieconsent')),
+            'wp_erase_created'           => array('success', __('WordPress Erase Personal Data request created. Complete erasure under Tools → Erase Personal Data.', 'seoprocookieconsent')),
+            'verify_identity_first'      => array('warning', __('Mark requester identity and authority verified before creating a WordPress export or erasure request.', 'seoprocookieconsent')),
+            'confirm_verify_required'    => array('warning', __('Tick all required identity and authority confirmation boxes before marking this request verified.', 'seoprocookieconsent')),
+            'confirm_export_required'    => array('warning', __('Tick the verification safeguard checkbox before creating a WordPress export request.', 'seoprocookieconsent')),
+            'confirm_erase_required'     => array('warning', __('Tick the verification safeguard checkbox before creating a WordPress erasure request.', 'seoprocookieconsent')),
+            'confirm_authority_required' => array('warning', __('Confirm signed written third-party authorisation before exporting or erasing another person\'s data.', 'seoprocookieconsent')),
+            'verify_before_complete'     => array('warning', __('Verify identity before marking a fulfilled request completed, or select a closure/refusal reason if no personal data was disclosed or deleted.', 'seoprocookieconsent')),
+            'wp_error'                   => array('warning', __('Could not create the WordPress privacy request (a matching open request may already exist under Tools → Export/Erase Personal Data).', 'seoprocookieconsent')),
+            'mail_failed'                => array('warning', __('Status updated, but the email could not be sent. Check your site mail settings.', 'seoprocookieconsent')),
+            'update_failed'              => array('warning', __('Could not update this request.', 'seoprocookieconsent')),
+            'not_found'                  => array('warning', __('Request not found.', 'seoprocookieconsent')),
         );
         if (!isset($messages[$code])) {
             return;

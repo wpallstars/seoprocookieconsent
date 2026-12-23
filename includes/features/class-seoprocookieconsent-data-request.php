@@ -93,12 +93,26 @@ final class SEOProCookieConsent_Data_Request extends SEOProCookieConsent_Feature
                 'label'       => __('Offer WordPress Export & Erase handoff', 'seoprocookieconsent'),
                 'description' => __('Shows administrator-confirmed buttons in Tools → Personal Data Requests to create WordPress Export or Erase requests after verifying identity. Nothing is exported or erased automatically.', 'seoprocookieconsent'),
             ),
-            'data_request_turnstile'  => array(
+            'data_request_turnstile'      => array(
                 'type'        => 'bool',
                 'default'     => true,
                 'parent'      => self::KEY,
-                'label'       => __('Use Cloudflare Turnstile when active', 'seoprocookieconsent'),
-                'description' => __('When Simple Cloudflare Turnstile is active and configured, renders its widget on the form and checks the token before accepting a request.', 'seoprocookieconsent'),
+                'label'       => __('Use Cloudflare Turnstile when configured', 'seoprocookieconsent'),
+                'description' => __('Automatically uses configured Turnstile keys from Simple Cloudflare Turnstile, Fluent Forms or FluentAuth to protect the form against spam, verifying tokens server-side before accepting a request.', 'seoprocookieconsent'),
+            ),
+            'data_request_crm_hold'       => array(
+                'type'        => 'bool',
+                'default'     => true,
+                'parent'      => self::KEY,
+                'label'       => __('Flag existing FluentCRM contacts for verification', 'seoprocookieconsent'),
+                'description' => __('When FluentCRM is active and an existing contact matches a verified request, adds a compliance hold tag and internal note warning staff to verify identity before disclosing or deleting data. Never creates a marketing subscriber.', 'seoprocookieconsent'),
+            ),
+            'data_request_support_ticket' => array(
+                'type'        => 'bool',
+                'default'     => true,
+                'parent'      => self::KEY,
+                'label'       => __('Open a Fluent Support verification ticket', 'seoprocookieconsent'),
+                'description' => __('When Fluent Support is active, creates a support ticket with a customer-safe summary and a private internal agent checklist on verified requests so staff follow identity verification steps before responding.', 'seoprocookieconsent'),
             ),
         );
     }
@@ -112,14 +126,9 @@ final class SEOProCookieConsent_Data_Request extends SEOProCookieConsent_Feature
         });
         add_action('seoprocookieconsent_setting_panel', array(__CLASS__, 'panel'));
         add_action('admin_post_seoprocookieconsent_data_requests_export', array('SEOProCookieConsent_Data_Request_Export', 'export_csv'));
+        self::ensure_cron();
+        self::boot_admin();
 
-        if (is_admin() && (self::enabled() || SEOProCookieConsent_Data_Request_Store::ready())) {
-            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-list-view.php';
-            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-view.php';
-            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-actions.php';
-            require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-page.php';
-            SEOProCookieConsent_Data_Requests_Page::boot();
-        }
         if (defined('WP_CLI') && WP_CLI) {
             WP_CLI::add_command('seoprocookieconsent requests', array('SEOProCookieConsent_Data_Request_Mail', 'cli'));
         }
@@ -129,6 +138,26 @@ final class SEOProCookieConsent_Data_Request extends SEOProCookieConsent_Feature
         add_action('init', array(__CLASS__, 'register'));
         add_action('rest_api_init', array(__CLASS__, 'routes'));
         add_action('template_redirect', array('SEOProCookieConsent_Data_Request_Mail', 'handle_verification'), 1);
+    }
+
+    /** Self-heal missing daily retention cleanup cron when feature or table exists. */
+    private static function ensure_cron() {
+        if ((self::enabled() || get_option(SEOProCookieConsent_Data_Request_Store::SCHEMA)) && !wp_next_scheduled(SEOProCookieConsent_Data_Request_Store::CRON)) {
+            wp_schedule_event(time() + HOUR_IN_SECONDS, 'daily', SEOProCookieConsent_Data_Request_Store::CRON);
+        }
+    }
+
+    /** Load and boot Tools → Personal Data Requests admin classes when needed. */
+    private static function boot_admin() {
+        if (!is_admin() || (!self::enabled() && !SEOProCookieConsent_Data_Request_Store::ready())) {
+            return;
+        }
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-list-view.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-cards.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-view.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-actions.php';
+        require_once SEOPROCOOKIECONSENT_DIR . 'includes/admin/class-seoprocookieconsent-data-requests-page.php';
+        SEOProCookieConsent_Data_Requests_Page::boot();
     }
 
     /** Register the shortcode and block. */
@@ -279,14 +308,18 @@ final class SEOProCookieConsent_Data_Request extends SEOProCookieConsent_Feature
         if (!self::enabled() && !SEOProCookieConsent_Data_Request_Store::ready()) {
             return;
         }
-        $counts = SEOProCookieConsent_Data_Request_Lifecycle::counts();
-        $active = (int) $counts['open'] + (int) $counts['awaiting_id'] + (int) $counts['in_progress'];
-        $url    = admin_url('tools.php?page=seoprocookieconsent-requests');
+        $counts    = SEOProCookieConsent_Data_Request_Lifecycle::counts();
+        $active    = (int) $counts['open'] + (int) $counts['awaiting_id'] + (int) $counts['in_progress'];
+        $url       = admin_url('tools.php?page=seoprocookieconsent-requests');
+        $turnstile = SEOProCookieConsent_Data_Request_Turnstile::config();
+        $ts_note   = '' !== $turnstile['site_key']
+            ? sprintf(/* translators: %s: Turnstile source plugin name. */ __('Spam protection: Cloudflare Turnstile active (%s).', 'seoprocookieconsent'), SEOProCookieConsent_Data_Request_Turnstile::source_label($turnstile['source']))
+            : __('Spam protection: Cloudflare Turnstile is not configured on this site yet. Add keys in Simple Cloudflare Turnstile, Fluent Forms or FluentAuth to protect this form.', 'seoprocookieconsent');
         echo '<div class="spcc-panel-note"><p>' . esc_html(sprintf(
             /* translators: %d: active personal data request count. */
             _n('Active requests needing attention: %d.', 'Active requests needing attention: %d.', $active, 'seoprocookieconsent'),
             $active
-        )) . '</p><p><a class="button button-primary" href="' . esc_url($url) . '">' . esc_html__('Open Personal Data Requests', 'seoprocookieconsent') . '</a>';
+        )) . '</p><p>' . esc_html($ts_note) . '</p><p><a class="button button-primary" href="' . esc_url($url) . '">' . esc_html__('Open Personal Data Requests', 'seoprocookieconsent') . '</a>';
         if (SEOProCookieConsent_Data_Request_Store::ready()) {
             $export = wp_nonce_url(admin_url('admin-post.php?action=seoprocookieconsent_data_requests_export'), 'seoprocookieconsent_data_requests_export');
             echo ' <a class="button" href="' . esc_url($export) . '">' . esc_html__('Export requests (CSV)', 'seoprocookieconsent') . '</a>';

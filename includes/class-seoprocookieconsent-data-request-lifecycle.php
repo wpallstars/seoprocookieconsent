@@ -18,6 +18,62 @@ if (!defined('ABSPATH')) {
 
 final class SEOProCookieConsent_Data_Request_Lifecycle {
 
+    const LAST_CLEANUP_OPTION = 'seoprocookieconsent_data_requests_last_cleanup';
+
+    /**
+     * Return cron scheduling and last-run retention cleanup telemetry.
+     *
+     * @return array{next_run:int,overdue:bool,last:array<string,int>|null}
+     */
+    public static function cron_health() {
+        $next    = (int) wp_next_scheduled(SEOProCookieConsent_Data_Request_Store::CRON);
+        $overdue = $next > 0 && $next < (time() - 2 * DAY_IN_SECONDS);
+        $raw     = get_option(self::LAST_CLEANUP_OPTION, null);
+        $last    = is_array($raw) && isset($raw['time']) ? array(
+            'time'         => (int) $raw['time'],
+            'expired'      => (int) ($raw['expired'] ?? 0),
+            'scrubbed'     => (int) ($raw['scrubbed'] ?? 0),
+            'deleted_logs' => (int) ($raw['deleted_logs'] ?? 0),
+        ) : null;
+        return array(
+            'next_run' => $next,
+            'overdue'  => $overdue,
+            'last'     => $last,
+        );
+    }
+
+    /**
+     * Link a created Fluent Support ticket ID onto a request row without altering status.
+     *
+     * @param int $id        Request ID.
+     * @param int $ticket_id Support ticket ID.
+     */
+    public static function record_support_ticket($id, $ticket_id) {
+        global $wpdb;
+        $row = SEOProCookieConsent_Data_Request_Store::get($id);
+        if (!$row || $ticket_id <= 0) {
+            return;
+        }
+        $audit   = (array) $row['audit_log'];
+        $audit[] = array(
+            'time'  => time(),
+            'actor' => 'system',
+            'event' => 'support_ticket_created',
+            'note'  => sprintf('Linked Fluent Support verification ticket #%d.', $ticket_id),
+        );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- primary-key link update on private table.
+        $wpdb->update(
+            SEOProCookieConsent_Data_Request_Store::table(),
+            array(
+                'support_ticket_id' => $ticket_id,
+                'audit_log'         => (string) wp_json_encode($audit),
+            ),
+            array('id' => (int) $row['id']),
+            array('%d', '%s'),
+            array('%d')
+        );
+    }
+
     /**
      * Return per-status request counts.
      *
@@ -138,6 +194,16 @@ final class SEOProCookieConsent_Data_Request_Lifecycle {
         if (max($result['expired'], $result['scrubbed'], $result['deleted_logs']) >= 500) {
             wp_schedule_single_event($now + 300, SEOProCookieConsent_Data_Request_Store::CRON);
         }
+        update_option(
+            self::LAST_CLEANUP_OPTION,
+            array(
+                'time'         => $now,
+                'expired'      => (int) $result['expired'],
+                'scrubbed'     => (int) $result['scrubbed'],
+                'deleted_logs' => (int) $result['deleted_logs'],
+            ),
+            false
+        );
         return $result;
     }
 
@@ -185,8 +251,9 @@ final class SEOProCookieConsent_Data_Request_Lifecycle {
      */
     private static function delete_expired_unverified($now) {
         global $wpdb;
+        $fallback_cutoff = $now - SEOProCookieConsent_Data_Request_Store::VERIFY_TTL;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded indexed cleanup on private table.
-        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE status = %s AND verify_expires_at > 0 AND verify_expires_at < %d ORDER BY created_at LIMIT 500', SEOProCookieConsent_Data_Request_Store::table(), 'unverified', $now)));
+        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE status = %s AND ((verify_expires_at > 0 AND verify_expires_at < %d) OR (verify_expires_at = 0 AND created_at < %d)) ORDER BY created_at LIMIT 500', SEOProCookieConsent_Data_Request_Store::table(), 'unverified', $now, $fallback_cutoff)));
     }
 
     /**
@@ -198,7 +265,7 @@ final class SEOProCookieConsent_Data_Request_Lifecycle {
     private static function delete_completed_before($cutoff) {
         global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded indexed cleanup on private table.
-        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE completed_at > 0 AND completed_at < %d ORDER BY completed_at LIMIT 500', SEOProCookieConsent_Data_Request_Store::table(), $cutoff)));
+        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE status IN (%s, %s) AND ((completed_at > 0 AND completed_at < %d) OR (completed_at = 0 AND updated_at < %d)) ORDER BY completed_at LIMIT 500', SEOProCookieConsent_Data_Request_Store::table(), 'completed', 'declined', $cutoff, $cutoff)));
     }
 
     /**
@@ -212,27 +279,28 @@ final class SEOProCookieConsent_Data_Request_Lifecycle {
         global $wpdb;
         $table = SEOProCookieConsent_Data_Request_Store::table();
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded indexed batch read for PII scrubbing.
-        $rows     = $wpdb->get_results($wpdb->prepare('SELECT id, audit_log FROM %i WHERE completed_at > 0 AND completed_at < %d AND scrubbed_at = 0 ORDER BY completed_at LIMIT 500', $table, $cutoff), ARRAY_A);
+        $rows     = $wpdb->get_results($wpdb->prepare('SELECT id, audit_log FROM %i WHERE status IN (%s, %s) AND scrubbed_at = 0 AND ((completed_at > 0 AND completed_at < %d) OR (completed_at = 0 AND updated_at < %d)) ORDER BY completed_at LIMIT 500', $table, 'completed', 'declined', $cutoff, $cutoff), ARRAY_A);
         $scrubbed = 0;
         foreach (is_array($rows) ? $rows : array() as $item) {
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- primary-key scrub of personal details on private table.
             $ok = $wpdb->update(
                 $table,
                 array(
-                    'updated_at'        => $now,
-                    'scrubbed_at'       => $now,
-                    'verify_token_hash' => '',
-                    'requester_name'    => '',
-                    'requester_email'   => '',
-                    'requester_phone'   => '',
-                    'subject_name'      => '',
-                    'subject_email'     => '',
-                    'consent_id'        => '',
-                    'notes'             => '',
-                    'audit_log'         => (string) wp_json_encode(self::anonymise_audit((string) ($item['audit_log'] ?? ''), $now)),
+                    'updated_at'         => $now,
+                    'scrubbed_at'        => $now,
+                    'verify_token_hash'  => '',
+                    'requester_name'     => '',
+                    'requester_email'    => '',
+                    'requester_phone'    => '',
+                    'subject_name'       => '',
+                    'subject_email'      => '',
+                    'consent_id'         => '',
+                    'relationship_other' => '',
+                    'notes'              => '',
+                    'audit_log'          => (string) wp_json_encode(self::anonymise_audit((string) ($item['audit_log'] ?? ''), $now)),
                 ),
                 array('id' => (int) $item['id']),
-                array('%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s'),
+                array('%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s'),
                 array('%d')
             );
             if (false !== $ok) {
@@ -251,7 +319,7 @@ final class SEOProCookieConsent_Data_Request_Lifecycle {
     private static function delete_scrubbed_before($cutoff) {
         global $wpdb;
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bounded indexed cleanup of expired anonymised logs.
-        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE scrubbed_at > 0 AND completed_at > 0 AND completed_at < %d ORDER BY completed_at LIMIT 500', SEOProCookieConsent_Data_Request_Store::table(), $cutoff)));
+        return max(0, (int) $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE scrubbed_at > 0 AND ((completed_at > 0 AND completed_at < %d) OR (completed_at = 0 AND updated_at < %d)) ORDER BY completed_at LIMIT 500', SEOProCookieConsent_Data_Request_Store::table(), $cutoff, $cutoff)));
     }
 
     /**

@@ -20,7 +20,7 @@ final class SEOProCookieConsent_Data_Request_Store {
 
     const SCHEMA = 'seoprocookieconsent_data_requests_schema';
 
-    const SCHEMA_VERSION = '1';
+    const SCHEMA_VERSION = '2';
 
     const CRON = 'seoprocookieconsent_data_requests_cleanup';
 
@@ -84,11 +84,13 @@ final class SEOProCookieConsent_Data_Request_Store {
                 consent_id char(32) NOT NULL DEFAULT '',
                 request_types text NOT NULL,
                 relationships text NOT NULL,
+                relationship_other varchar(200) NOT NULL DEFAULT '',
                 notes longtext NOT NULL,
                 identity_status varchar(30) NOT NULL DEFAULT 'unverified',
                 outcome_reason varchar(60) NOT NULL DEFAULT '',
                 wp_export_id bigint(20) unsigned NOT NULL DEFAULT 0,
                 wp_erase_id bigint(20) unsigned NOT NULL DEFAULT 0,
+                support_ticket_id bigint(20) unsigned NOT NULL DEFAULT 0,
                 audit_log longtext NOT NULL,
                 PRIMARY KEY  (id),
                 UNIQUE KEY reference (reference),
@@ -116,44 +118,58 @@ final class SEOProCookieConsent_Data_Request_Store {
      */
     public static function create(array $data) {
         global $wpdb;
-        if (!self::ready()) {
-            self::sync();
-        }
+        self::sync();
         if (!self::ready()) {
             return new WP_Error('spcc_dsar_unavailable', __('Personal data request storage is not ready yet.', 'seoprocookieconsent'), array('status' => 503));
         }
 
-        $now   = time();
-        $token = self::random_hex(32);
-        $audit = array(array('time' => $now, 'actor' => 'requester', 'event' => 'submitted', 'note' => 'Verification email queued.'));
-        $row   = array(
-            'reference'         => 'DSAR-' . gmdate('Y', $now) . '-' . strtoupper(self::random_hex(4)),
-            'status'            => 'unverified',
-            'created_at'        => $now,
-            'updated_at'        => $now,
-            'verified_at'       => 0,
-            'verify_token_hash' => hash('sha256', $token),
-            'verify_expires_at' => $now + self::VERIFY_TTL,
-            'due_at'            => 0,
-            'paused_at'         => 0,
-            'paused_seconds'    => 0,
-            'completed_at'      => 0,
-            'scrubbed_at'       => 0,
-            'on_behalf_of'      => 'other' === ($data['on_behalf_of'] ?? '') ? 'other' : 'self',
-            'requester_name'    => (string) ($data['requester_name'] ?? ''),
-            'requester_email'   => (string) ($data['requester_email'] ?? ''),
-            'requester_phone'   => (string) ($data['requester_phone'] ?? ''),
-            'subject_name'      => (string) ($data['subject_name'] ?? ''),
-            'subject_email'     => (string) ($data['subject_email'] ?? ''),
-            'consent_id'        => (string) ($data['consent_id'] ?? ''),
-            'request_types'     => (string) wp_json_encode(array_values((array) ($data['request_types'] ?? array()))),
-            'relationships'     => (string) wp_json_encode(array_values((array) ($data['relationships'] ?? array()))),
-            'notes'             => (string) ($data['notes'] ?? ''),
-            'identity_status'   => 'unverified',
-            'outcome_reason'    => '',
-            'wp_export_id'      => 0,
-            'wp_erase_id'       => 0,
-            'audit_log'         => (string) wp_json_encode($audit),
+        $now      = time();
+        $token    = self::random_hex(32);
+        $audit    = array(array('time' => $now, 'actor' => 'requester', 'event' => 'submitted', 'note' => 'Verification email queued.'));
+        $defaults = array(
+            'on_behalf_of'       => 'self',
+            'requester_name'     => '',
+            'requester_email'    => '',
+            'requester_phone'    => '',
+            'subject_name'       => '',
+            'subject_email'      => '',
+            'consent_id'         => '',
+            'request_types'      => array(),
+            'relationships'      => array(),
+            'relationship_other' => '',
+            'notes'              => '',
+        );
+        $in  = array_merge($defaults, $data);
+        $row = array(
+            'reference'          => 'DSAR-' . gmdate('Y', $now) . '-' . strtoupper(self::random_hex(4)),
+            'status'             => 'unverified',
+            'created_at'         => $now,
+            'updated_at'         => $now,
+            'verified_at'        => 0,
+            'verify_token_hash'  => hash('sha256', $token),
+            'verify_expires_at'  => $now + self::VERIFY_TTL,
+            'due_at'             => 0,
+            'paused_at'          => 0,
+            'paused_seconds'     => 0,
+            'completed_at'       => 0,
+            'scrubbed_at'        => 0,
+            'on_behalf_of'       => 'other' === $in['on_behalf_of'] ? 'other' : 'self',
+            'requester_name'     => (string) $in['requester_name'],
+            'requester_email'    => (string) $in['requester_email'],
+            'requester_phone'    => (string) $in['requester_phone'],
+            'subject_name'       => (string) $in['subject_name'],
+            'subject_email'      => (string) $in['subject_email'],
+            'consent_id'         => (string) $in['consent_id'],
+            'request_types'      => (string) wp_json_encode(array_values((array) $in['request_types'])),
+            'relationships'      => (string) wp_json_encode(array_values((array) $in['relationships'])),
+            'relationship_other' => (string) $in['relationship_other'],
+            'notes'              => (string) $in['notes'],
+            'identity_status'    => 'unverified',
+            'outcome_reason'     => '',
+            'wp_export_id'       => 0,
+            'wp_erase_id'        => 0,
+            'support_ticket_id'  => 0,
+            'audit_log'          => (string) wp_json_encode($audit),
         );
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- private plugin table insert.
@@ -276,7 +292,18 @@ final class SEOProCookieConsent_Data_Request_Store {
         if (false === $ok) {
             return new WP_Error('spcc_dsar_update_failed', __('Could not update request.', 'seoprocookieconsent'));
         }
-        return self::get((int) $row['id']) ?: $row;
+        $updated = self::get((int) $row['id']) ?: $row;
+
+        /**
+         * Fires after a personal data request row is updated.
+         *
+         * @since 1.2.0
+         *
+         * @param array<string,mixed> $updated Updated request row.
+         * @param array<string,mixed> $row     Request row prior to update.
+         */
+        do_action('seoprocookieconsent_data_request_updated', $updated, $row);
+        return $updated;
     }
 
     /**
@@ -286,10 +313,11 @@ final class SEOProCookieConsent_Data_Request_Store {
      * @return array<string,mixed>
      */
     public static function hydrate(array $row) {
-        $ints = array('id', 'created_at', 'updated_at', 'verified_at', 'verify_expires_at', 'due_at', 'paused_at', 'paused_seconds', 'completed_at', 'scrubbed_at', 'wp_export_id', 'wp_erase_id');
+        $ints = array('id', 'created_at', 'updated_at', 'verified_at', 'verify_expires_at', 'due_at', 'paused_at', 'paused_seconds', 'completed_at', 'scrubbed_at', 'wp_export_id', 'wp_erase_id', 'support_ticket_id');
         foreach ($ints as $col) {
             $row[$col] = (int) ($row[$col] ?? 0);
         }
+        $row['relationship_other'] = (string) ($row['relationship_other'] ?? '');
         foreach (array('request_types', 'relationships', 'audit_log') as $json_col) {
             $decoded        = json_decode((string) ($row[$json_col] ?? '[]'), true);
             $row[$json_col] = is_array($decoded) ? array_values($decoded) : array();
