@@ -109,7 +109,4 @@ With Cookie consent on, WP-Cron fetches video thumbnails from i.ytimg.com (YouTu
 * New: Personal data requests adds conditional "Other" relationship input, multi-source Cloudflare Turnstile, strict Export/Erase identity & authority gates, FluentCRM hold tags, Fluent Support verification tickets, Contact page fallbacks and retention cron health.
 * Fixed: Load SEOProCookieConsent_Thumbnails early during DB upgrades with consent records active (#280).
 
-= 1.1.1 =
-* Fixed: Personal data requests (DSAR) feature now extends SEOProCookieConsent_Feature so its settings, block, shortcode, REST intake and Tools → Personal Data Requests screen register properly (#278).
-
 Every change: changelog.txt.
