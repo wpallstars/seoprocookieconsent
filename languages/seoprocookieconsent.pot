@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Marcus Quinn
+# Copyright (C) 2027 Marcus Quinn
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
